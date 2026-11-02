@@ -1,14 +1,14 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
-const tasks = [
+const tasksData = [
   {
     id: 1,
     day: 1,
     title: "Open the mysterious email",
     question: "Who sent the mysterious email?",
     answer: "Hannah Metz",
-    unlocked: true,
+    unlockDate: "2026-10-20",
     solved: true,
   },
   {
@@ -17,7 +17,7 @@ const tasks = [
     title: "Find the hidden password",
     question: "What password is hidden in the text file?",
     answer: "hunter2",
-    unlocked: true,
+    unlockDate: "2026-10-21",
     solved: true,
   },
   {
@@ -26,7 +26,7 @@ const tasks = [
     title: "Inspect the strange image",
     question: "What object can be seen in the background of the image?",
     answer: "red car",
-    unlocked: true,
+    unlockDate: "2026-10-22",
     solved: false,
   },
   {
@@ -35,7 +35,7 @@ const tasks = [
     title: "Decode the text file",
     question: "What word appears after decoding the message?",
     answer: "midnight",
-    unlocked: true,
+    unlockDate: "2026-10-23",
     solved: true,
   },
   {
@@ -44,7 +44,7 @@ const tasks = [
     title: "Listen to the audio clue",
     question: "What number is spoken at the end of the recording?",
     answer: "47",
-    unlocked: true,
+    unlockDate: "2026-10-24",
     solved: false,
   },
   {
@@ -53,7 +53,7 @@ const tasks = [
     title: "Find the suspicious folder",
     question: "Which folder contains the suspicious file?",
     answer: "Totally Not Secret",
-    unlocked: true,
+    unlockDate: "2026-10-25",
     solved: false,
   },
   {
@@ -62,7 +62,7 @@ const tasks = [
     title: "Recover a deleted file",
     question: "What is the name of the deleted file?",
     answer: "meeting notes",
-    unlocked: true,
+    unlockDate: "2026-10-26",
     solved: true,
   },
   {
@@ -71,7 +71,7 @@ const tasks = [
     title: "Identify the unknown user",
     question: "What username appears in the system log?",
     answer: "ghost87",
-    unlocked: true,
+    unlockDate: "2026-10-27",
     solved: false,
   },
   {
@@ -80,7 +80,7 @@ const tasks = [
     title: "Read the system log",
     question: "At what time was the suspicious login recorded?",
     answer: "03:17",
-    unlocked: true,
+    unlockDate: "2026-10-28",
     solved: false,
   },
   {
@@ -89,7 +89,7 @@ const tasks = [
     title: "Crack the archive password",
     question: "What is the password for the protected archive?",
     answer: "bluebird",
-    unlocked: true,
+    unlockDate: "2026-10-29",
     solved: true,
   },
   {
@@ -98,7 +98,7 @@ const tasks = [
     title: "Trace the strange connection",
     question: "Which city does the connection point to?",
     answer: "Berlin",
-    unlocked: true,
+    unlockDate: "2026-10-30",
     solved: false,
   },
   {
@@ -107,7 +107,7 @@ const tasks = [
     title: "Open the corrupted document",
     question: "What surname can still be read in the corrupted document?",
     answer: "Miller",
-    unlocked: true,
+    unlockDate: "2026-10-31",
     solved: false,
   },
   {
@@ -116,7 +116,7 @@ const tasks = [
     title: "Find the missing attachment",
     question: "What is the filename of the missing attachment?",
     answer: "station.bmp",
-    unlocked: false,
+    unlockDate: "2026-11-01",
     solved: false,
   },
   {
@@ -125,7 +125,7 @@ const tasks = [
     title: "Compare the suspect files",
     question: "Which suspect appears in both documents?",
     answer: "Daniel Reed",
-    unlocked: false,
+    unlockDate: "2026-11-02",
     solved: false,
   },
   {
@@ -134,7 +134,7 @@ const tasks = [
     title: "Decode the strange symbols",
     question: "What word do the symbols spell?",
     answer: "basement",
-    unlocked: false,
+    unlockDate: "2026-11-03",
     solved: false,
   },
   {
@@ -143,7 +143,7 @@ const tasks = [
     title: "Find the hidden executable",
     question: "What is the hidden program called?",
     answer: "watcher.exe",
-    unlocked: false,
+    unlockDate: "2026-11-04",
     solved: false,
   },
   {
@@ -152,7 +152,7 @@ const tasks = [
     title: "Inspect the backup folder",
     question: "Which date appears on the oldest backup?",
     answer: "12/04/1997",
-    unlocked: false,
+    unlockDate: "2026-11-05",
     solved: false,
   },
   {
@@ -161,7 +161,7 @@ const tasks = [
     title: "Recover the missing message",
     question: "Where does the recovered message say to meet?",
     answer: "Central Station",
-    unlocked: false,
+    unlockDate: "2026-11-06",
     solved: false,
   },
   {
@@ -170,7 +170,7 @@ const tasks = [
     title: "Analyze the mystery photo",
     question: "What number is visible on the door?",
     answer: "214",
-    unlocked: false,
+    unlockDate: "2026-11-07",
     solved: false,
   },
   {
@@ -179,7 +179,7 @@ const tasks = [
     title: "Find the hidden system note",
     question: "What code is written inside the system note?",
     answer: "RAVEN",
-    unlocked: false,
+    unlockDate: "2026-11-08",
     solved: false,
   },
   {
@@ -188,7 +188,7 @@ const tasks = [
     title: "Identify the final suspect",
     question: "Who is the final suspect?",
     answer: "Daniel Reed",
-    unlocked: false,
+    unlockDate: "2026-11-09",
     solved: false,
   },
   {
@@ -197,7 +197,7 @@ const tasks = [
     title: "Reconstruct the timeline",
     question: "At what time did the suspect leave the building?",
     answer: "22:45",
-    unlocked: false,
+    unlockDate: "2026-11-10",
     solved: false,
   },
   {
@@ -206,7 +206,7 @@ const tasks = [
     title: "Unlock the final evidence",
     question: "What is the final evidence password?",
     answer: "blackbird",
-    unlocked: false,
+    unlockDate: "2026-11-11",
     solved: false,
   },
   {
@@ -215,15 +215,19 @@ const tasks = [
     title: "Solve the case",
     question: "Who was responsible for everything?",
     answer: "Daniel Reed",
-    unlocked: false,
+    unlockDate: "2026-11-12",
     solved: false,
   },
 ];
+
 export default function DetectiveProgram() {
   const [task, setTask] = useState(null);
+  const [answerCorrect, setAnswerCorrect] = useState(null);
+
   /* PW ANIM */
   const [loginScreen, setLoginScreen] = useState(true);
   const [password, setPassword] = useState("*");
+  const [tasks, setTasks] = useState(tasksData);
   useEffect(() => {
     const interval = setInterval(() => {
       setPassword((prev) => {
@@ -240,18 +244,44 @@ export default function DetectiveProgram() {
 
   /* SUBMIT FORM */
 
-  function submitForm(e, answer) {
+  function submitForm(e, t) {
     e.preventDefault();
 
     const form = new FormData(e.currentTarget);
     const userAnswer = form.get("userAnswer");
-    console.log("submitted: " + answer + " User Answer: " + userAnswer);
-    if (answer === userAnswer) {
-      console.log("answer is correct!");
+
+    /* Answer Logic */
+    if (t.answer === userAnswer) {
+      setTasks((task1) =>
+        task1.map((prev) => {
+          if (task.id === prev.id) {
+            return { ...prev, solved: true };
+          } else {
+            return prev;
+          }
+        }),
+      );
+      setAnswerCorrect("true");
     } else {
-      console.log("answer is not correct!");
+      setAnswerCorrect("false");
     }
   }
+
+  /* Unlocking Mechanism */
+
+  useEffect(() => {
+    const today = new Date();
+    setTasks(
+      tasks.map((task) => {
+        const taskUnlockDate = new Date(task.unlockDate);
+        if (today >= taskUnlockDate) {
+          console.log(task);
+          return { ...task, unlocked: true };
+        }
+        return task;
+      }),
+    );
+  }, []);
 
   return (
     <>
@@ -280,37 +310,68 @@ export default function DetectiveProgram() {
             <img
               src="\icons\small\Close.png"
               className="size-5 absolute top-2 right-2"
-              onClick={() => setTask(null)}
+              onClick={() => {
+                setTask(null);
+                setAnswerCorrect(null);
+              }}
             />
             <span className="text-3xl font-semibold">{task.title}</span>
-            <span>{task.question}</span>
             <form
-              onSubmit={(e) => submitForm(e, task.answer)}
-              className="flex flex-1 flex-col gap-4"
+              onSubmit={(e) => submitForm(e, task)}
+              className="flex flex-1 flex-col gap-4 justify-center"
             >
-              <label className="flex gap-2 items-center">
-                Label
+              <label className="flex flex-col gap-2">
+                {task.question}
                 <input
                   name="userAnswer"
                   type="text"
-                  placeholder="Placeholder"
+                  placeholder="Your Answer"
                   className="flex-1 material-in pl-2 py-2 focus:outline-2 focus:outline-dark"
                 />
               </label>{" "}
-              <button
-                type="text"
-                placeholder="Label here"
-                className="
-                text-white 
+              {answerCorrect === "false" ? (
+                <span className="text-red-500">
+                  Wrong answer! Please try again!
+                </span>
+              ) : null}
+              {answerCorrect === "true" ? (
+                <span className="text-green-500">
+                  Correct answer! Wonderful!
+                </span>
+              ) : null}
+              <div className="flex gap-2">
+                {answerCorrect === "true" ? (
+                  <button
+                    onClick={() => {
+                      setTask(null);
+                      setAnswerCorrect(null);
+                    }}
+                    type="text"
+                    className="
+                 
                 border-3 
-                px-4
+                w-38
                 py-2
                 self-start
-                primary-out
-                active:primary-in"
-              >
-                Abschicken
-              </button>
+                material-out
+                active:material-in"
+                  >
+                    Zurück
+                  </button>
+                ) : null}
+                <button
+                  type="text"
+                  className="
+                border-3 
+                w-38
+                py-2
+                self-start
+                material-out
+                active:material-in"
+                >
+                  Abschicken
+                </button>
+              </div>
             </form>
           </>
         ) : (
@@ -329,8 +390,8 @@ export default function DetectiveProgram() {
                   </button>
                 ) : (
                   <button className="material-out flex flex-1 py-2 px-2 gap-2 justify-center">
-                    <span>locked </span>
                     <img src="/icons/Document Locked.png" />
+                    <span>Locked</span>
                   </button>
                 )}
               </div>

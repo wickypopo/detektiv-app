@@ -56,11 +56,14 @@ export default function EmailProgram() {
     <>
       <div className="flex flex-1 flex-col">
         {email ? (
-          <div className="flex flex-col bg-white p-2 relative">
+          <div className="flex flex-col p-2 relative">
             <img
               src="\icons\small\Close.png"
               className="size-5 absolute top-2 right-2"
-              onClick={() => setEmail(null)}
+              onClick={() => {
+                setEmail(null);
+                setOpenAttachment(null);
+              }}
             />
             <span className="text-3xl">{email.subject}</span>
             <span className="text-[18px] text-mid-dark">

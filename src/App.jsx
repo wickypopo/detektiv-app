@@ -7,11 +7,6 @@ function App() {
     return localStorage.getItem("authenticated") === "true";
   });
 
-  if (auth) {
-    console.log("authenticated!");
-  } else {
-    console.log("wrong password!");
-  }
   return <>{auth ? <Desktop /> : <Login auth={auth} setAuth={setAuth} />}</>;
 }
 

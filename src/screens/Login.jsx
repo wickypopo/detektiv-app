@@ -11,12 +11,10 @@ function Login({ auth, setAuth }) {
     const password = form.get("password");
 
     if (username === "detektiv" && password === "123") {
-      console.log("authenticated!");
       setAuth(true);
       localStorage.setItem("authenticated", true);
     } else {
       setLoginFailed(true);
-      console.log("wrong password!");
     }
   }
   return (
