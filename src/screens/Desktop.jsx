@@ -9,19 +9,15 @@ import FolderProgram from "../programs/FolderProgram";
 import ComputerProgram from "../programs/ComputerProgram";
 import DetectiveProgram from "../programs/DetectiveProgram";
 import MapsProgram from "../programs/MapsProgram";
+import BankingProgram from "../programs/BankingProgram";
 
 const apps = [
   { label: "Folders", icon: "/icons/Folder.png", program: FolderProgram },
   { label: "Internet", icon: "/icons/Network.png", program: InternetProgram },
   {
     label: "E-Mail",
-    icon: "/icons/Email.png",
+    icon: "/icons/Mailbox.png",
     program: EmailProgram,
-  },
-  {
-    label: "My Computer",
-    icon: "/icons/My Computer.png",
-    program: ComputerProgram,
   },
   {
     label: "Sherlock 95",
@@ -29,13 +25,13 @@ const apps = [
     program: DetectiveProgram,
   },
   {
-    label: "Shell",
-    icon: "/icons/Drive2.png",
-    program: ComputerProgram,
+    label: "Money Flow",
+    icon: "/icons/MasterCard.png",
+    program: BankingProgram,
   },
   {
-    label: "Map",
-    icon: "/icons/Earth (16 colors).png",
+    label: "chat_hacker.exe",
+    icon: "/icons/Drive2.png",
     program: MapsProgram,
   },
 ];

@@ -43,7 +43,7 @@ export default function Modal({ children, isAppSet = false, setApp, app }) {
               <span className="underline">H</span>elp
             </span>
           </div>
-          <div className="flex flex-1 bg-white material-in gap-2 px-2 py-2 text-2xl overflow-y-auto">
+          <div className="flex flex-1 bg-white material-in gap-2 pl-[4px] pr-[2px] pt-[4px] pb-[2px]  text-2xl overflow-y-auto">
             <Program />
           </div>
           <div className="flex gap-2 px-2 py-1 text-2xl material-in mt-2">
