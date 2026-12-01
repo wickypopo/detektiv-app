@@ -37,7 +37,7 @@ export default function DetectiveProgram({ game }) {
             Zurück
           </button>
           <h2 className="text-3xl font-semibold">{task.title}</h2>
-          <p>{task.task}</p>
+          {task.task && <p>{task.task}</p>}
           {task.programOnly ? (
             <p>{game.solvedDays.includes(day) ? "Aufgabe abgeschlossen." : "Die Aufgabe ist noch offen."}</p>
           ) : (

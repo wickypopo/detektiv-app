@@ -4,8 +4,7 @@ import { recoveryAddress, recoveryAddressVariants, recoveryDepot } from "./final
 
 export const path = {
   1: {
-    title: "Auftrag von Hannah",
-    task: "Auftraggeberin Hannah meldet sich mit Passwort und Appzugriff.",
+    title: "Der Ermittlungsauftrag",
     question: "Wer hat dich mit der Untersuchung beauftragt?",
     answer: "Hannah Metz",
     unlockDate: "2026-12-01",
