@@ -20,9 +20,12 @@ export const path = {
 
   2: {
     title: "Sendungsverfolgung",
-    task: "Finde heraus, welcher Transporter, welcher Flug und welcher weitere Transporter verwendet wurden.",
-    question: "Welcher Flug transportierte die gesuchte Sendung?",
-    answer: "NG 241",
+    task: "Vergleiche die Zeiten in der DHL-Auftragsbestätigung mit den Transport- und Flugübersichten im Ordner Shipment Tracking.",
+    questions: [
+      { question: "Welche Fahrzeug-ID gehört zum Transport von Kiel zum Flughafen Hamburg?", answer: "DHL-KI-091" },
+      { question: "Welche Flugnummer gehört zum gebuchten Flug nach Miami?", answer: "NG 241" },
+      { question: "Welche Fahrzeug-ID gehört zum gebuchten Weitertransport von Miami nach Weston?", answer: "UPS-MIA-143" },
+    ],
     unlockDate: "2026-12-02",
 
     unlocks: {
@@ -41,7 +44,7 @@ export const path = {
 
   3: {
     title: "Ladungslisten",
-    task: "Suche die Sendungsnummer aus Hannahs E-Mail in den Ladungslisten. Vergleiche, wo sie zuletzt erfasst wurde.",
+    task: "Suche die Sendungsnummer aus der DHL-Auftragsbestätigung in den Ladungslisten. Vergleiche, wo sie zuletzt erfasst wurde.",
     question:
       "Auf welchem Transportabschnitt muss das Paket verschwunden sein?",
     answer: "NG 241",
@@ -454,8 +457,7 @@ export const folders = [
 | 06 | DHL-KI-091 | KI-DH 8456 | 29.11., 05:30 | 29.11., 06:45 |
 | 07 | DHL-KI-174 | KI-DH 1935 | 29.11., 08:15 | 29.11., 09:30 |
 | 08 | DHL-KI-065 | KI-DH 4629 | 29.11., 12:00 | 29.11., 13:15 |
-| 09 | DHL-KI-138 | KI-DH 5714 | 29.11., 16:00 | 29.11., 17:15 |
-| 10 | DHL-KI-203 | KI-DH 6893 | 29.11., 19:45 | 29.11., 21:00 |`,
+| 09 | DHL-KI-138 | KI-DH 5714 | 29.11., 16:00 | 29.11., 17:15 |`,
       },
 
       {
@@ -491,7 +493,18 @@ export const folders = [
 | 12 | UPS-MIA-109 | FL-UPS 8264 | 30.11. – 08:25 | 30.11. – 09:15 | Zugestellt |
 | 13 | UPS-MIA-231 | FL-UPS 9472 | 30.11. – 10:40 | 30.11. – 11:30 | Zugestellt |
 | 14 | UPS-MIA-062 | FL-UPS 3581 | 30.11. – 12:15 | 30.11. – 13:05 | Zugestellt |
-| 15 | UPS-MIA-185 | FL-UPS 4926 | 30.11. – 14:10 | 30.11. – 15:00 | Zugestellt |`,
+| 15 | UPS-MIA-185 | FL-UPS 4926 | 30.11. – 14:10 | 30.11. – 15:00 | Zugestellt |
+
+### Bemerkungen
+
+- Alle 15 Transporte wurden laut System erfolgreich abgeschlossen.
+- Es wurden keine besonderen Vorkommnisse gemeldet.
+- Alle Fahrzeuge wurden am Logistikstandort Weston registriert.
+- Die Transportdaten beziehen sich auf die reguläre regionale Paketzustellung.
+
+**Erstellt durch:** UPS – Florida Regional Transport Coordination
+
+**Dokumentstatus:** INTERNAL – TRANSPORT ARCHIVE`,
       },
 
       {
@@ -512,7 +525,7 @@ export const folders = [
 | 01 | NG 105 | Hamburg → London → Miami | 27.11., 05:45 | 27.11., 15:10 |
 | 02 | NG 176 | Hamburg → Toronto | 27.11., 13:20 | 27.11., 21:05 |
 | 03 | NG 209 | Hamburg → Reykjavík → Miami | 28.11., 06:30 | 28.11., 16:45 |
-| 04 | NG 241 | Hamburg → Miami | 29.11., 08:15 | 29.11., 16:20 |
+| 04 | NG 241 | Hamburg → Frankfurt → Miami | 29.11., 08:15 | 29.11., 16:20 |
 | 05 | NG 318 | Hamburg → London → New York | 29.11., 10:30 | 29.11., 17:45 |
 | 06 | NG 427 | Hamburg → Paris → Miami | 29.11., 14:20 | 29.11., 23:10 |
 | 07 | NG 562 | Hamburg → Paris → Chicago | 29.11., 18:40 | 30.11., 03:15 |
@@ -534,7 +547,7 @@ export const folders = [
 *Sendungsnummer:* JD0146 8392 7510 42
 
 *Auftragsdatum:* 28.11.  
-*Auftrag erfasst:* 04:29 Uhr
+*Auftrag erfasst:* 21:29 Uhr
 
 ### Absender
 Kiel, Deutschland
@@ -550,14 +563,20 @@ Weston, Florida, USA
 | Versandart-Zusatz | Internationales Paket |
 | Abgabeort | DHL-Paketannahmestelle Kiel |
 | Abgabedatum | 28.11. |
-| Abgabezeit | 04:29 Uhr |
+| Abgabezeit | 21:29 Uhr |
 | Zielland | Vereinigte Staaten |
 | Zielort | Weston, Florida |
 | Weiterleitung | Internationales Logistikzentrum |
 
+### Sendungsstatus
+
+*28.11., 21:29 Uhr – Sendung eingeliefert*
+
+Die Sendung wurde erfolgreich entgegengenommen und zur weiteren Bearbeitung im internationalen Versandnetz erfasst.
+
 ### Vermerke zur Weiterleitung
 
-- Abholscan in Kiel: 28.11., 05:30 Uhr. Vergleiche den Scan mit der DHL-Transportübersicht.
+- Abholscan in Kiel: 29.11., 05:30 Uhr. Vergleiche den Scan mit der DHL-Transportübersicht.
 - Die Flugverladung in Hamburg war für den 29.11. vorgesehen. Das gebuchte Ankunftsfenster in Miami lag zwischen 16:00 und 17:00 Uhr Ortszeit.
 - Die Weiterfahrt ab Miami war für den 29.11., 17:30 Uhr Ortszeit, gebucht. Die Buchung bestätigt keine Zustellung des Pakets.`,
       },
@@ -581,11 +600,11 @@ Weston, Florida, USA
         content: `# DHL – VERLADELISTE / SENDUNGSÜBERSICHT
 ## Transport Kiel → Flughafen Hamburg
 
-*Dokument-Nr.:* DHL-KI-047-2811  
-*Fahrzeug-ID:* DHL-KI-047  
-*Kennzeichen:* KI-DH 2841  
-*Abfahrt:* 28.11., 05:30 Uhr  
-*Geplante Ankunft:* 28.11., 06:45 Uhr  
+*Dokument-Nr.:* DHL-KI-091-2911\x20\x20
+*Fahrzeug-ID:* DHL-KI-091\x20\x20
+*Kennzeichen:* KI-DH 8456\x20\x20
+*Abfahrt:* 29.11., 05:30 Uhr\x20\x20
+*Geplante Ankunft:* 29.11., 06:45 Uhr\x20\x20
 *Ziel:* Flughafen Hamburg  
 *Gesamtzahl Sendungen:* 101
 
@@ -601,18 +620,14 @@ Weston, Florida, USA
 | 008 | KI-2811-0008 | JD0146 8392 7510 50 | Miami, USA |
 | 009 | KI-2811-0009 | JD0146 8392 7510 51 | Amsterdam |
 | 010 | KI-2811-0010 | JD0146 8392 7510 52 | Miami, USA |
-
-...
-
+| … | … | … | … |
 | 051 | KI-2811-0051 | JD0146 8392 7510 42 | Weston, USA |
-
-...
-
+| … | … | … | … |
 | 101 | KI-2811-0101 | JD0146 8392 7511 44 | Riga |
 
 *Transportstatus:* Zur Abfahrt freigegeben  
-*Abfahrt bestätigt:* 28.11., 05:30 Uhr  
-*Fahrzeug:* DHL-KI-047`,
+*Abfahrt bestätigt:* 29.11., 05:30 Uhr\x20\x20
+*Fahrzeug:* DHL-KI-091`,
       },
 
       {
@@ -637,6 +652,15 @@ Weston, Florida, USA
 | 001 | JD0146 8392 7510 42 | Kiel | Weston, USA | Verladen |
 | 002 | JD0146 8392 7510 44 | Kiel | Miami, USA | Verladen |
 | 003 | JD0146 8392 7510 50 | Kiel | Miami, USA | Verladen |
+| 004 | JD0146 8392 7520 04 | Hamburg | Doral, USA | Verladen |
+| 005 | JD0146 8392 7520 05 | Lübeck | Miami, USA | Verladen |
+| 006 | JD0146 8392 7520 06 | Bremen | Fort Lauderdale, USA | Verladen |
+| 007 | JD0146 8392 7520 07 | Kiel | Hollywood, USA | Verladen |
+| 008 | JD0146 8392 7520 08 | Hamburg | Weston, USA | Verladen |
+| 009 | JD0146 8392 7520 09 | Hannover | Boca Raton, USA | Verladen |
+| 010 | JD0146 8392 7520 10 | Hamburg | Miami, USA | Verladen |
+| 011 | JD0146 8392 7520 11 | Lübeck | Miramar, USA | Verladen |
+| 012 | JD0146 8392 7520 12 | Bremen | Weston, USA | Verladen |
 
 ## 2. UPS – INTERNATIONALE PAKETSENDUNGEN
 
@@ -644,6 +668,9 @@ Weston, Florida, USA
 |---:|---|---|---|---|
 | 013 | 1Z84X7W90318462101 | Hamburg | Miami, USA | Verladen |
 | 014 | 1Z84X7W90318462102 | Bremen | Weston, USA | Verladen |
+| 015 | 1Z84X7W90318462103 | Hannover | Doral, USA | Verladen |
+| 016 | 1Z84X7W90318462104 | Hamburg | Plantation, USA | Verladen |
+| 017 | 1Z84X7W90318462105 | Lübeck | Miami, USA | Verladen |
 
 ## 3. FEDEX – INTERNATIONALE PAKETSENDUNGEN
 
@@ -676,11 +703,16 @@ Weston, Florida, USA
 
 ## Transportübersicht
 
-- Pakete übernommen: 94
-- Pakete zugestellt: 94
-- Nicht zugestellte Pakete: 0
-- Beschädigte Pakete: 0
-- Abweichungen im Transportbericht: Keine
+| Transportstatus | Anzahl |
+|---|---:|
+| Pakete übernommen | 94 |
+| Pakete zugestellt | 94 |
+| Nicht zugestellte Pakete | 0 |
+| Beschädigte Pakete | 0 |
+
+| Erwartete Sendung | Ziel | Übernahme in Miami | Verladung auf UPS-MIA-143 |
+|---|---|---|---|
+| JD0146 8392 7510 42 | Weston, USA | Fehlend | Nein |
 
 ### Übernahme am Flughafen Miami
 

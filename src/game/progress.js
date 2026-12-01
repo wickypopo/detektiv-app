@@ -33,6 +33,9 @@ const normalizeAnswer = (value) =>
 export function answerMatches(expected, submitted) {
   const solution = normalizeAnswer(expected);
   const answer = normalizeAnswer(submitted);
+  if (/^(dhl-ki|ups-mia)-\d{3}$/.test(solution)) {
+    return solution.replace(/-/g, "") === answer.replace(/[- ]/g, "");
+  }
   if (/^[a-z]{2} \d+$/.test(solution)) {
     return solution.replace(" ", "") === answer.replace(/[- ]/g, "");
   }
@@ -42,6 +45,9 @@ export function answerMatches(expected, submitted) {
 export function answerFeedback(expected, submitted) {
   const solution = normalizeAnswer(expected);
   const answer = normalizeAnswer(submitted);
+  if (/^(dhl-ki|ups-mia)-\d{3}$/.test(solution)) {
+    return "Gesucht ist die Fahrzeug-ID aus der Transportübersicht. Vergleiche die Abfahrtszeit mit der DHL-Auftragsbestätigung.";
+  }
   if (/^[a-z]{2} \d+$/.test(solution)) {
     return "Gesucht ist eine Flugnummer aus zwei Buchstaben und Ziffern.";
   }
