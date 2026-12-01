@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { path } from "../data/data";
-import { playableDays } from "../game/progress";
+import { answerFeedback, playableDays } from "../game/progress";
 
 export default function DetectiveProgram({ game }) {
   const [day, setDay] = useState(null);
@@ -10,7 +10,16 @@ export default function DetectiveProgram({ game }) {
   function submit(event) {
     event.preventDefault();
     const answer = new FormData(event.currentTarget).get("answer");
-    setResult(game.solve(day, answer));
+    setResult(
+      game.solve(day, answer)
+        ? { correct: true, message: "Richtig! Aufgabe gelöst." }
+        : {
+            correct: false,
+            message: /passwort/i.test(task.question)
+              ? "Prüfe das Passwort noch einmal Zeichen für Zeichen."
+              : answerFeedback(task.answer, answer),
+          },
+    );
   }
 
   return (
@@ -43,8 +52,8 @@ export default function DetectiveProgram({ game }) {
             </form>
           )}
           {result !== null && (
-            <p role="status" className={result ? "text-green-700" : "text-red-700"}>
-              {result ? "Richtig! Aufgabe gelöst." : "Die Antwort stimmt noch nicht."}
+            <p role="status" className={result.correct ? "text-green-700" : "text-red-700"}>
+              {result.message}
             </p>
           )}
           {game.saveFailed && <p role="alert">Der Spielstand konnte nicht gespeichert werden.</p>}
@@ -58,7 +67,7 @@ export default function DetectiveProgram({ game }) {
             onClick={() => setDay(number)}
             className="material-out active:material-in flex justify-between gap-2 p-2 text-left disabled:text-gray-600"
           >
-            <span>{path[number].title}</span>
+            <span>Tag {number}</span>
             <span>
               {game.availableDays.includes(number)
                 ? (game.solvedDays.includes(number) ? "Gelöst" : "Offen")

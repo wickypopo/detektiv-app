@@ -27,10 +27,41 @@ export function getNewlyUnlockedKeys(path, days, type) {
   return new Set(latestDay ? path[latestDay].unlocks[type] : []);
 }
 
+const normalizeAnswer = (value) =>
+  value.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase("de-DE");
+
 export function answerMatches(expected, submitted) {
-  const normalize = (value) =>
-    value.trim().replace(/\s+/g, " ").toLocaleLowerCase("de-DE");
-  return normalize(expected) === normalize(submitted);
+  const solution = normalizeAnswer(expected);
+  const answer = normalizeAnswer(submitted);
+  if (/^[a-z]{2} \d+$/.test(solution)) {
+    return solution.replace(" ", "") === answer.replace(/[- ]/g, "");
+  }
+  return solution === answer.replace(/[.!?]+$/, "") || solution === answer;
+}
+
+export function answerFeedback(expected, submitted) {
+  const solution = normalizeAnswer(expected);
+  const answer = normalizeAnswer(submitted);
+  if (/^[a-z]{2} \d+$/.test(solution)) {
+    return "Gesucht ist eine Flugnummer aus zwei Buchstaben und Ziffern.";
+  }
+  if (solution.length >= 5 && answer.length >= 3) {
+    if (solution.split(" ").includes(answer)) {
+      return "Nah dran! Ergänze den fehlenden Teil der Antwort.";
+    }
+    let index = 0;
+    while (index < answer.length && answer[index] === solution[index]) index++;
+    const remaining = answer.slice(index);
+    const target = solution.slice(index);
+    if (
+      remaining.slice(1) === target ||
+      remaining === target.slice(1) ||
+      remaining.slice(1) === target.slice(1)
+    ) {
+      return "Nah dran! Prüfe die Schreibweise noch einmal.";
+    }
+  }
+  return "Die Antwort stimmt noch nicht. Schau noch einmal in den Hinweisen zur Aufgabe nach.";
 }
 
 export function loadSolvedDays(storage) {
