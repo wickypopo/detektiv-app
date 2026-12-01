@@ -10,9 +10,7 @@ import {
   progressKey,
 } from "./progress";
 
-const testDay = import.meta.env.DEV
-  ? new URLSearchParams(window.location.search).get("day")
-  : null;
+const testDay = new URLSearchParams(window.location.search).get("day");
 
 export default function useGame() {
   const [date, setDate] = useState(() => getCaseDate(new Date(), testDay));
