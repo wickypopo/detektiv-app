@@ -1,29 +1,65 @@
-import { useEffect, useState } from "react";
-import Button from "../components/Button";
+import { useState } from "react";
 import BottomBar from "../components/BottomBar";
 import DesktopIcon from "../components/DesktopIcon";
 import Modal from "../components/Modal";
 import { programs } from "../data/data";
+import useGame from "../game/useGame";
 
 function Desktop() {
   const [app, setApp] = useState(null);
+  const [minimized, setMinimized] = useState(false);
+  const game = useGame();
+  const unlockedPrograms = game.unlocked("programs");
+  const newPrograms = game.newlyUnlocked("programs");
+  const newProgramContent = {
+    folders: ["folders", "files"],
+    email: ["emails"],
+    internet: ["websites"],
+  };
+
+  function hasNewContent(programKey) {
+    return (
+      newPrograms.has(programKey) ||
+      (newProgramContent[programKey] ?? []).some(
+        (type) => game.newlyUnlocked(type).size > 0,
+      )
+    );
+  }
+
+  function openApp(program) {
+    setApp(program);
+    setMinimized(false);
+  }
 
   return (
-    <div className="flex h-screen w-screen flex-col">
-      <section className="flex flex-1 flex-col gap-2 p-10">
-        <Modal isAppSet={app ? true : false} setApp={setApp} app={app} />
-        <div className="grid grid-cols-3 gap-12">
-          {programs.map((app, index) => (
+    <div className="flex h-dvh w-full flex-col">
+      <section className="relative min-h-0 flex-1">
+        <div
+          inert={Boolean(app && !minimized)}
+          className="grid h-full grid-cols-2 content-start gap-4 overflow-auto p-4 min-[360px]:grid-cols-3 sm:gap-8 sm:p-10"
+        >
+          {programs.filter((program) => unlockedPrograms.has(program.key)).map((program) => (
             <DesktopIcon
-              key={index}
-              onClick={() => setApp(app)}
-              label={app.label}
-              icon={app.icon}
+              key={program.key}
+              onClick={() => openApp(program)}
+              label={program.label}
+              icon={program.icon}
+              isNew={hasNewContent(program.key)}
             />
           ))}
         </div>
+        {app && (
+          <Modal
+            key={app.key}
+            app={app}
+            game={game}
+            minimized={minimized}
+            onMinimize={() => setMinimized(true)}
+            onClose={() => setApp(null)}
+          />
+        )}
       </section>
-      <BottomBar />
+      <BottomBar app={app} minimized={minimized} onRestore={() => setMinimized(false)} />
     </div>
   );
 }

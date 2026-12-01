@@ -1,56 +1,51 @@
-export default function Modal({ children, isAppSet = false, setApp, app }) {
-  const Program = app?.program;
+import { useEffect, useRef, useState } from "react";
+
+export default function Modal({ app, game, minimized, onMinimize, onClose }) {
+  const [maximized, setMaximized] = useState(false);
+  const windowRef = useRef(null);
+  const Program = app.program;
+
+  useEffect(() => {
+    if (!minimized) windowRef.current?.focus();
+  }, [minimized]);
+
   return (
-    <>
-      {isAppSet ? (
-        <div className="material-out absolute inset-5 bottom-20 flex flex-col p-2 z-10">
-          <div className="flex bg-primary px-2 py-2 gap-2 justify-between">
-            <div className="flex gap-2 items-center">
-              <img src={app?.icon} className="size-8" />
-              <span className="text-white text-2xl leading-none">
-                {app?.label}
-              </span>
-            </div>
-            <div className="flex gap-1">
-              <img
-                onClick={() => setApp(null)}
-                src="/icons/small/Minimize.png"
-                className="material-out active:material-in size-8 p-2"
-              />{" "}
-              <img
-                onClick={() => setApp(null)}
-                src="/icons/small/Maximise.png"
-                className="material-out active:material-in size-8 p-2"
-              />{" "}
-              <img
-                onClick={() => setApp(null)}
-                src="/icons/small/Close.png"
-                className="material-out active:material-in size-8 p-2"
-              />
-            </div>
-          </div>
-          <div className="flex gap-2 px-2 py-2 text-2xl">
-            <span>
-              <span className="underline">F</span>ile
-            </span>
-            <span>
-              <span className="underline">E</span>dit
-            </span>
-            <span>
-              <span className="underline">V</span>iew
-            </span>
-            <span>
-              <span className="underline">H</span>elp
-            </span>
-          </div>
-          <div className="flex flex-1 bg-white material-in gap-2 pl-[4px] pr-[2px] pt-[4px] pb-[2px]  text-2xl overflow-y-auto">
-            <Program />
-          </div>
-          <div className="flex gap-2 px-2 py-1 text-2xl material-in mt-2">
-            <span>4 object(s)</span>
-          </div>
+    <div
+      role="dialog"
+      aria-label={app.label}
+      ref={windowRef}
+      tabIndex={-1}
+      hidden={minimized}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") onClose();
+      }}
+      className={`material-out absolute z-10 flex min-h-0 flex-col p-1 outline-none sm:p-2 ${minimized ? "hidden" : ""} ${maximized ? "inset-0" : "inset-1 sm:inset-5"}`}
+    >
+      <div className="flex items-center justify-between gap-2 bg-primary p-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <img src={app.icon} alt="" className="size-6 shrink-0 sm:size-8" />
+          <span className="truncate text-xl leading-none text-white sm:text-2xl">{app.label}</span>
         </div>
-      ) : null}
-    </>
+        <div className="flex shrink-0 gap-1">
+          <button type="button" aria-label="Fenster minimieren" onClick={onMinimize} className="material-out active:material-in size-8 p-2">
+            <img src="/icons/small/Minimize.png" alt="" />
+          </button>
+          <button
+            type="button"
+            aria-label={maximized ? "Fenstergröße wiederherstellen" : "Fenster maximieren"}
+            onClick={() => setMaximized((value) => !value)}
+            className="material-out active:material-in size-8 p-2"
+          >
+            <img src="/icons/small/Maximise.png" alt="" />
+          </button>
+          <button type="button" aria-label="Fenster schließen" onClick={onClose} className="material-out active:material-in size-8 p-2">
+            <img src="/icons/small/Close.png" alt="" />
+          </button>
+        </div>
+      </div>
+      <div className="material-in mt-1 flex min-h-0 min-w-0 flex-1 overflow-auto bg-white p-1 text-xl sm:text-2xl">
+        <Program game={game} />
+      </div>
+    </div>
   );
 }

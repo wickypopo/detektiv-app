@@ -7,7 +7,7 @@ function App() {
     return localStorage.getItem("authenticated") === "true";
   });
 
-  return <>{auth ? <Desktop /> : <Login auth={auth} setAuth={setAuth} />}</>;
+  return auth ? <Desktop /> : <Login setAuth={setAuth} />;
 }
 
 export default App;

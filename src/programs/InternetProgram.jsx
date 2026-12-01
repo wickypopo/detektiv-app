@@ -1,28 +1,26 @@
 import { useState } from "react";
 import { websites } from "../data/data";
 
-export default function InternetProgram() {
+export default function InternetProgram({ game }) {
   const [domain, setDomain] = useState("");
-  const [website, setWebsite] = useState(null);
-  function visit() {
-    console.log("website: " + domain);
+  const [visitedDomain, setVisitedDomain] = useState(null);
+  const unlocked = game.unlocked("websites");
+  const website = websites.find(
+    (page) => unlocked.has(page.key) && page.domain.replace(/^www\./, "") === visitedDomain,
+  );
+  const WebsiteComponent = website?.component;
 
-    websites.map((website) => {
-      const foundWebsite = websites.find(
-        (website) => website.domain === domain,
-      );
-      setWebsite(foundWebsite || null);
-    });
-
-    console.log(website);
+  function visit(event) {
+    event.preventDefault();
+    setVisitedDomain(domain.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, ""));
   }
   return (
     <div className="flex-1 flex flex-col">
-      <div className="flex flex-col material-out sticky top-0">
+      <form onSubmit={visit} className="flex flex-col material-out sticky top-0">
         <label className="flex items-center gap-2 p-2">
-          Adress:
+          Adresse:
           <input
-            className="flex-1 material-in bg-white text-black pl-2 py-2 focus:outline-2 focus:outline-dark"
+            className="min-w-0 flex-1 material-in bg-white text-black pl-2 py-2 focus:outline-2 focus:outline-dark"
             type="text"
             name="domain"
             value={domain}
@@ -30,18 +28,22 @@ export default function InternetProgram() {
             placeholder="www.domain.com"
           />
           <button
-            onClick={visit}
+            type="submit"
             className="primary-out active:primary-in text-white p-2"
           >
-            go
+            Öffnen
           </button>
         </label>
-      </div>
+      </form>
       <div className="flex-1 material-in pt-[4px] pl-[4px] pr-[2px] pb-[2px] items-center justify-center flex">
-        {website ? (
+        {WebsiteComponent ? (
+          <WebsiteComponent />
+        ) : website ? (
           <div dangerouslySetInnerHTML={{ __html: website.html }} />
         ) : (
-          <span>Diese Website existiert leider nicht...</span>
+          <span className="p-2">
+            {visitedDomain === null ? "Gib eine Webadresse ein." : "Diese Website ist nicht erreichbar."}
+          </span>
         )}
       </div>
     </div>

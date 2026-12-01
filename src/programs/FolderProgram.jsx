@@ -2,17 +2,27 @@ import { useState } from "react";
 import DesktopIcon from "../components/DesktopIcon";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { path, folders } from "../data/data";
+import { folders } from "../data/data";
+import { desktopFolders } from "../data/desktopFolders";
 
-export default function FolderProgram() {
-  const [breadcrumbs, setBreadcrumbs] = useState([]);
+export default function FolderProgram({ game }) {
   const [folder, setFolder] = useState(null);
   const [file, setFile] = useState(null);
-  console.log(breadcrumbs);
+  const unlockedFolders = game.unlocked("folders");
+  const unlockedFiles = game.unlocked("files");
+  const newFolders = game.newlyUnlocked("folders");
+  const newFiles = game.newlyUnlocked("files");
+  const visibleFolders = [
+    ...desktopFolders,
+    ...folders.filter((folder) => unlockedFolders.has(folder.key)),
+  ];
+  const visibleFiles = desktopFolders.includes(folder)
+    ? folder.files
+    : folder?.files.filter((file) => unlockedFiles.has(file.key));
   return (
     <>
-      <div className="flex flex-1 flex-col p-6">
-        <div className="flex gap-2 items-center mb-6 text-base">
+      <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-6">
+        <div className="mb-4 flex flex-wrap items-center gap-2 text-base">
           <button
             onClick={() => {
               setFile(null);
@@ -44,34 +54,32 @@ export default function FolderProgram() {
         </div>
         {/* Folder view */}
         {folder ? null : (
-          <div className="grid grid-cols-3 gap-6 place-items-center">
-            {folders.map((folder) => (
+          <div className="grid grid-cols-2 place-items-center gap-4 sm:grid-cols-3">
+            {visibleFolders.map((folder) => (
               <DesktopIcon
-                key={folder.id}
+                key={folder.key}
                 icon={folder.icon}
                 label={folder.name}
                 light={false}
-                onClick={() => {
-                  setFolder(folder);
-                  setBreadcrumbs((prev) => [...prev, folder.name]);
-                }}
+                isNew={newFolders.has(folder.key)}
+                onClick={() => setFolder(folder)}
               />
             ))}
           </div>
         )}
         {/* File view */}
         {folder && !file && (
-          <div className="grid grid-cols-3 gap-6 place-items-center">
-            {folder.files.map((file) => (
+          <div className="grid grid-cols-2 place-items-center gap-4 sm:grid-cols-3">
+            {visibleFiles.map((file) => (
               <DesktopIcon
                 key={file.id}
                 label={file.name}
                 icon={file.icon}
                 light={false}
+                isNew={newFiles.has(file.key)}
                 onClick={() => {
                   if (!file.clickable) return;
                   setFile(file);
-                  setBreadcrumbs((prev) => [...prev, file.name]);
                 }}
               />
             ))}
@@ -79,15 +87,15 @@ export default function FolderProgram() {
         )}
         {/* in File view */}
         {file ? (
-          <div className="flex flex-col">
-            <span className="text-3xl font-semibold leading-none -mt-5 mb-2">
+          <div className="flex min-w-0 flex-col break-words">
+            <span className="mb-2 text-2xl font-semibold leading-none sm:text-3xl">
               {file.name}
             </span>
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={{
                 table: ({ children }) => (
-                  <div className="p-[2px] mb-6 material-in">
+                  <div className="mb-6 overflow-x-auto p-[2px] material-in">
                     <table className="w-full text-left">{children}</table>
                   </div>
                 ),

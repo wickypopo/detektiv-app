@@ -40,10 +40,10 @@ const menuData = [
   },
 ];
 
-export default function BottomBar() {
+export default function BottomBar({ app, minimized, onRestore }) {
   const [openMenu, setOpenMenu] = useState(false);
   /* CLOCK */
-  const [value, setValue] = useState(
+  const [value, setValue] = useState(() =>
     new Date().toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit",
@@ -71,9 +71,9 @@ export default function BottomBar() {
         <div onClick={() => setOpenMenu(false)} className="absolute inset-0" />
       ) : null}
 
-      <div className="relative">
+      <div className="relative z-20 shrink-0">
         {openMenu ? (
-          <div className="absolute bottom-full left-0 material-out w-[80vw] h-[50vh] flex p-[3px] pb-[5px]">
+          <div className="absolute bottom-full left-0 material-out flex max-h-[65dvh] w-[min(20rem,100vw)] overflow-auto p-1">
             <div className="relative flex bg-mid-dark items-end w-15">
               <img src="/menu-logo.png" className="h-80 object-cover" />
             </div>
@@ -105,19 +105,31 @@ export default function BottomBar() {
           </div>
         ) : null}
 
-        <div className="relative bottom-bar bg-mid px-2 py-2 text-2xl uppercase leading-none flex justify-between">
+        <div className="relative bottom-bar flex items-center gap-2 bg-mid p-2 leading-none">
           <button
             onClick={() => setOpenMenu((prev) => !prev)}
-            className="flex items-center gap-2 material-out active:material-in px-4 py-2"
+            aria-expanded={openMenu}
+            className="flex shrink-0 items-center gap-1 material-out active:material-in px-2 py-2 sm:px-4"
           >
             {" "}
-            <img src="/icons/Windows.png" />
-            <span className="text-3xl">Start</span>
+            <img src="/icons/Windows.png" alt="" className="size-6" />
+            <span className="text-xl sm:text-3xl">Start</span>
           </button>
-          <div className="flex items-center gap-2 material-in px-4 py-2">
+          {app && (
+            <button
+              type="button"
+              aria-label={`Fenster wieder öffnen: ${app.label}`}
+              disabled={!minimized}
+              onClick={onRestore}
+              className={`min-w-0 max-w-48 truncate px-2 py-2 text-left text-lg ${minimized ? "material-out active:material-in" : "material-in"}`}
+            >
+              {app.label}
+            </button>
+          )}
+          <div className="ml-auto flex shrink-0 items-center gap-1 material-in px-2 py-2">
             {" "}
-            <img src="/icons/Clock.png" />
-            <span className="text-3xl w-40 text-right">{value}</span>
+            <img src="/icons/Clock.png" alt="" className="hidden size-6 sm:block" />
+            <span className="whitespace-nowrap text-lg sm:text-2xl">{value}</span>
           </div>
         </div>
       </div>

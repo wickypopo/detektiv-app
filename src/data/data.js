@@ -1,3 +1,7 @@
+import { spyPhonePassword } from "./spyPhone";
+import { decodedMessage, encodedMessage, schoolArchive } from "./schoolInvestigation";
+import { recoveryAddress, recoveryAddressVariants, recoveryDepot } from "./finale";
+
 export const path = {
   1: {
     title: "Auftrag von Hannah",
@@ -7,7 +11,7 @@ export const path = {
     unlockDate: "2026-12-01",
 
     unlocks: {
-      programs: ["email", "sherlock95"],
+      programs: ["email", "sherlock95", "folders"],
       folders: [],
       files: [],
       websites: [],
@@ -26,6 +30,7 @@ export const path = {
       programs: [],
       folders: ["shipment-tracking"],
       files: [
+        "dhl-order-confirmation",
         "dhl-transport-report",
         "international-christmas-flights",
         "ups-transport-overview",
@@ -37,7 +42,7 @@ export const path = {
 
   3: {
     title: "Ladungslisten",
-    task: "Vergleiche die Ladungslisten. Das Paket muss während des Fluges abhandengekommen sein.",
+    task: "Suche die Sendungsnummer aus Hannahs E-Mail in den Ladungslisten. Vergleiche, wo sie zuletzt erfasst wurde.",
     question:
       "Auf welchem Transportabschnitt muss das Paket verschwunden sein?",
     answer: "NG 241",
@@ -67,7 +72,7 @@ export const path = {
     unlocks: {
       programs: ["audio-player"],
       folders: [],
-      files: ["northpole-podcast"],
+      files: [],
       websites: [],
       emails: ["northpole-podcast-info"],
     },
@@ -83,7 +88,7 @@ export const path = {
     unlocks: {
       programs: [],
       folders: [],
-      files: ["flight-report-ng241"],
+      files: ["flight-report-ng241", "passenger-overview-ng241"],
       websites: [],
       emails: [],
     },
@@ -91,9 +96,9 @@ export const path = {
 
   6: {
     title: "Interview am Flughafen",
-    task: "Prüfe Freddys Aussage über die Betankung.",
-    question: "Wo musste der Flug außerplanmäßig betankt werden?",
-    answer: "Frankfurt",
+    task: "Vergleiche Freddys Interview mit dem gemeldeten Grund für die Notlandung im Flugbericht.",
+    question: "Hatte NG 241 laut Freddy vor der Landung in Frankfurt genug Treibstoff? Antworte mit Ja oder Nein.",
+    answer: "Ja",
     unlockDate: "2026-12-06",
 
     unlocks: {
@@ -110,6 +115,7 @@ export const path = {
     task: "Durchsuche Freddys Unterlagen und alte Berichte.",
     question: "Was hat Freddy bereits früher gestohlen?",
     answer: "Pakete",
+    acceptedAnswers: ["Paket", "Weihnachtspakete"],
     unlockDate: "2026-12-07",
 
     unlocks: {
@@ -132,14 +138,15 @@ export const path = {
     question:
       "Welche auffälligen Zahlungen tauchen nach den Paketdiebstählen auf?",
     answer: "Spenden",
+    acceptedAnswers: ["Spende", "Spendenzahlungen"],
     unlockDate: "2026-12-08",
 
     unlocks: {
       programs: ["bank"],
       folders: [],
-      files: ["freddy-bank", "nikolaus-bank"],
+      files: [],
       websites: [],
-      emails: [],
+      emails: ["bank-statements"],
     },
   },
 
@@ -155,16 +162,17 @@ export const path = {
       folders: [],
       files: [],
       websites: ["northpole-global"],
-      emails: [],
+      emails: ["northpole-website-tip"],
     },
   },
 
   10: {
     title: "Passagierlisten vergleichen",
-    task: "Vergleiche die unterschiedlichen Passagierlisten und finde Manipulationen.",
+    task: "Öffne den Ordner Passenger Records und vergleiche die Namen für dieselben Sitzplätze in beiden Listen.",
     question:
       "Welche zwei Personen werden durch den Vergleich besonders verdächtig?",
     answer: "Walter Winter und Niko Klaus",
+    acceptedAnswers: ["Niko Klaus und Walter Winter", "Walter Winter, Niko Klaus", "Niko Klaus, Walter Winter"],
     unlockDate: "2026-12-10",
 
     unlocks: {
@@ -178,9 +186,10 @@ export const path = {
 
   11: {
     title: "Freddys Aussage",
-    task: "Freddy gesteht seine eigenen Diebstähle und berichtet von einem Geräusch in der Paketkammer.",
+    task: "Lies Freddys Aussage im Freddy-Backup. Gleiche seine beiden Sendungsnummern mit Hannahs Auftrag ab.",
     question: "Wo hörte Freddy das verdächtige Geräusch?",
     answer: "Paketkammer",
+    acceptedAnswers: ["in der Paketkammer", "in der Frachtkammer", "Frachtkammer"],
     unlockDate: "2026-12-11",
 
     unlocks: {
@@ -194,9 +203,9 @@ export const path = {
 
   12: {
     title: "Walter Winter",
-    task: "Untersuche Walters Lebenslauf, Chats, Vertrag, Flugunterlagen und Tickets.",
+    task: "Untersuche Walters Unterlagen im Ordner Walter Winter und vergleiche die beiden Tickets.",
     question:
-      "Welche Person gerät durch die Unterlagen besonders in den Fokus?",
+      "Für welche Person ist auf beiden Tickets kein Aufgabegepäck gebucht?",
     answer: "Walter Winter",
     unlockDate: "2026-12-12",
 
@@ -217,15 +226,16 @@ export const path = {
 
   13: {
     title: "Überwachungskamera",
-    task: "Prüfe das Material mit Walter Winter und dem Weihnachtsmann.",
+    task: "Öffne Kamera-Archiv und vergleiche die Standbilder mit der Stellungnahme im Ordner Security.",
     question: "Wer ist neben Walter Winter auf der Aufnahme zu sehen?",
     answer: "Niko Klaus",
+    acceptedAnswers: ["Nikolaus"],
     unlockDate: "2026-12-13",
 
     unlocks: {
       programs: ["camera"],
       folders: ["security"],
-      files: ["security-camera-recording", "nikolaus-statement"],
+      files: ["nikolaus-statement"],
       websites: [],
       emails: ["security-followup"],
     },
@@ -233,7 +243,7 @@ export const path = {
 
   14: {
     title: "Sicherheitsprotokoll",
-    task: "Untersuche Peter Presents Vorfall an der Sicherheitskontrolle.",
+    task: "Vergleiche den Ein- und Ausgang im Sicherheitsprotokoll im Ordner Security.",
     question:
       "Wer verließ den Sicherheitsbereich mit einem Paket, ohne zuvor mit einem hineinzugehen?",
     answer: "Peter Present",
@@ -250,7 +260,7 @@ export const path = {
 
   15: {
     title: "Parcels First",
-    task: "Untersuche Peter Presents privaten Blog.",
+    task: "Öffne Parcels First im Internet-Programm. Die Adresse steht in Hannahs E-Mail.",
     question: "Wer betreibt den Blog Parcels First?",
     answer: "Peter Present",
     unlockDate: "2026-12-15",
@@ -260,47 +270,48 @@ export const path = {
       folders: [],
       files: [],
       websites: ["parcelsfirst"],
-      emails: [],
+      emails: ["parcels-first-tip"],
     },
   },
 
   16: {
     title: "Spionhandy",
-    task: "Finde Walters Passwort auf dem Notizzettel.",
+    task: "Suche im Ordner Walter Winter nach dem Notizzettel für das Spionhandy.",
     question: "Welches Passwort steht auf Walters Notizzettel?",
-    answer: "TODO",
+    answer: spyPhonePassword,
     unlockDate: "2026-12-16",
 
     unlocks: {
-      programs: [],
+      programs: ["chat"],
       folders: [],
       files: ["walter-password-note"],
       websites: [],
-      emails: [],
+      emails: ["spy-phone-found"],
     },
   },
 
   17: {
     title: "Walters Chats",
-    task: "Öffne Walters Chatverlauf und finde seinen Plan mit Peter Present.",
+    task: "Entsperre das Spionhandy mit dem Passwort vom Notizzettel und lies den archivierten Chat.",
     question: "Mit wem plante Walter die Aktion?",
     answer: "Peter Present",
     unlockDate: "2026-12-17",
 
     unlocks: {
-      programs: ["chat"],
+      programs: [],
       folders: [],
-      files: ["walter-peter-chat"],
+      files: [],
       websites: [],
-      emails: [],
+      emails: ["spy-phone-chat-ready"],
     },
   },
 
   18: {
     title: "Verschlüsselte Botschaft",
-    task: "Entschlüssele die Nachricht.",
+    task: "Öffne die Nachricht in Walters Ordner. Stelle die passende Buchstabenverschiebung in decryptor.exe ein.",
     question: "Wie lautet die entschlüsselte Nachricht?",
-    answer: "Du weißt was du in der Schule getan hast",
+    answer: decodedMessage,
+    acceptedAnswers: [decodedMessage.replace(",", ""), decodedMessage + ".", decodedMessage.replace(",", "") + "."],
     unlockDate: "2026-12-18",
 
     unlocks: {
@@ -314,26 +325,27 @@ export const path = {
 
   19: {
     title: "Schulakte",
-    task: "Fordere die Schulakte über schulakte.de an.",
+    task: "Finde Schule und Klasse im Schulnachweis in Walters Ordner. Fordere die Akte im Internet-Programm über schulakte.de an und lies sie.",
     question:
-      "Welche Verbindung aus Walters Vergangenheit wird durch die Schulakte sichtbar?",
-    answer: "TODO",
+      "Wer war mit Walter in derselben Schulklasse?",
+    answer: schoolArchive.formerClassmate,
     unlockDate: "2026-12-19",
 
     unlocks: {
       programs: ["internet"],
       folders: [],
-      files: [],
+      files: ["walter-school-record"],
       websites: ["schulakte"],
-      emails: [],
+      emails: ["school-archive-tip"],
     },
   },
 
   20: {
     title: "Befragung",
-    task: "Beantworte die Multiple-Choice-Fragen.",
-    question: "Wer steckt nach aktuellem Ermittlungsstand hinter dem Plan?",
+    task: "Beantworte die drei Fragen im Programm Befragung. Sind alle Antworten richtig, wird dieser Tag als gelöst gespeichert.",
+    question: "Wer wollte laut Chat die Papiere zur Übergabe in Halle B mitbringen?",
     answer: "Walter Winter",
+    programOnly: true,
     unlockDate: "2026-12-20",
 
     unlocks: {
@@ -347,9 +359,10 @@ export const path = {
 
   21: {
     title: "Walters Geständnis",
-    task: "Walter erklärt den Plan und berichtet von der Erpressung.",
+    task: "Lies Walters Geständnis in seinem Ordner und vergleiche es mit der Schulakte.",
     question: "Warum hat Walter bei dem Plan mitgemacht?",
     answer: "Er wurde erpresst",
+    acceptedAnswers: ["Erpressung", "Peter hat ihn erpresst", "Peter Present erpresste ihn", "Peter erpresste ihn"],
     unlockDate: "2026-12-21",
 
     unlocks: {
@@ -362,10 +375,11 @@ export const path = {
   },
 
   22: {
-    title: "Komplizen",
-    task: "Finde heraus, welche Personen Walter unterstützt haben.",
-    question: "Wer half Walter bei dem Plan?",
-    answer: "Freddy Fliegerich und Niko Klaus",
+    title: "Wer war beteiligt?",
+    task: "Lies Hannahs Nachricht und den Bericht im Ordner Nikolaus. Trenne Peters Plan von der späteren Suche.",
+    question: "Wer hilft Hannah jetzt, die gesuchte Sendung aufzuspüren?",
+    answer: "Niko Klaus",
+    acceptedAnswers: ["Nikolaus"],
     unlockDate: "2026-12-22",
 
     unlocks: {
@@ -379,25 +393,27 @@ export const path = {
 
   23: {
     title: "Adresse",
-    task: "Ermittle und gib die richtige Adresse ein.",
+    task: "Gleiche die Lagerkennung aus Nikos Bericht mit dem Depotverzeichnis ab. Gib Straße und Hausnummer in der Adresssuche ein.",
     question: "Wie lautet die gesuchte Adresse?",
-    answer: "TODO",
+    answer: recoveryAddress,
+    acceptedAnswers: recoveryAddressVariants,
+    programOnly: true,
     unlockDate: "2026-12-23",
 
     unlocks: {
       programs: ["address-search"],
       folders: [],
-      files: [],
+      files: ["depot-directory"],
       websites: [],
-      emails: [],
+      emails: ["depot-directory-tip"],
     },
   },
 
   24: {
     title: "Auflösung",
-    task: "Der Fall ist gelöst.",
-    question: "Wer war für den ursprünglichen Plan verantwortlich?",
-    answer: "Walter Winter",
+    task: "Lies die Auflösung im Ordner Case Resolution und den Dank der Weihnachtsfrau im Posteingang.",
+    question: "Wer setzte Walter unter Druck und veranlasste die Umleitung des Pakets?",
+    answer: "Peter Present",
     unlockDate: "2026-12-24",
 
     unlocks: {
@@ -497,7 +513,7 @@ export const folders = [
 | 01 | NG 105 | Hamburg → London → Miami | 27.11., 05:45 | 27.11., 15:10 |
 | 02 | NG 176 | Hamburg → Toronto | 27.11., 13:20 | 27.11., 21:05 |
 | 03 | NG 209 | Hamburg → Reykjavík → Miami | 28.11., 06:30 | 28.11., 16:45 |
-| 04 | NG 241 | Hamburg → Frankfurt → Miami | 29.11., 08:15 | 29.11., 16:20 |
+| 04 | NG 241 | Hamburg → Miami | 29.11., 08:15 | 29.11., 16:20 |
 | 05 | NG 318 | Hamburg → London → New York | 29.11., 10:30 | 29.11., 17:45 |
 | 06 | NG 427 | Hamburg → Paris → Miami | 29.11., 14:20 | 29.11., 23:10 |
 | 07 | NG 562 | Hamburg → Paris → Chicago | 29.11., 18:40 | 30.11., 03:15 |
@@ -519,7 +535,7 @@ export const folders = [
 *Sendungsnummer:* JD0146 8392 7510 42
 
 *Auftragsdatum:* 28.11.  
-*Auftrag erfasst:* 21:29 Uhr
+*Auftrag erfasst:* 04:29 Uhr
 
 ### Absender
 Kiel, Deutschland
@@ -535,10 +551,16 @@ Weston, Florida, USA
 | Versandart-Zusatz | Internationales Paket |
 | Abgabeort | DHL-Paketannahmestelle Kiel |
 | Abgabedatum | 28.11. |
-| Abgabezeit | 21:29 Uhr |
+| Abgabezeit | 04:29 Uhr |
 | Zielland | Vereinigte Staaten |
 | Zielort | Weston, Florida |
-| Weiterleitung | Internationales Logistikzentrum |`,
+| Weiterleitung | Internationales Logistikzentrum |
+
+### Vermerke zur Weiterleitung
+
+- Abholscan in Kiel: 28.11., 05:30 Uhr. Vergleiche den Scan mit der DHL-Transportübersicht.
+- Die Flugverladung in Hamburg war für den 29.11. vorgesehen. Das gebuchte Ankunftsfenster in Miami lag zwischen 16:00 und 17:00 Uhr Ortszeit.
+- Die Weiterfahrt ab Miami war für den 29.11., 17:30 Uhr Ortszeit, gebucht. Die Buchung bestätigt keine Zustellung des Pakets.`,
       },
     ],
   },
@@ -571,13 +593,13 @@ Weston, Florida, USA
 | Nr. | Interne Paket-ID | Sendungsnummer | Zielort |
 |---:|---|---|---|
 | 001 | KI-2811-0001 | JD0146 8392 7510 43 | Berlin |
-| 002 | KI-2811-0002 | JD0146 8392 7510 44 | München |
+| 002 | KI-2811-0002 | JD0146 8392 7510 44 | Miami, USA |
 | 003 | KI-2811-0003 | JD0146 8392 7510 45 | Hamburg |
 | 004 | KI-2811-0004 | JD0146 8392 7510 46 | Miami, USA |
 | 005 | KI-2811-0005 | JD0146 8392 7510 47 | Köln |
 | 006 | KI-2811-0006 | JD0146 8392 7510 48 | Frankfurt |
 | 007 | KI-2811-0007 | JD0146 8392 7510 49 | London |
-| 008 | KI-2811-0008 | JD0146 8392 7510 50 | Paris |
+| 008 | KI-2811-0008 | JD0146 8392 7510 50 | Miami, USA |
 | 009 | KI-2811-0009 | JD0146 8392 7510 51 | Amsterdam |
 | 010 | KI-2811-0010 | JD0146 8392 7510 52 | Miami, USA |
 
@@ -603,12 +625,10 @@ Weston, Florida, USA
         clickable: true,
 
         content: `# NORTHPOLE GLOBAL – AIR CARGO LOADING MANIFEST
-## Flug NG 241 | Hamburg → Frankfurt → Miami
+## Flug NG 241 | Verladung in Hamburg
 
 *Flugdatum:* 29.11.  
 *Abflug:* Hamburg, 08:15 Uhr  
-*Zwischenlandung:* Frankfurt, 10:40 Uhr  
-*Weiterflug:* Frankfurt, 11:45 Uhr  
 *Ankunft:* Miami, 16:20 Uhr  
 
 ## 1. DHL – INTERNATIONALE PAKETSENDUNGEN
@@ -633,7 +653,6 @@ Weston, Florida, USA
 | 018 | FX-2911-583104 | Frankfurt | Miami, USA | Verladen |
 | 019 | FX-2911-583105 | Hamburg | Tampa, USA | Verladen |
 
-*Verantwortlicher Pilot:* Freddy Fliegerich  
 *Flug:* NG 241  
 *Datum:* 29.11.`,
       },
@@ -662,13 +681,17 @@ Weston, Florida, USA
 - Pakete zugestellt: 94
 - Nicht zugestellte Pakete: 0
 - Beschädigte Pakete: 0
-- Abweichungen im Transportbericht: Keine`,
+- Abweichungen im Transportbericht: Keine
+
+### Übernahme am Flughafen Miami
+
+Die Sendung **JD0146 8392 7510 42** stand auf der erwarteten Frachtliste. Beim Entladen von NG 241 wurde sie als fehlend erfasst. Sie wurde nicht auf UPS-MIA-143 verladen.`,
       },
 
       {
         id: 904,
         key: "flight-report-ng241",
-        name: "Flight Report NPG 2911.md",
+        name: "Flugbericht NG 241.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -677,10 +700,12 @@ Weston, Florida, USA
 ## OFFIZIELLER FLUGBERICHT
 
 *Dokumentennummer:* NPG-FR-2911-087  
-*Flugnummer:* NPG 2911  
+*Flugnummer:* NG 241
+
 *Datum:* 29. November  
 *Abflughafen:* Hamburg (HAM)  
-*Zwischenlandung:* Frankfurt am Main (FRA)  
+*Außerplanmäßige Landung:* Frankfurt am Main (FRA)
+
 *Zielflughafen:* Miami International Airport (MIA)
 
 ### Flugbesatzung
@@ -694,10 +719,47 @@ Weston, Florida, USA
 | Ereignis | Uhrzeit |
 |---|---|
 | Abflug Hamburg | 08:15 Uhr |
-| Zwischenlandung Frankfurt | 10:40 Uhr |
+| Notlandung in Frankfurt. Gemeldeter Grund: zu wenig Treibstoff | 10:40 Uhr |
 | Abschluss Betankung | 11:35 Uhr |
 | Weiterflug nach Miami | 11:45 Uhr |
 | Ankunft Miami | 16:20 Uhr |`,
+      },
+      {
+        id: 912,
+        key: "passenger-overview-ng241",
+        name: "Passagierübersicht NG 241.md",
+        type: "txt",
+        icon: "/icons/Notepad document.png",
+        clickable: true,
+        content: `# Passagierübersicht NG 241
+
+Vorläufiger Auszug für den Flug vom 29.11. Die vollständige Namensliste ist separat archiviert.
+
+| Sitzgruppe | Gebuchte Strecke | Status am Abflugort |
+| --- | --- | --- |
+| 01–08 | Hamburg → Miami | Eingestiegen |
+| 09–16 | Hamburg → Miami | Eingestiegen |`,
+      },
+      {
+        id: 305,
+        key: "freddy-airport-interview",
+        name: "Interview Flughafen – Freddy.md",
+        type: "txt",
+        icon: "/icons/Notepad document.png",
+        clickable: true,
+        content: `# Flughafeninterview mit Freddy Fliegerich
+
+**Hannah:** Im Bericht steht, dass ihr wegen zu wenig Treibstoff in Frankfurt notlanden musstet. Stimmt das?
+
+**Freddy:** Im Tank war genug Treibstoff. Ich hatte die Anzeige vor dem Sinkflug noch einmal geprüft. Wir hätten Miami mit der vorgesehenen Reserve erreichen können.
+
+**Hannah:** Laut Bericht habt ihr in Frankfurt trotzdem nachgetankt.
+
+**Freddy:** Ja, am Boden haben wir nachgetankt. Aber deswegen mussten wir nicht runter.
+
+**Hannah:** Warum seid ihr dann gelandet?
+
+**Freddy:** Darüber möchte ich im Moment nicht sprechen.`,
       },
     ],
   },
@@ -714,7 +776,12 @@ Weston, Florida, USA
         name: "Personalakte Freddy.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
+        clickable: true,
+        content: `# Personalakte · Freddy Fliegerich
+
+**Eintrag vom 18.11.** Die interne Untersuchung zum Regionalflug NG 118 ist abgeschlossen. Die Auswertung der Ladeprotokolle und Freddys eigene Aussage bestätigen, dass er zwei Weihnachtspakete ohne Freigabe aus der Paketkammer nahm.
+
+Die beiden Pakete wurden später sichergestellt. Dieser Eintrag betrifft ausschließlich NG 118.`,
       },
       {
         id: 302,
@@ -722,7 +789,14 @@ Weston, Florida, USA
         name: "Dienstplan Freddy.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
+        clickable: true,
+        content: `# Auszug aus dem Dienstplan
+
+| Datum | Flug | Rolle |
+| --- | --- | --- |
+| 17.11. | NG 118 | Pilot |
+| 28.11. | NG 209 | Bereitschaft am Boden |
+| 29.11. | NG 241 | Pilot |`,
       },
       {
         id: 303,
@@ -730,7 +804,12 @@ Weston, Florida, USA
         name: "Reportage Freddy.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
+        clickable: true,
+        content: `# Reportage · Hinter der Cockpittür
+
+Freddy beschreibt, wie die Besatzung bei Frachtflügen arbeitet: „Die Paketkammer ist für die Crew zugänglich. Wenn eine Ladung während eines Zwischenstopps an Bord bleibt, muss niemand jedes Paket noch einmal einzeln scannen.“
+
+Die Reportage entstand vor dem Vorfall auf NG 241.`,
       },
       {
         id: 304,
@@ -738,15 +817,12 @@ Weston, Florida, USA
         name: "Verschwundene Pakete aus Flugzeugen.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
-      },
-      {
-        id: 305,
-        key: "freddy-airport-interview",
-        name: "Interview Flughafen – Freddy.md",
-        type: "txt",
-        icon: "/icons/Notepad document.png",
-        clickable: false,
+        clickable: true,
+        content: `# Schon wieder Pakete aus einem Flugzeug verschwunden
+
+Nach mehreren Meldungen über fehlende Weihnachtspakete hat unsere Redaktion bei Niko Klaus nachgefragt. Seine Nikolaus-Firma arbeite bei der Verteilung mit Fluggesellschaften zusammen, teilte er mit. Zu den einzelnen Sendungen wollte er sich nicht äußern.
+
+Die Fluggesellschaften prüfen noch, ob die Vorfälle zusammenhängen.`,
       },
       {
         id: 306,
@@ -754,32 +830,14 @@ Weston, Florida, USA
         name: "Aussage Freddy.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
-      },
-    ],
-  },
+        clickable: true,
+        content: `# Aussage von Freddy Fliegerich
 
-  {
-    id: 4,
-    key: "finances",
-    name: "Finanzen",
-    icon: "/icons/Folder.png",
-    files: [
-      {
-        id: 401,
-        key: "freddy-bank",
-        name: "Kontoauszug Freddy.md",
-        type: "txt",
-        icon: "/icons/Notepad document.png",
-        clickable: false,
-      },
-      {
-        id: 402,
-        key: "nikolaus-bank",
-        name: "Kontoauszug Nikolaus.md",
-        type: "txt",
-        icon: "/icons/Notepad document.png",
-        clickable: false,
+Auf NG 241 habe ich zwei Pakete an mich genommen: **JD0146 8392 7510 44** und **JD0146 8392 7510 50**. Beide waren für Miami bestimmt. Die Nummern habe ich von den Versandetiketten abgeschrieben.
+
+Als ich in der Paketkammer war, hörte ich auf der anderen Seite der Trennwand ein Scharren und dann den Verschluss einer Transportkiste. Ich konnte von dort aus niemanden sehen.
+
+Hannahs Sendungsnummer endet auf **42**. Dieses Paket war nicht unter den beiden, die ich genommen habe.`,
       },
     ],
   },
@@ -796,7 +854,18 @@ Weston, Florida, USA
         name: "Original Passenger List.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
+        clickable: true,
+        content: `# NG 241 · Passagierliste beim Boarding
+
+Archivkopie aus Hamburg vom 29.11., 07:58 Uhr. Auszug aus Sitzgruppe 09–16. Alle aufgeführten Personen wurden beim Einstieg erfasst.
+
+| Sitz | Name |
+| --- | --- |
+| 09 | Amelie Apfelduft |
+| 10 | Walter Winter |
+| 11 | Ben Birnbaum |
+| 12 | Niko Klaus |
+| 13 | Clara Christstern |`,
       },
       {
         id: 502,
@@ -804,7 +873,20 @@ Weston, Florida, USA
         name: "Modified Passenger List.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
+        clickable: true,
+        content: `# NG 241 · Nachgereichte Passagierliste
+
+Fassung aus Miami vom 29.11., 17:05 Uhr. Auszug für dieselbe Sitzgruppe.
+
+| Sitz | Name |
+| --- | --- |
+| 09 | Amelie Apfelduft |
+| 10 | als unbelegt nachgetragen |
+| 11 | Ben Birnbaum |
+| 12 | als unbelegt nachgetragen |
+| 13 | Clara Christstern |
+
+**Vermerk aus der Gepäckabfertigung:** Die zwei Sitzdatensätze wurden in getrennten Nachträgen geändert. Ein Grund für die Änderungen ist nicht dokumentiert.`,
       },
     ],
   },
@@ -821,7 +903,12 @@ Weston, Florida, USA
         name: "Lebenslauf Walter Winter.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
+        clickable: true,
+        content: `# Lebenslauf · Walter Winter
+
+Walter Winter arbeitete in der Versandabfertigung und wechselte anschließend als Assistent von Frida Frost zu Northpole Global. Er koordiniert Übergaben mit den Regionalpartnern und kennt die Abläufe an den Flughäfen.
+
+Spezialgebiet: Frachtlisten, Umladungen und kurzfristige Umbuchungen.`,
       },
       {
         id: 602,
@@ -829,7 +916,16 @@ Weston, Florida, USA
         name: "Chat – Frida & Walter.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
+        clickable: true,
+        content: `# Chat · Frida Frost und Walter Winter
+
+**27.11., 16:10 · Walter:** Wenn wir die Übergabe direkt am Flugzeug organisieren, sparen wir den zweiten Weg durch die Halle.
+
+**27.11., 16:12 · Frida:** Nur mit schriftlicher Freigabe. Bis dahin bleibt die normale Route bestehen.
+
+**28.11., 09:05 · Walter:** Die Freigabe wurde abgelehnt. Mein Plan ist damit vom Tisch.
+
+**28.11., 09:07 · Frida:** Verstanden. Bitte informiere die Abfertigung.`,
       },
       {
         id: 603,
@@ -837,7 +933,16 @@ Weston, Florida, USA
         name: "Arbeitsvertrag Walter Winter.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
+        clickable: true,
+        content: `# Arbeitsvertrag · Auszug
+
+**Arbeitgeber:** Northpole Global
+
+**Mitarbeiter:** Walter Winter
+
+**Funktion:** Assistent der Geschäftsführung, internationale Abfertigung
+
+Walter darf Transportunterlagen einsehen und Änderungen vorbereiten. Freigaben für außerplanmäßige Übergaben erteilt die Geschäftsführung.`,
       },
       {
         id: 604,
@@ -845,7 +950,15 @@ Weston, Florida, USA
         name: "Fluginformationen Walter.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
+        clickable: true,
+        content: `# Dienstreise · Walter Winter
+
+| Datum | Flug | Strecke | Zweck |
+| --- | --- | --- | --- |
+| 29.11. | NG 241 | Hamburg → Miami | Abfertigung vor Ort |
+| 30.11. | NG 242 | Miami → Hamburg | Rückreise |
+
+Für die Rückreise ist keine Paketübergabe im Reiseauftrag vermerkt.`,
       },
       {
         id: 605,
@@ -853,7 +966,15 @@ Weston, Florida, USA
         name: "Tickets Walter Winter.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
+        clickable: true,
+        content: `# Ticketbelege
+
+| Reisender | Datum | Flug | Handgepäck | Aufgabegepäck |
+| --- | --- | --- | --- | --- |
+| Walter Winter | 29.11. | NG 241 | 1 Stück | 0 Stück |
+| Walter Winter | 30.11. | NG 242 | 1 Stück | 0 Stück |
+
+Die Belege erfassen persönliches Reisegepäck. Fracht wird separat dokumentiert.`,
       },
       {
         id: 606,
@@ -861,15 +982,12 @@ Weston, Florida, USA
         name: "Notizzettel Passwort.txt",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
-      },
-      {
-        id: 607,
-        key: "walter-peter-chat",
-        name: "Chat – Walter & Peter.md",
-        type: "txt",
-        icon: "/icons/Notepad document.png",
-        clickable: false,
+        clickable: true,
+        content: `# Notiz von Walter
+
+Ersatzhandy · PIN für das Chatarchiv
+
+**${spyPhonePassword}**`,
       },
       {
         id: 608,
@@ -877,7 +995,25 @@ Weston, Florida, USA
         name: "Verschlüsselte Nachricht.txt",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
+        clickable: true,
+        content: `# Abgeschriebene Nachricht
+
+**${encodedMessage}**
+
+Handschriftlicher Vermerk am Rand: „Drei nach links. Sonderzeichen bleiben stehen.“`,
+      },
+      {
+        id: 610,
+        key: "walter-school-record",
+        name: "Schulnachweis Walter Winter.md",
+        type: "txt",
+        icon: "/icons/Notepad document.png",
+        clickable: true,
+        content: `# Schulnachweis · Walter Winter
+
+**Schule:** ${schoolArchive.school}
+
+**Klasse:** ${schoolArchive.className}`,
       },
       {
         id: 609,
@@ -885,7 +1021,14 @@ Weston, Florida, USA
         name: "Geständnis Walter Winter.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
+        clickable: true,
+        content: `# Geständnis · Walter Winter
+
+Frida lehnte meinen Vorschlag für eine direkte Übergabe am Flugzeug ab. Damit war die Sache für mich erledigt. Dann meldete sich Peter. Er hatte die alte Ausgabeliste vom Schulfest aufgehoben und drohte, sie zusammen mit meiner geänderten Fassung an Frida zu schicken. Ich hatte Angst, deswegen meine Arbeit zu verlieren.
+
+Peter wollte die Sendung mit der Endnummer **42** aus dem regulären Versand nehmen. Er sagte, er wolle öffentlich zeigen, dass bei Northpole Global Pakete verschwinden. Während des Stopps in Frankfurt legte ich das Paket in eine neutrale Transportkiste. Deshalb wurde die Sendungsnummer beim Entladen in Miami nicht mehr erfasst.
+
+In Halle B sagte ich Peter, wo die Kiste stand. Ich ging mit meiner Dokumentenmappe wieder hinaus. Was Peter nach der Kontrolle mit der Kiste gemacht hat, weiß ich nicht.`,
       },
     ],
   },
@@ -897,12 +1040,17 @@ Weston, Florida, USA
     icon: "/icons/Folder.png",
     files: [
       {
-        id: 701,
-        key: "security-camera-recording",
-        name: "Security Camera Recording.bmp",
-        type: "img",
-        icon: "/icons/Painting.png",
-        clickable: false,
+        id: 801,
+        key: "nikolaus-statement",
+        name: "Stellungnahme Nikolaus Co. KG.md",
+        type: "txt",
+        icon: "/icons/Notepad document.png",
+        clickable: true,
+        content: `# Stellungnahme · Nikolaus Co. KG
+
+Unser Vertreter Niko Klaus war am 29.11. zur Abstimmung der Abholung in Halle B. Seine Terminkarte trägt die Kennung **NK-04**. Dort sollte er Walter Winter um 16:48 Uhr treffen.
+
+Laut Übergabebogen hat Niko bei dem Termin lediglich die Abholpapiere quittiert. Eine Übernahme der gesuchten Sendung ist auf diesem Bogen nicht vermerkt.`,
       },
       {
         id: 702,
@@ -910,7 +1058,21 @@ Weston, Florida, USA
         name: "Security Log – Peter Present.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
+        clickable: true,
+        content: `# Sicherheitsprotokoll · Tor B
+
+**Datum:** 29.11.
+
+**Ort:** Frachtbereich, Miami International Airport. Alle Zeiten sind Ortszeiten.
+
+| Uhrzeit | Person | Richtung | Mitgeführte Gegenstände |
+| --- | --- | --- | --- |
+| 16:42 | Peter Present | Eingang | Kein Gepäck |
+| 16:46 | Walter Winter | Eingang | Dokumentenmappe |
+| 16:52 | Walter Winter | Ausgang | Dokumentenmappe |
+| 17:02 | Peter Present | Ausgang | Ein verschnürtes Paket ohne lesbares Etikett |
+
+Peter Present wurde zur Kontrolle angehalten. Das Etikett war auf der Aufnahme nicht lesbar. Das Protokoll enthält keine Sendungsnummer.`,
       },
     ],
   },
@@ -922,20 +1084,34 @@ Weston, Florida, USA
     icon: "/icons/Folder.png",
     files: [
       {
-        id: 801,
-        key: "nikolaus-statement",
-        name: "Aussage Nikolaus.md",
-        type: "txt",
-        icon: "/icons/Notepad document.png",
-        clickable: false,
-      },
-      {
         id: 802,
         key: "accomplices-statement",
-        name: "Aussage Komplizen.md",
+        name: "Bericht zur Paketsuche.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
+        clickable: true,
+        content: `# Hannahs Bericht zur Paketsuche
+
+Peter organisierte die Umleitung und Walter verbarg das Paket in der Kiste. Freddy hat zwei andere Pakete aus dem Flug genommen. In den Nachrichten und Übergabepapieren gibt es keinen Hinweis darauf, dass er von Peters Plan wusste. Freddy fliegt heute Weihnachtspakete aus und ist nicht erreichbar.
+
+Niko Klaus quittierte damals nur die regulären Abholpapiere. Jetzt hilft er uns bei der Suche. Er hat das Begleitblatt für Peters kontrollierte Kiste gefunden. Darauf steht als Ziel **Depot ${recoveryDepot}**. Das Depotverzeichnis ist angefordert.`,
+      },
+      {
+        id: 803,
+        key: "depot-directory",
+        name: "Depotverzeichnis Weston.md",
+        type: "txt",
+        icon: "/icons/Notepad document.png",
+        clickable: true,
+        content: `# Depotverzeichnis · Weston
+
+Die Straßenbezeichnungen sind interne Adressen im fiktiven Depotnetz.
+
+| Depot | Straße und Hausnummer |
+| --- | --- |
+| W-14 | Tannenweg 12 |
+| ${recoveryDepot} | ${recoveryAddress} |
+| W-42 | Sternenweg 42 |`,
       },
     ],
   },
@@ -952,7 +1128,22 @@ Weston, Florida, USA
         name: "Final Message.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
-        clickable: false,
+        clickable: true,
+        content: `# Abschlussbericht · Die Sendung ist wieder da
+
+Im Depot **${recoveryDepot}** am **${recoveryAddress}** wurde Peters verschnürte Kiste gefunden. Darin lag das ungeöffnete Paket mit der Sendungsnummer **JD0146 8392 7510 42**. Die Nummer bestätigt, dass es Hannahs gesuchte Sendung ist. Die Weihnachtsfrau bringt sie zur Empfängerfamilie.
+
+## Was auf NG 241 geschah
+
+Freddy räumte in einer späteren Befragung ein, dass er den Treibstoffmangel als Vorwand für die Landung benutzt hatte. Durch den Stopp verschaffte er sich Zeit für seine eigenen Diebstähle. Walter nutzte denselben Halt für Peters Plan. Das Geräusch, das Freddy in der Paketkammer hörte, passt zu Walters Schilderung, wie er die Kiste verschloss.
+
+Peter hatte Walter mit der alten Schulliste unter Druck gesetzt, um einen Fehler bei Northpole Global vorführen zu können. Walter verlegte das Paket in die Kiste. Peter nahm sie aus Halle B mit und ließ sie zum Depot bringen. Die Kiste lief als Fracht und stand deshalb auch nicht auf Walters Gepäckbelegen.
+
+## Was die anderen Spuren zeigen
+
+Der ursprüngliche Vorschlag an Frida war eine abgelehnte Änderung der regulären Übergabe. Frida war an Peters späterem Plan nicht beteiligt. Die Änderungen der Sitzdaten zeigen, dass die nachgereichte Liste unzuverlässig war. Sie belegen für sich weder einen Diebstahl noch, wer die Daten geändert hat.
+
+Die Begegnung im Kamera-Archiv deckt sich mit Nikos Stellungnahme zur regulären Abholung. Die Winterhilfe bestätigte die beiden Spenden als Beiträge zu ihrer Sammelaktion vom 30.11. Die Buchungsdaten allein belegten keine Bezahlung für einen Diebstahl.`,
       },
     ],
   },
@@ -962,6 +1153,7 @@ export const websites = [
   {
     id: 1,
     domain: "www.northpole-global.com",
+    key: "northpole-global",
     title: "Northpole Global",
     html: `
       <div style="
@@ -1154,6 +1346,15 @@ export const websites = [
               In den kommenden Wochen starten die ersten internationalen
               Transportverbindungen.
             </p>
+            <p>
+              Ansprechpartnerin: <strong>Frida Frost</strong><br>
+              Ihr Assistent <strong>Walter Winter</strong> koordiniert Rückfragen zu den Transporten.
+            </p>
+            <div style="margin-top: 16px; border-top: 1px solid #808080; padding-top: 8px;">
+              <strong>Kommentare</strong>
+              <p><strong>Niko Klaus:</strong> Unsere Firma freut sich auf die Zusammenarbeit bei der Verteilung.</p>
+              <p><strong>Peter Present:</strong> Mich interessiert, wer bei der Übergabe in Miami die Verantwortung übernimmt.</p>
+            </div>
           </div>
 
           <div style="
@@ -1187,7 +1388,8 @@ export const websites = [
   },
   {
     id: 2,
-    domain: "www.parcelsfirst.com",
+    domain: "www.parcelsfirst.us",
+    key: "parcelsfirst",
     title: "Parcels First",
     html: `
     <div style="
@@ -1382,7 +1584,11 @@ export const websites = [
             font-size: 19px;
             font-weight: bold;
           ">
-            Peter Present
+            Peter Present · Amerikanischer Weihnachtsmann
+          </div>
+          <div style="margin-top: 18px; border-top: 1px solid #808080; padding-top: 8px;">
+            <strong>Kommentar von Walter Winter</strong>
+            <p>Peter, wegen Miami: Lass uns das unter vier Augen besprechen.</p>
           </div>
         </div>
       </div>
@@ -1406,285 +1612,198 @@ export const websites = [
   {
     id: 3,
     domain: "www.schulakte.de",
+    key: "schulakte",
     title: "Schulakte.de",
-    html: `
-    <div style="
-      min-height: 100%;
-      background: #c0c0c0;
-      color: #000;
-      box-sizing: border-box;
-    ">
-      <div style="
-        background: #000080;
-        color: #ffffff;
-        padding: 10px;
-        border-top: 2px solid #ffffff;
-        border-left: 2px solid #ffffff;
-        border-right: 2px solid #404040;
-        border-bottom: 2px solid #404040;
-        margin-bottom: 6px;
-      ">
-        <div style="
-          display: flex;
-          align-items: center;
-          gap: 10px;
-        ">
-          <img
-            src="/icons/Documents Folder.png"
-            alt="Schulakte.de"
-            style="
-              width: 48px;
-              height: 48px;
-              object-fit: contain;
-              image-rendering: pixelated;
-              flex-shrink: 0;
-            "
-          />
-
-          <div>
-            <div style="
-              font-size: 27px;
-              font-weight: bold;
-              line-height: 1.1;
-              margin-bottom: 3px;
-            ">
-              SCHULAKTE.DE
-            </div>
-
-            <div style="
-              font-size: 18px;
-              font-weight: bold;
-              line-height: 1.2;
-            ">
-              Zentralarchiv für Schülerunterlagen
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div style="
-        background: #c0c0c0;
-        padding: 7px 9px;
-        margin-bottom: 8px;
-        border-top: 2px solid #ffffff;
-        border-left: 2px solid #ffffff;
-        border-right: 2px solid #404040;
-        border-bottom: 2px solid #404040;
-        font-size: 18px;
-        line-height: 1.4;
-      ">
-        <div style="
-          display: flex;
-          flex-wrap: wrap;
-          gap: 6px 18px;
-        ">
-          <span>Startseite</span>
-          <span>Archiv</span>
-          <span>Schülerakte</span>
-          <span>Hilfe</span>
-          <span>Kontakt</span>
-        </div>
-      </div>
-
-      <div style="
-        background: #ffffff;
-        padding: 16px;
-        border-top: 2px solid #808080;
-        border-left: 2px solid #808080;
-        border-right: 2px solid #ffffff;
-        border-bottom: 2px solid #ffffff;
-      ">
-        <div style="
-          text-align: center;
-          margin-bottom: 18px;
-          padding-bottom: 14px;
-          border-bottom: 1px solid #808080;
-        ">
-          <div style="
-            font-size: 30px;
-            font-weight: bold;
-            color: #000080;
-            line-height: 1.1;
-          ">
-            SCHÜLERAKTE ANFORDERN
-          </div>
-
-          <div style="
-            font-size: 17px;
-            color: #606060;
-            margin-top: 6px;
-          ">
-            Zugang zum deutschen Schularchiv
-          </div>
-        </div>
-
-        <div style="
-          background: #ffffcc;
-          border: 1px solid #808080;
-          padding: 10px;
-          margin-bottom: 18px;
-          font-size: 17px;
-          line-height: 1.4;
-        ">
-          Bitte geben Sie Schule und Klasse vollständig an.
-        </div>
-
-        <div style="
-          font-size: 19px;
-          line-height: 1.5;
-        ">
-          <div style="margin-bottom: 14px;">
-            <label style="
-              display: block;
-              font-weight: bold;
-              margin-bottom: 4px;
-            ">
-              Schule:
-            </label>
-
-            <input
-              id="school-input"
-              type="text"
-              placeholder="Name der Schule"
-              style="
-                width: 100%;
-                box-sizing: border-box;
-                background: #ffffff;
-                color: #000000;
-                font-size: 18px;
-                padding: 6px;
-                border-top: 2px solid #404040;
-                border-left: 2px solid #404040;
-                border-right: 2px solid #ffffff;
-                border-bottom: 2px solid #ffffff;
-                outline: none;
-              "
-            />
-          </div>
-
-          <div style="margin-bottom: 18px;">
-            <label style="
-              display: block;
-              font-weight: bold;
-              margin-bottom: 4px;
-            ">
-              Klasse:
-            </label>
-
-            <input
-              id="class-input"
-              type="text"
-              placeholder="z. B. 8B"
-              style="
-                width: 100%;
-                box-sizing: border-box;
-                background: #ffffff;
-                color: #000000;
-                font-size: 18px;
-                padding: 6px;
-                border-top: 2px solid #404040;
-                border-left: 2px solid #404040;
-                border-right: 2px solid #ffffff;
-                border-bottom: 2px solid #ffffff;
-                outline: none;
-              "
-            />
-          </div>
-
-          <button
-            id="school-submit"
-            style="
-              width: 100%;
-              background: #c0c0c0;
-              color: #000000;
-              font-size: 18px;
-              font-weight: bold;
-              padding: 8px;
-              border-top: 2px solid #ffffff;
-              border-left: 2px solid #ffffff;
-              border-right: 2px solid #404040;
-              border-bottom: 2px solid #404040;
-              cursor: pointer;
-            "
-          >
-            Schulakte anfordern
-          </button>
-
-          <div
-            id="school-result"
-            style="
-              display: none;
-              margin-top: 18px;
-              background: #eeeeee;
-              border-top: 2px solid #808080;
-              border-left: 2px solid #808080;
-              border-right: 2px solid #ffffff;
-              border-bottom: 2px solid #ffffff;
-              padding: 12px;
-              font-size: 18px;
-            "
-          >
-          </div>
-        </div>
-      </div>
-
-      <div style="
-        margin-top: 6px;
-        background: #c0c0c0;
-        padding: 6px 8px;
-        font-size: 14px;
-        border-top: 2px solid #808080;
-        border-left: 2px solid #808080;
-        border-right: 2px solid #ffffff;
-        border-bottom: 2px solid #ffffff;
-        text-align: center;
-      ">
-        Schulakte.de © 1997 · Zentrales Schularchiv
-      </div>
-    </div>
-  `,
+    component: SchoolArchivePage,
   },
 ];
 
 import EmailProgram from "../programs/EmailProgram";
 import InternetProgram from "../programs/InternetProgram";
 import FolderProgram from "../programs/FolderProgram";
-import ComputerProgram from "../programs/ComputerProgram";
 import DetectiveProgram from "../programs/DetectiveProgram";
-import MapsProgram from "../programs/MapsProgram";
+import DecryptorProgram from "../programs/DecryptorProgram";
+import QuizProgram from "../programs/QuizProgram";
+import SchoolArchivePage from "../programs/SchoolArchivePage";
+import AddressSearchProgram from "../programs/AddressSearchProgram";
+import CameraProgram from "../programs/CameraProgram";
+import SpyPhoneProgram from "../programs/SpyPhoneProgram";
+import PodcastProgram from "../programs/PodcastProgram";
 import BankingProgram from "../programs/BankingProgram";
 
-export const programs = [
-  { label: "Folders", icon: "/icons/Folder.png", program: FolderProgram },
-  { label: "Internet", icon: "/icons/Network.png", program: InternetProgram },
+export const northpolePodcast = {
+  title: "Wie die Weihnachtspost um die Welt kommt",
+  transcript: [
+    "Willkommen bei einer neuen Folge unseres Logistik-Podcasts. Heute geht es darum, wie Weihnachtspakete über den Atlantik gelangen.",
+    "Zuerst sammeln regionale Transporter die Sendungen ein und bringen sie zum Flughafen. Dort werden sie anhand ihrer Sendungsnummern erfasst und für die Verladung nach Ziel sortiert.",
+    "Die internationalen Weihnachtstransporte organisiert Northpole Global. In Miami übernimmt ein regionaler Partner die Pakete und bringt sie zu den Verteilzentren.",
+    "Ein Scan beim Verladen und ein weiterer beim Entladen zeigen, ob ein Paket mit dem Flug angekommen ist. Morgen stehen die Unterlagen zu Flug NG 241 für die Ermittlungen bereit.",
+  ],
+};
+
+export const emails = [
   {
+    id: "walter-confession-mail",
+    subject: "Walter hat ausgesagt",
+    sender: "Hannah Metz",
+    body: "Walters Geständnis liegt in seinem Ordner. Lies, womit Peter ihn unter Druck setzte und wie die Sendung aus der regulären Abfertigung verschwand.",
+    attachments: [],
+  },
+  {
+    id: "hannah-accomplices-question",
+    subject: "Wer hilft bei der Suche?",
+    sender: "Hannah Metz",
+    body: "Ich habe die Rollen und die neue Lagerspur im Ordner **Nikolaus** zusammengefasst. Achte darauf, wer beim Plan beteiligt war und wer uns jetzt bei der Suche hilft.",
+    attachments: [],
+  },
+  {
+    id: "depot-directory-tip",
+    subject: "Das Depotverzeichnis ist da",
+    sender: "Hannah Metz",
+    body: "Im Ordner **Nikolaus** liegt das Verzeichnis. Gleiche die Kennung aus dem Bericht damit ab und melde die Adresse im Programm **Adresssuche**.",
+    attachments: [],
+  },
+  {
+    id: "final-thank-you",
+    subject: "Das Weihnachtspaket ist wieder da",
+    sender: "Die Weihnachtsfrau",
+    body: "Danke, dass du die Spur bis zum Depot verfolgt hast. Die Sendung ist vollständig und wird noch heute zur Familie gebracht. Hannahs Abschlussbericht liegt im Ordner **Case Resolution**. Frohe Weihnachten!",
+    attachments: [],
+  },
+  {
+    id: "school-archive-tip",
+    subject: "Die Spur aus der Schulzeit",
+    sender: "Hannah Metz",
+    body: "Im Ordner **Walter Winter** liegt ein Schulnachweis. Öffne **schulakte.de** im Internet-Programm und trage Schule und Klasse ein. Die Akte lässt sich sofort einsehen.",
+    attachments: [],
+  },
+  {
+    id: "parcels-first-tip",
+    subject: "Peters privater Blog",
+    sender: "Hannah Metz",
+    body: "Ich habe die Adresse von Parcels First gefunden: **www.parcelsfirst.us**. Schau dir an, wer den Blog betreibt und wer sich unter dem Beitrag zu Wort meldet.",
+    attachments: [],
+  },
+  {
+    id: "spy-phone-found",
+    subject: "Walters Ersatzhandy",
+    sender: "Hannah Metz",
+    body: "Wir haben Walters Ersatzhandy gefunden. Die Notiz dazu liegt in seinem Ordner. Heb das Passwort auf. Der Chatverlauf wird noch für die Auswertung vorbereitet.",
+    attachments: [],
+  },
+  {
+    id: "spy-phone-chat-ready",
+    subject: "Der Chatverlauf steht bereit",
+    sender: "Hannah Metz",
+    body: "Du kannst jetzt das **Spionhandy** öffnen und den Chat mit dem Passwort aus Walters Notiz ansehen.",
+    attachments: [],
+  },
+  {
+    id: "security-followup",
+    subject: "Zwei Standbilder aus Halle B",
+    sender: "Hannah Metz",
+    body: "Im **Kamera-Archiv** findest du den Ausschnitt aus Halle B. Die Nikolaus Co. KG hat uns eine Stellungnahme geschickt. Du findest sie im Ordner **Security**. Das Protokoll vom Kontrolltor kommt morgen.",
+    attachments: [],
+  },
+  {
+    id: "nikolaus-company-response",
+    subject: "Protokoll vom Kontrolltor",
+    sender: "Hannah Metz",
+    body: "Das Protokoll liegt jetzt im Ordner **Security**. Vergleiche für jede Person, was sie beim Betreten und Verlassen des Frachtbereichs bei sich hatte.",
+    attachments: [],
+  },
+  {
+    id: "northpole-website-tip",
+    subject: "Die Website von Northpole Global",
+    sender: "Hannah Metz",
+    body: "Das Internet-Programm ist jetzt verfügbar. Gib **www.northpole-global.com** in die Adressleiste ein und lies die Pressemitteilung und die Kommentare darunter.",
+    attachments: [],
+  },
+  {
+    id: "freddy-statement-mail",
+    subject: "Freddy hat eine Aussage gemacht",
+    sender: "Hannah Metz",
+    body: "Im Ordner **Freddy Backup** liegt jetzt Freddys Aussage. Vergleiche die Sendungsnummern mit der Nummer aus meiner ersten E-Mail und achte darauf, was er an Bord gehört hat.",
+    attachments: [],
+  },
+  {
+    id: "airport-interview",
+    subject: "Freddy widerspricht dem Flugbericht",
+    sender: "Hannah Metz",
+    body: "Ich habe Freddy am Flughafen auf die Notlandung angesprochen. Das Interview liegt im Ordner **Ladungslisten**. Vergleiche seine Aussage mit dem Flugbericht von gestern.",
+    attachments: [],
+  },
+  {
+    id: "bank-statements",
+    subject: "Zwei Kontoauszüge für den Vergleich",
+    sender: "Hannah Metz",
+    body: "In **Money Flow** liegen die für den Fall bereitgestellten Auszüge von Freddy Fliegerich und Niko Klaus. Vergleiche die Buchungen vor und nach dem Verschwinden der Sendung am 29.11. Achte auf Datum und Verwendungszweck.",
+    attachments: [],
+  },
+  {
+    id: "northpole-podcast-info",
+    subject: "Wie kommen die Pakete über den Atlantik?",
+    sender: "Hannah Metz",
+    body: "Im MediaPlayer findest du eine Podcastfolge zur internationalen Paketverteilung. Hör dir an, wer die Transporte organisiert. Den Flugbericht und die Passagierübersicht stelle ich dir morgen zu den Ladungslisten.",
+    attachments: [],
+  },
+  {
+    id: "hannah-case-start",
+    subject: "Ein Weihnachtspaket ist verschwunden",
+    sender: "Hannah Metz",
+    body: `Hallo,
+
+ich brauche deine Hilfe. Ein Weihnachtspaket von Kiel nach Weston in Florida ist verschwunden. Die Sendungsnummer lautet **JD0146 8392 7510 42**.
+
+Öffne **Sherlock 95** und bestätige dort zuerst, von wem der Auftrag kommt. Morgen stelle ich dir die Versandunterlagen im Ordner **Shipment Tracking** bereit.
+
+Danke für deine Hilfe!
+
+Hannah Metz`,
+    attachments: [],
+  },
+];
+
+export const programs = [
+  { key: "address-search", label: "Adresssuche", icon: "/icons/Agent.png", program: AddressSearchProgram },
+  { key: "camera", label: "Kamera-Archiv", icon: "/icons/Painting.png", program: CameraProgram },
+  { key: "folders", label: "Folders", icon: "/icons/Folder.png", program: FolderProgram },
+  { key: "internet", label: "Internet", icon: "/icons/Network.png", program: InternetProgram },
+  {
+    key: "email",
     label: "E-Mail",
     icon: "/icons/Mailbox.png",
     program: EmailProgram,
   },
   {
+    key: "sherlock95",
     label: "Sherlock 95",
     icon: "/icons/Agent.png",
     program: DetectiveProgram,
   },
   {
+    key: "bank",
     label: "Money Flow",
     icon: "/icons/MasterCard.png",
     program: BankingProgram,
   },
   {
+    key: "decryptor",
     label: "decryptor.exe",
     icon: "/icons/Drive2.png",
-    program: MapsProgram,
+    program: DecryptorProgram,
   },
+  { key: "quiz", label: "Befragung", icon: "/icons/Notepad document.png", program: QuizProgram },
   {
-    label: "Messenger",
+    key: "chat",
+    label: "Spionhandy",
     icon: "/icons/Drive2.png",
-    program: MapsProgram,
+    program: SpyPhoneProgram,
   },
   {
+    key: "audio-player",
     label: "MediaPlayer",
     icon: "/icons/Drive2.png",
-    program: MapsProgram,
+    program: PodcastProgram,
   },
 ];
