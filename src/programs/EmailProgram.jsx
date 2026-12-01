@@ -3,7 +3,7 @@ import ReactMarkdown from "react-markdown";
 import Win95Audio from "../components/Audio";
 import { emails } from "../data/data";
 
-export default function EmailProgram({ game }) {
+export default function EmailProgram({ game, onOpenProgram }) {
   const [selectedId, setSelectedId] = useState(null);
   const [attachment, setAttachment] = useState(null);
   const unlocked = game.unlocked("emails");
@@ -28,6 +28,15 @@ export default function EmailProgram({ game }) {
           <h2 className="text-3xl">{email.subject}</h2>
           <p className="text-mid-dark">Von: {email.sender}</p>
           <ReactMarkdown>{email.body}</ReactMarkdown>
+          {email.openProgram && game.unlocked("programs").has(email.openProgram) && (
+            <button
+              type="button"
+              className="material-out active:material-in self-start px-3 py-1"
+              onClick={() => onOpenProgram(email.openProgram)}
+            >
+              Detektiv-App öffnen
+            </button>
+          )}
           <div className="flex flex-wrap gap-1">
             {email.attachments.map((item) => (
               <button

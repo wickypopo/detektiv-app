@@ -1751,15 +1751,31 @@ export const emails = [
     id: "hannah-case-start",
     subject: "Ein Weihnachtspaket ist verschwunden",
     sender: "Hannah Metz",
-    body: `Hallo,
+    body: `Meine liebste Familie,
 
-ich brauche deine Hilfe. Ein Weihnachtspaket von Kiel nach Weston in Florida ist verschwunden. Die Sendungsnummer lautet **JD0146 8392 7510 42**.
+ich brauche dringend eure Hilfe!
 
-Öffne **Sherlock 95** und bestätige dort zuerst, von wem der Auftrag kommt. Morgen stelle ich dir die Versandunterlagen im Ordner **Shipment Tracking** bereit.
+Ein schreckliches Weihnachtsverbrechen ist geschehen: Mein Weihnachtspaket, das eigentlich für euch bestimmt war, ist spurlos verschwunden!
 
-Danke für deine Hilfe!
+Als eure Auftraggeberin fordere ich euch hiermit offiziell auf, die Ermittlungen aufzunehmen. Ich zähle auf eure detektivischen Fähigkeiten, euren Spürsinn und natürlich euren unerschütterlichen Familienzusammenhalt.
 
-Hannah Metz`,
+Aber Vorsicht! Diese Mission ist streng geheim und nicht jeder darf an die Ermittlungsakte.
+
+Um Zugang zu den entscheidenden Hinweisen zu erhalten, müsst ihr zunächst ein Passwort knacken.
+
+Findet die Anfangsbuchstaben aller Namen der Familie und bringt sie in die richtige Reihenfolge – und zwar chronologisch nach dem Alter, beginnend mit der ältesten Person bis hin zur jüngsten.
+
+Setzt anschließend alle Anfangsbuchstaben zusammen. Das Ergebnis ist euer geheimes Passwort für den Sherlog 95-Zugang.
+
+Erst wenn ihr das richtige Passwort gefunden habt, könnt ihr eure Ermittlungen fortsetzen und euch auf die Suche nach meinem verschwundenen Weihnachtspaket machen.
+
+Die Zeit läuft, meine Lieben! Weihnachten wartet nicht!
+
+Ich vertraue auf euch.
+
+Mit Weihnachtsgrüßen  
+Eure Hannah`,
+    openProgram: "sherlock95",
     attachments: [],
   },
 ];

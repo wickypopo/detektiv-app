@@ -58,7 +58,7 @@ export default function DetectiveProgram({ game }) {
             onClick={() => setDay(number)}
             className="material-out active:material-in flex justify-between gap-2 p-2 text-left disabled:text-gray-600"
           >
-            <span>Tag {number}: {path[number].title}</span>
+            <span>{path[number].title}</span>
             <span>
               {game.availableDays.includes(number)
                 ? (game.solvedDays.includes(number) ? "Gelöst" : "Offen")

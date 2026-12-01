@@ -53,6 +53,10 @@ function Desktop() {
             key={app.key}
             app={app}
             game={game}
+            onOpenProgram={(key) => {
+              const program = programs.find((item) => item.key === key);
+              if (program && unlockedPrograms.has(key)) openApp(program);
+            }}
             minimized={minimized}
             onMinimize={() => setMinimized(true)}
             onClose={() => setApp(null)}
