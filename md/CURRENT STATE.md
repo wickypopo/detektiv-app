@@ -8,6 +8,8 @@ Zuletzt aktualisiert am 28. November 2026.
 
 ## Aktueller Stand
 
+Die Leiste für den Familien-Spielstand ist auf dem Desktop vorerst ausgeblendet.
+
 Tag 1 ist direkt nach dem Login verfügbar, auch vor dem ursprünglichen Startdatum. Ab Tag 2 gelten die geplanten Freischaltdaten.
 
 Alle 24 Tage sind spielbar. Sherlock 95 verwendet die zentralen Falltage. Ab Tag 2 werden Aufgaben und Beweismittel nach Kalenderdatum (Europe/Berlin) freigeschaltet. Gelöste Tage bleiben im selben Browser gespeichert.
@@ -63,6 +65,26 @@ Zum lokalen Testen `npm run dev` starten und an die angezeigte URL `?day=1` bis 
 - [ ] Mit einer Person testen, die den Fall noch nicht kennt.
 
 ## Entwicklungsprotokoll
+
+- **1. Dezember 2026** – E-Mails zeigen das Datum ihres Falltags in der Übersicht und in der geöffneten Mail. Der Posteingang zeigt die neuesten Mails zuerst.
+
+- **1. Dezember 2026** – Die Taskleiste zeigt wieder Start und den versenkten Bereich mit Lautsprecher und AM/PM-Uhr. Der Fensterbutton erscheint beim Minimieren.
+
+- **1. Dezember 2026** – Tag 8 zeigt die vollständigen Kontoauszüge mit Kontoständen in Money Flow. Hannahs bestehende Mail und Sherlock 95 führen zum Vergleich am 29.11. Beide Ja/Nein-Fragen erwarten „Ja“.
+
+- **1. Dezember 2026** – Tag 7 um den Zeitungsausschnitt zu Nikolaus’ Spendenaufruf im Ordner Freddy Backup ergänzt.
+
+- **1. Dezember 2026** – Hannahs Recherche-Mail zusammen mit Freddys Unterlagen für Tag 7 freigeschaltet und die Spielübersicht ergänzt.
+
+- **1. Dezember 2026** – Hannahs E-Mail zu den Transportlisten für Tag 2 freigeschaltet und die Spielübersicht ergänzt.
+
+- **1. Dezember 2026** – Tag 6 um drei Audioaussagen im Ordner Flughafenbefragungen und Hannahs neue Mail ergänzt. Sherlock 95 akzeptiert Freddy oder die Hilfe-Option. Lint und Produktions-Build erfolgreich.
+
+- **1. Dezember 2026** – Tag 5 um den offiziellen Flugbericht mit 50 Passagieren und Hannahs E-Mail ergänzt. Der Bericht ordnet NPG 2911 der in den Versandunterlagen verwendeten Flugnummer NG 241 zu. Lint und Produktions-Build erfolgreich.
+
+- **1. Dezember 2026** – Tag 4 spielt die Podcastaufnahme im MediaPlayer ab und zeigt Hannahs neue E-Mail. Das Transkript bleibt verfügbar. Lint und Produktions-Build erfolgreich.
+
+- **1. Dezember 2026** – Die Leiste für den Familien-Spielstand auf dem Desktop ausgeblendet. Lint und Produktions-Build erfolgreich.
 
 - **28. November 2026** – Alle 24 Tage anhand der sichtbaren Hinweise in einem frischen Chrome-Profil gelöst und nach dem Neuladen geprüft. Fragen, Storylogik und Ressourcen dokumentiert. Die Rätsel selbst blieben bei diesem Review in ihrem bestehenden Stand.
 - **28. November 2026** – Fensterbedienung, Fokus beim Öffnen, Login-Abbruch, schmales Layout und horizontales Scrollen von Dokumenttabellen überarbeitet. Beim Abgleich der Ladungslisten zwei widersprüchliche Zielorte für Freddys Sendungen auf Miami korrigiert. Chrome bei 320 Pixeln mit allen Programmfenstern, Fensteraktionen und der finalen Antwort geprüft. Build und Lint erfolgreich.

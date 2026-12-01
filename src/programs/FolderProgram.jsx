@@ -91,7 +91,16 @@ export default function FolderProgram({ game }) {
             <span className="mb-2 text-2xl font-semibold leading-none sm:text-3xl">
               {file.name}
             </span>
-            <ReactMarkdown
+            {file.type === "audio" ? (
+              <audio
+                key={file.key}
+                aria-label={file.name}
+                className="w-full"
+                controls
+                preload="metadata"
+                src={import.meta.env.BASE_URL + file.src}
+              />
+            ) : <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={{
                 table: ({ children }) => (
@@ -129,7 +138,7 @@ export default function FolderProgram({ game }) {
               }}
             >
               {file.content}
-            </ReactMarkdown>
+            </ReactMarkdown>}
           </div>
         ) : null}
       </div>

@@ -47,6 +47,7 @@ export default function BottomBar({ app, minimized, onRestore }) {
     new Date().toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit",
+      hour12: true,
     }),
   );
   useEffect(() => {
@@ -56,6 +57,7 @@ export default function BottomBar({ app, minimized, onRestore }) {
           new Date().toLocaleTimeString([], {
             hour: "2-digit",
             minute: "2-digit",
+            hour12: true,
           }),
         ),
       1000,
@@ -105,31 +107,30 @@ export default function BottomBar({ app, minimized, onRestore }) {
           </div>
         ) : null}
 
-        <div className="relative bottom-bar flex items-center gap-2 bg-mid p-2 leading-none">
+        <div className="relative bottom-bar bg-mid px-2 py-2 text-2xl uppercase leading-none flex justify-between">
           <button
             onClick={() => setOpenMenu((prev) => !prev)}
             aria-expanded={openMenu}
-            className="flex shrink-0 items-center gap-1 material-out active:material-in px-2 py-2 sm:px-4"
+            className="flex items-center gap-2 material-out active:material-in px-4 py-2"
           >
             {" "}
-            <img src="/icons/Windows.png" alt="" className="size-6" />
-            <span className="text-xl sm:text-3xl">Start</span>
+            <img src="/icons/Windows.png" alt="" />
+            <span className="text-3xl">Start</span>
           </button>
-          {app && (
+          {app && minimized && (
             <button
               type="button"
               aria-label={`Fenster wieder öffnen: ${app.label}`}
-              disabled={!minimized}
               onClick={onRestore}
-              className={`min-w-0 max-w-48 truncate px-2 py-2 text-left text-lg ${minimized ? "material-out active:material-in" : "material-in"}`}
+              className="material-out active:material-in min-w-0 max-w-48 truncate px-2 py-2 text-left text-lg"
             >
               {app.label}
             </button>
           )}
-          <div className="ml-auto flex shrink-0 items-center gap-1 material-in px-2 py-2">
+          <div className="flex items-center gap-2 material-in px-4 py-2">
             {" "}
-            <img src="/icons/Clock.png" alt="" className="hidden size-6 sm:block" />
-            <span className="whitespace-nowrap text-lg sm:text-2xl">{value}</span>
+            <img src="/icons/Clock.png" alt="" />
+            <span className="text-3xl w-40 text-right">{value}</span>
           </div>
         </div>
       </div>

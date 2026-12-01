@@ -1,7 +1,6 @@
 import { useState } from "react";
 import BottomBar from "../components/BottomBar";
 import DesktopIcon from "../components/DesktopIcon";
-import FamilyGame from "../components/FamilyGame";
 import Modal from "../components/Modal";
 import { programs } from "../data/data";
 import useGame from "../game/useGame";
@@ -34,7 +33,6 @@ function Desktop() {
 
   return (
     <div className="flex h-dvh w-full flex-col">
-      <FamilyGame family={game.family} solvedDays={game.solvedDays} />
       <section className="relative min-h-0 flex-1">
         <div
           inert={Boolean(app && !minimized)}

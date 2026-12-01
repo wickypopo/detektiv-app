@@ -1,14 +1,27 @@
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import Win95Audio from "../components/Audio";
-import { emails } from "../data/data";
+import { emails, path } from "../data/data";
+
+function MailDate({ date }) {
+  if (!date) return null;
+  const [year, month, day] = date.split("-");
+  return <time dateTime={date}>{day}.{month}.{year}</time>;
+}
 
 export default function EmailProgram({ game, onOpenProgram }) {
   const [selectedId, setSelectedId] = useState(null);
   const [attachment, setAttachment] = useState(null);
   const unlocked = game.unlocked("emails");
   const newlyUnlocked = game.newlyUnlocked("emails");
-  const inbox = emails.filter((mail) => unlocked.has(mail.id));
+  const caseDays = Object.values(path);
+  const inbox = emails
+    .filter((mail) => unlocked.has(mail.id))
+    .map((mail) => ({
+      ...mail,
+      date: caseDays.find((day) => day.unlocks.emails.includes(mail.id))?.unlockDate,
+    }))
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
   const email = inbox.find((mail) => mail.id === selectedId);
 
   return (
@@ -26,7 +39,9 @@ export default function EmailProgram({ game, onOpenProgram }) {
             Zurück zum Posteingang
           </button>
           <h2 className="text-3xl">{email.subject}</h2>
-          <p className="text-mid-dark">Von: {email.sender}</p>
+          <p className="text-mid-dark">
+            Von: {email.sender} · <MailDate date={email.date} />
+          </p>
           <ReactMarkdown>{email.body}</ReactMarkdown>
           {email.openProgram && game.unlocked("programs").has(email.openProgram) && (
             <button
@@ -61,7 +76,9 @@ export default function EmailProgram({ game, onOpenProgram }) {
             className="relative flex flex-col border-b-2 border-mid bg-white p-2 pr-10 text-left"
           >
             <span>{mail.subject}</span>
-            <span className="text-mid-dark">Von: {mail.sender}</span>
+            <span className="text-mid-dark">
+              Von: {mail.sender} · <MailDate date={mail.date} />
+            </span>
             {newlyUnlocked.has(mail.id) && (
               <img
                 src="/icons/small/new.png"

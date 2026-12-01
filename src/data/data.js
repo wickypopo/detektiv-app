@@ -38,15 +38,15 @@ export const path = {
         "ups-transport-overview",
       ],
       websites: [],
-      emails: [],
+      emails: ["hannah-shipment-tracking"],
     },
   },
 
   3: {
     title: "Ladungslisten",
     task: "Suche die Sendungsnummer aus der DHL-Auftragsbestätigung in den Ladungslisten. Vergleiche, wo sie zuletzt erfasst wurde.",
-    question:
-      "Auf welchem Transportabschnitt muss das Paket verschwunden sein?",
+    question: "Wo ist das Paket vermutlich verloren gegangen?",
+    choices: ["DHL-KI-091", "NG 241", "UPS-MIA-143"],
     answer: "NG 241",
     unlockDate: "2026-12-03",
 
@@ -59,7 +59,7 @@ export const path = {
         "ups-package-loading-list",
       ],
       websites: [],
-      emails: [],
+      emails: ["hannah-loading-lists"],
     },
   },
 
@@ -83,7 +83,7 @@ export const path = {
   5: {
     title: "Fluginformationen",
     task: "Untersuche Passagierliste, Pilot und Flugbericht.",
-    question: "Wer war Pilot des Fluges NG 241?",
+    question: "Wer war laut offiziellem Flugbericht der Pilot?",
     answer: "Freddy Fliegerich",
     unlockDate: "2026-12-05",
 
@@ -92,21 +92,26 @@ export const path = {
       folders: [],
       files: ["flight-report-ng241", "passenger-overview-ng241"],
       websites: [],
-      emails: [],
+      emails: ["hannah-flight-report"],
     },
   },
 
   6: {
     title: "Interview am Flughafen",
-    task: "Vergleiche Freddys Interview mit dem gemeldeten Grund für die Notlandung im Flugbericht.",
-    question: "Hatte NG 241 laut Freddy vor der Landung in Frankfurt genug Treibstoff? Antworte mit Ja oder Nein.",
-    answer: "Ja",
+    task: "Höre die drei Aussagen im Ordner Flughafenbefragungen.",
+    question: "Wer ist euch besonders suspekt?",
+    choices: ["Herr Hansen", "Freddy Fliegerich", "Keine Ahnung, hilf uns bitte"],
+    answer: "Freddy Fliegerich",
+    acceptedAnswers: ["Keine Ahnung, hilf uns bitte"],
+    incorrectChoiceFeedback: "Hört euch die Aussagen noch einmal an.",
+    helpChoice: "Keine Ahnung, hilf uns bitte",
+    helpFeedback: "Achtet auf Freddy Fliegerich und vergleicht seine Aussage mit dem Flugbericht. Aufgabe gelöst.",
     unlockDate: "2026-12-06",
 
     unlocks: {
       programs: [],
-      folders: [],
-      files: ["freddy-airport-interview"],
+      folders: ["airport-statements"],
+      files: ["airport-statement-1", "airport-statement-2", "airport-statement-3", "freddy-airport-interview"],
       websites: [],
       emails: ["airport-interview"],
     },
@@ -128,19 +133,20 @@ export const path = {
         "freddy-duty-roster",
         "freddy-report",
         "missing-packages-article",
+        "nikolaus-donation-article",
       ],
       websites: [],
-      emails: [],
+      emails: ["hannah-freddy-research"],
     },
   },
 
   8: {
     title: "Kontoauszüge",
-    task: "Vergleiche Freddys und Nikolaus' Kontobewegungen.",
-    question:
-      "Welche auffälligen Zahlungen tauchen nach den Paketdiebstählen auf?",
-    answer: "Spenden",
-    acceptedAnswers: ["Spende", "Spendenzahlungen"],
+    task: "Vergleiche in Money Flow, was die beiden Kontoauszüge über die finanzielle Lage am 29.11. verraten. Ein mögliches Motiv ist noch kein Beweis.",
+    questions: [
+      { question: "Hatte Freddy am 29.11. einen Grund, ein Paket zu klauen?", choices: ["Ja", "Nein"], answer: "Ja" },
+      { question: "Hatte der Nikolaus Niko Klaus am 29.11. einen Grund, ein Paket zu klauen?", choices: ["Ja", "Nein"], answer: "Ja" },
+    ],
     unlockDate: "2026-12-08",
 
     unlocks: {
@@ -429,6 +435,20 @@ export const path = {
 };
 
 export const folders = [
+  {
+    key: "airport-statements",
+    name: "Flughafenbefragungen",
+    icon: "/icons/Folder.png",
+    files: [1, 2, 3].map((number) => ({
+      id: `airport-statement-${number}`,
+      key: `airport-statement-${number}`,
+      name: `Aussage ${number}.mpeg`,
+      type: "audio",
+      icon: "/icons/Notepad document.png",
+      clickable: true,
+      src: `sounds/aussage_${number}.mpeg`,
+    })),
+  },
   {
     id: 1,
     key: "shipment-tracking",
@@ -722,7 +742,7 @@ Die Sendung **JD0146 8392 7510 42** stand auf der erwarteten Frachtliste. Beim E
       {
         id: 904,
         key: "flight-report-ng241",
-        name: "Flugbericht NG 241.md",
+        name: "Flugbericht NPG 2911.md",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -730,30 +750,107 @@ Die Sendung **JD0146 8392 7510 42** stand auf der erwarteten Frachtliste. Beim E
         content: `# NORTHPOLE GLOBAL
 ## OFFIZIELLER FLUGBERICHT
 
-*Dokumentennummer:* NPG-FR-2911-087  
-*Flugnummer:* NG 241
+**Dokumentennummer:** NPG-FR-2911-087  
+**Flugnummer:** NPG 2911  
+**Datum:** 29. November  
+**Abflughafen:** Hamburg (HAM)  
+**Zwischenlandung:** Frankfurt am Main (FRA)  
+**Zielflughafen:** Miami International Airport (MIA)
 
-*Datum:* 29. November  
-*Abflughafen:* Hamburg (HAM)  
-*Außerplanmäßige Landung:* Frankfurt am Main (FRA)
+*In den Versandunterlagen ist derselbe Flug als NG 241 erfasst.*
 
-*Zielflughafen:* Miami International Airport (MIA)
-
-### Flugbesatzung
+### 1. Flugbesatzung
 
 | Funktion | Name |
 |---|---|
 | Pilot | Freddy Fliegerich |
 
-### Flugverlauf
+### 2. Passagierliste (alphabetisch)
+
+| Nr. | Name |
+|---:|---|
+| 01 | Amelie Apfelduft |
+| 02 | Anna Ausstecherle |
+| 03 | Anton Advent |
+| 04 | Bastian Bimmel |
+| 05 | Benno Zimtstern |
+| 06 | Bruno Bratapfel |
+| 07 | Clara Christkind |
+| 08 | Ella Eiskristall |
+| 09 | Emil Engel |
+| 10 | Emilia Engel |
+| 11 | Erik Eiszapfen |
+| 12 | Finn Flocke |
+| 13 | Frieda Flockenwirbel |
+| 14 | Fritz Flocke |
+| 15 | Greta Glitzer |
+| 16 | Greta Glöckchen |
+| 17 | Holly Jolly |
+| 18 | Hugo Holzspielzeug |
+| 19 | Hugo Schneekristall |
+| 20 | Ida Ilex |
+| 21 | Ida Immergrün |
+| 22 | Jakob Jingle |
+| 23 | Karl Krippenbauer |
+| 24 | Klara Kerzenschein |
+| 25 | Klaus Kugelmann |
+| 26 | Leni Lametta |
+| 27 | Lotte Lebkuchen |
+| 28 | Lotta Lichterglanz |
+| 29 | Maja Mistelzweig |
+| 30 | Marie Mandel |
+| 31 | Max Mützenberger |
+| 32 | Moritz Mandelkern |
+| 33 | Moritz Mütze |
+| 34 | Nele Nussknacker |
+| 35 | Niko Klaus |
+| 36 | Ole Ofenplätzchen |
+| 37 | Oskar Ochs |
+| 38 | Oskar Tannengrün |
+| 39 | Paul Punsch |
+| 40 | Paula Päckchen |
+| 41 | Paula Puderzucker |
+| 42 | Rosa Rentier |
+| 43 | Selma Schneemann |
+| 44 | Susi Schneeflocke |
+| 45 | Theo Tannenduft |
+| 46 | Theo Zuckerstange |
+| 47 | Tilda Tannenzweig |
+| 48 | Tim Tannenbaum |
+| 49 | Walter Winter |
+| 50 | Willi Weihnachtsstern |
+
+### 3. Flugverlauf
 
 | Ereignis | Uhrzeit |
 |---|---|
 | Abflug Hamburg | 08:15 Uhr |
-| Notlandung in Frankfurt. Gemeldeter Grund: zu wenig Treibstoff | 10:40 Uhr |
+| Zwischenlandung Frankfurt | 10:40 Uhr |
 | Abschluss Betankung | 11:35 Uhr |
 | Weiterflug nach Miami | 11:45 Uhr |
-| Ankunft Miami | 16:20 Uhr |`,
+| Ankunft Miami | 16:20 Uhr |
+
+Aufgrund einer fehlerhaften Treibstoffkalkulation wurde bei der Zwischenlandung in Frankfurt festgestellt, dass die verbleibende Treibstoffmenge für den Weiterflug nicht ausreichend war.
+
+Aus Sicherheitsgründen wurde eine außerplanmäßige Zwischenlandung zur Betankung durchgeführt.
+
+Nach Abschluss des Tankvorgangs konnte der Flug problemlos fortgesetzt werden.
+
+### 4. Frachtstatus
+
+Laut abschließender Meldung wurde die gesamte Ladung vollständig und unbeschädigt am Zielflughafen angeliefert.
+
+- **Besondere Vorkommnisse:** Keine weiteren gemeldet.
+- **Frachtstatus:** Vollständig zugestellt.
+
+### 5. Abschlussbemerkung
+
+Abgesehen von der ungeplanten Zwischenlandung in Frankfurt verlief der Flug ohne weitere Zwischenfälle. Die gesamte Ladung wurde am Zielflughafen Miami entladen und an die zuständige Weihnachtslogistik übergeben.
+
+**Bericht erstellt durch:** Flug- und Transportkoordination  
+**Northpole Global**
+
+**Dokumentstatus:** FREIGEGEBEN – INTERN`,
       },
       {
         id: 912,
@@ -854,6 +951,33 @@ Die Reportage entstand vor dem Vorfall auf NG 241.`,
 Nach mehreren Meldungen über fehlende Weihnachtspakete hat unsere Redaktion bei Niko Klaus nachgefragt. Seine Nikolaus-Firma arbeite bei der Verteilung mit Fluggesellschaften zusammen, teilte er mit. Zu den einzelnen Sendungen wollte er sich nicht äußern.
 
 Die Fluggesellschaften prüfen noch, ob die Vorfälle zusammenhängen.`,
+      },
+      {
+        id: 309,
+        key: "nikolaus-donation-article",
+        name: "Nikolaus bittet um Unterstützung.md",
+        type: "txt",
+        icon: "/icons/Notepad document.png",
+        clickable: true,
+        content: `**Nordpol-Kurier · 27. November**
+
+---
+
+# Wenn Mandarinen und Nüsse nicht mehr reichen – Nikolaus bittet um Unterstützung
+
+**Die Kosten für Nikolaus-Geschenke steigen: Immer häufiger wünschen sich Kinder mehr als die traditionellen Kleinigkeiten. Nun wird die Finanzierung für den Nikolaus zunehmend zum Problem.**
+
+Mandarinen, Nüsse und ein paar Süßigkeiten im Stiefel – lange Zeit waren das die klassischen Nikolaus-Geschenke. Doch die Zeiten ändern sich. Viele Kinder freuen sich inzwischen über kleine Spielsachen, Bücher oder andere Überraschungen. Was für die Kinder eine schöne Freude ist, stellt den Nikolaus vor eine immer größere finanzielle Herausforderung.
+
+„Ich mache meine Arbeit wirklich gerne. Es ist jedes Jahr schön, die leuchtenden Kinderaugen zu sehen“, erzählt Nikolaus. „Aber die Preise sind gestiegen und mit Mandarinen und Nüssen allein sind viele Kinder heute leider nicht mehr zufrieden. Ich möchte niemanden enttäuschen, aber ich kann die zusätzlichen Geschenke nicht mehr alle aus eigener Tasche bezahlen.“
+
+Besonders schwierig sei es, alle Kinder gleichermaßen zu berücksichtigen. Schließlich soll kein Kind leer ausgehen. Der Nikolaus steht deshalb vor der Frage, wie er seine Tradition auch in Zukunft fortführen kann, ohne dabei selbst in finanzielle Schwierigkeiten zu geraten.
+
+Nun hat er einen Spendenaufruf gestartet. Mit der Unterstützung von Familien, Unternehmen und allen Menschen, denen die Nikolaus-Tradition am Herzen liegt, möchte er genügend Geld sammeln, um auch in diesem Jahr kleine und größere Wünsche erfüllen zu können.
+
+Dem Zeitungsartikel liegt ein persönlicher Spendenaufruf des Nikolaus bei. Jeder Beitrag, egal wie klein, soll helfen, möglichst vielen Kindern eine Freude zu bereiten.
+
+Denn Weihnachten und Nikolaus sollen für alle Kinder etwas Besonderes bleiben!`,
       },
       {
         id: 306,
@@ -1174,7 +1298,7 @@ Peter hatte Walter mit der alten Schulliste unter Druck gesetzt, um einen Fehler
 
 Der ursprüngliche Vorschlag an Frida war eine abgelehnte Änderung der regulären Übergabe. Frida war an Peters späterem Plan nicht beteiligt. Die Änderungen der Sitzdaten zeigen, dass die nachgereichte Liste unzuverlässig war. Sie belegen für sich weder einen Diebstahl noch, wer die Daten geändert hat.
 
-Die Begegnung im Kamera-Archiv deckt sich mit Nikos Stellungnahme zur regulären Abholung. Die Winterhilfe bestätigte die beiden Spenden als Beiträge zu ihrer Sammelaktion vom 30.11. Die Buchungsdaten allein belegten keine Bezahlung für einen Diebstahl.`,
+Die Begegnung im Kamera-Archiv deckt sich mit Nikos Stellungnahme zur regulären Abholung. Die Spenden auf Nikolaus’ Konto gingen ab dem 1.12. nach seinem öffentlichen Spendenaufruf ein. Die Buchungsdaten allein belegten keine Bezahlung für einen Diebstahl.`,
       },
     ],
   },
@@ -1674,6 +1798,55 @@ export const northpolePodcast = {
 
 export const emails = [
   {
+    id: "hannah-freddy-research",
+    subject: "Neue Spuren zu Freddy Fliegerich",
+    sender: "Hannah Metz",
+    body: `Liebe Familie,
+
+ich habe mich für euch in die Recherche gestürzt und Freddy Fliegerich genauer unter die Lupe genommen. Dabei bin ich auf einige interessante Informationen gestoßen, die möglicherweise Licht ins Dunkel bringen könnten.
+
+Doch damit nicht genug: Bei meinen Nachforschungen in alten Zeitungsberichten bin ich auf weitere spannende Indizien gestoßen, die vielleicht gar nicht so zufällig sind, wie sie auf den ersten Blick erscheinen …
+
+Ich habe alles für euch zusammengestellt und abgelegt. Schaut unbedingt mal rein – vielleicht entdeckt ihr etwas, das uns bisher entgangen ist, oder findet eine Spur, die uns auf die richtige Fährte bringt.
+
+Langsam fügt sich das Puzzle zusammen … oder etwa doch nicht?
+
+Viel Erfolg beim Weiterermitteln!
+
+Liebe Grüße`,
+    attachments: [],
+  },
+  {
+    id: "hannah-shipment-tracking",
+    subject: "Die Transportlisten sind da",
+    sender: "Hannah Metz",
+    body: `Hallo liebe Familie,
+
+ich habe für euch die infrage kommenden Transportlisten in den Ordnern herausgesucht und abgelegt.
+
+Vielleicht könnt ihr anhand dieser Listen herausfinden, welche Transporter und welcher Flug für den Transport des Pakets infrage gekommen sein könnten.
+
+Ich bin gespannt, ob wir so etwas mehr herausfinden können!
+
+Liebe Grüße\\
+Hannah`,
+    attachments: [],
+  },
+  {
+    id: "hannah-flight-report",
+    subject: "Der Flugbericht ist da",
+    sender: "Hannah Metz",
+    body: `Hallo liebe Familie,
+
+endlich ist der Bericht mit den Fluginfos da! Ich freue mich, euch nun die Informationen weitergeben zu können.
+
+Bin gespannt was ihr herausfindet!
+
+Liebe Grüße\\
+Hannah`,
+    attachments: [],
+  },
+  {
     id: "walter-confession-mail",
     subject: "Walter hat ausgesagt",
     sender: "Hannah Metz",
@@ -1759,23 +1932,57 @@ export const emails = [
   },
   {
     id: "airport-interview",
-    subject: "Freddy widerspricht dem Flugbericht",
+    subject: "Befragungen am Flughafen",
     sender: "Hannah Metz",
-    body: "Ich habe Freddy am Flughafen auf die Notlandung angesprochen. Das Interview liegt im Ordner **Ladungslisten**. Vergleiche seine Aussage mit dem Flugbericht von gestern.",
+    body: `Liebe Familie,
+
+das Ganze wird immer seltsamer … Ich habe mich für euch auf den Weg zum Flughafen gemacht und dort mit einigen Mitarbeiter\\*innen gesprochen. Leider werfen die Gespräche mehr Fragen auf, als sie Antworten liefern – irgendetwas scheint hier ganz und gar nicht zu stimmen.
+
+Ich habe die Befragungen für euch zusammengestellt und in den entsprechenden Ordnern abgelegt. Schaut sie euch in Ruhe an.  
+Wir müssen unbedingt herausfinden, was hier vor sich geht. Ich habe ein ungutes Gefühl …
+
+Viel Erfolg beim Ermitteln!`,
     attachments: [],
   },
   {
     id: "bank-statements",
     subject: "Zwei Kontoauszüge für den Vergleich",
     sender: "Hannah Metz",
-    body: "In **Money Flow** liegen die für den Fall bereitgestellten Auszüge von Freddy Fliegerich und Niko Klaus. Vergleiche die Buchungen vor und nach dem Verschwinden der Sendung am 29.11. Achte auf Datum und Verwendungszweck.",
+    body: "In **Money Flow** liegen die Kontoauszüge von Freddy Fliegerich und Niko Klaus. Vergleiche ihre finanzielle Lage am 29.11., als das Paket verschwunden ist. Achte auf die Buchungsdaten und Kontostände.",
     attachments: [],
   },
   {
     id: "northpole-podcast-info",
     subject: "Wie kommen die Pakete über den Atlantik?",
     sender: "Hannah Metz",
-    body: "Im MediaPlayer findest du eine Podcastfolge zur internationalen Paketverteilung. Hör dir an, wer die Transporte organisiert. Den Flugbericht und die Passagierübersicht stelle ich dir morgen zu den Ladungslisten.",
+    body: `Hallo liebe Familie,
+
+die Fluginfos sind bereits angefragt. Am Flughafen haben sie momentan allerdings viel zu tun, daher dauert es noch ein wenig. Ich hoffe, dass ich morgen mehr berichten kann.
+
+In der Zwischenzeit habe ich schon einen interessanten Podcast über die Fluggesellschaft gefunden.
+
+Wir hören voneinander!
+
+Liebe Grüße\\
+Hannah`,
+    attachments: [],
+  },
+  {
+    id: "hannah-loading-lists",
+    subject: "Die Ladungslisten sind da",
+    sender: "Hannah Metz",
+    body: `Liebe Familie,
+
+ich habe die Ladungslisten angefordert. Sie liegen inzwischen im Ordner für euch bereit.
+
+Vielleicht könnt ihr anhand der Listen nachvollziehen, wo das Paket auf seinem Weg verloren gegangen sein muss.
+
+Gebt eure Vermutung anschließend bitte in Sherlock 95 ein.
+
+Ich bin gespannt, ob wir dem Rätsel damit ein Stück näherkommen!
+
+Liebe Grüße\x20\x20
+Hannah`,
     attachments: [],
   },
   {

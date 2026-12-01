@@ -1,30 +1,22 @@
-import { useEffect } from "react";
+import { useState } from "react";
 import { northpolePodcast } from "../data/data";
 
 export default function PodcastProgram() {
-  const voice = window.speechSynthesis;
-
-  useEffect(() => () => voice?.cancel(), [voice]);
-
-  function play() {
-    voice.cancel();
-    const episode = new SpeechSynthesisUtterance(northpolePodcast.transcript.join(" "));
-    episode.lang = "de-DE";
-    voice.speak(episode);
-  }
+  const [audioFailed, setAudioFailed] = useState(false);
 
   return (
     <article className="flex min-w-0 flex-1 flex-col gap-3 p-4">
       <h2 className="text-3xl">{northpolePodcast.title}</h2>
-      {voice && (
-        <div className="flex gap-2">
-          <button type="button" className="material-out active:material-in px-3" onClick={play}>
-            Vorlesen
-          </button>
-          <button type="button" className="material-out active:material-in px-3" onClick={() => voice.cancel()}>
-            Stopp
-          </button>
-        </div>
+      <audio
+        aria-label={northpolePodcast.title}
+        className="w-full"
+        controls
+        preload="metadata"
+        src={`${import.meta.env.BASE_URL}sounds/podcast.mpeg`}
+        onError={() => setAudioFailed(true)}
+      />
+      {audioFailed && (
+        <p role="status">Die Aufnahme lässt sich nicht abspielen. Du kannst das Transkript unten lesen.</p>
       )}
       <details>
         <summary>Transkript lesen</summary>
