@@ -22,9 +22,9 @@ export const path = {
     title: "Sendungsverfolgung",
     task: "Vergleiche die Zeiten in der DHL-Auftragsbestätigung mit den Transport- und Flugübersichten im Ordner Shipment Tracking.",
     questions: [
-      { question: "Welche Fahrzeug-ID gehört zum Transport von Kiel zum Flughafen Hamburg?", answer: "DHL-KI-091" },
-      { question: "Welche Flugnummer gehört zum gebuchten Flug nach Miami?", answer: "NG 241" },
-      { question: "Welche Fahrzeug-ID gehört zum gebuchten Weitertransport von Miami nach Weston?", answer: "UPS-MIA-143" },
+      { question: "Welcher Transporter (Fahrzeug-ID) hat das Paket vermutlich nach Hamburg gefahren?", answer: "DHL-KI-091" },
+      { question: "Welcher Flug (Flug-Nr.) hat das Paket vermutlich nach Miami gebracht?", answer: "NG 241" },
+      { question: "Welcher Transporter (Kennzeichen) hat das Paket vermutlich nach Weston gefahren?", answer: "FL-UPS 8456" },
     ],
     unlockDate: "2026-12-02",
 

@@ -33,6 +33,9 @@ const normalizeAnswer = (value) =>
 export function answerMatches(expected, submitted) {
   const solution = normalizeAnswer(expected);
   const answer = normalizeAnswer(submitted);
+  if (/^fl-ups \d{4}$/.test(solution)) {
+    return solution.replace(/[- ]/g, "") === answer.replace(/[- ]/g, "");
+  }
   if (/^(dhl-ki|ups-mia)-\d{3}$/.test(solution)) {
     return solution.replace(/-/g, "") === answer.replace(/[- ]/g, "");
   }
@@ -45,6 +48,9 @@ export function answerMatches(expected, submitted) {
 export function answerFeedback(expected, submitted) {
   const solution = normalizeAnswer(expected);
   const answer = normalizeAnswer(submitted);
+  if (/^fl-ups \d{4}$/.test(solution)) {
+    return "Gesucht ist das Kennzeichen aus der UPS-Transportübersicht. Vergleiche die Abfahrtszeit mit der DHL-Auftragsbestätigung.";
+  }
   if (/^(dhl-ki|ups-mia)-\d{3}$/.test(solution)) {
     return "Gesucht ist die Fahrzeug-ID aus der Transportübersicht. Vergleiche die Abfahrtszeit mit der DHL-Auftragsbestätigung.";
   }
