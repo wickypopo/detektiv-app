@@ -46,7 +46,6 @@ export default function DetectiveProgram({ game }) {
       setAccessError("Die Freischaltung konnte nicht gespeichert werden.");
       return;
     }
-    game.solve(1, password);
     setUnlocked(true);
   }
 
@@ -123,7 +122,7 @@ export default function DetectiveProgram({ game }) {
           </button>
           <h2 className="text-3xl font-semibold">{task.title}</h2>
           {task.task && <p>{task.task}</p>}
-          {day === 1 || task.programOnly ? (
+          {task.programOnly ? (
             <p>{game.solvedDays.includes(day) ? "Aufgabe abgeschlossen." : "Die Aufgabe ist noch offen."}</p>
           ) : (
             <form onSubmit={submit} className="flex flex-col gap-3">

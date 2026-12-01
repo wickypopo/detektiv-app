@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { path } from "../data/data";
+import useFamilyGame from "./useFamilyGame";
 import {
   answerMatches,
   getAvailableDays,
@@ -16,6 +17,7 @@ export default function useGame() {
   const [date, setDate] = useState(() => getCaseDate(new Date(), testDay));
   const [solvedDays, setSolvedDays] = useState(() => loadSolvedDays(window.localStorage));
   const [saveFailed, setSaveFailed] = useState(false);
+  const family = useFamilyGame();
   const availableDays = getAvailableDays(path, date);
 
   useEffect(() => {
@@ -37,6 +39,11 @@ export default function useGame() {
       return false;
     }
 
+    if (family.room) {
+      family.solve(day);
+      return true;
+    }
+
     const next = Array.from(new Set([...loadSolvedDays(window.localStorage), ...solvedDays, day]));
     setSolvedDays(next);
     try {
@@ -50,7 +57,8 @@ export default function useGame() {
 
   return {
     availableDays,
-    solvedDays,
+    solvedDays: family.room ? family.days : solvedDays,
+    family,
     saveFailed,
     solve,
     newlyUnlocked: (type) => getNewlyUnlockedKeys(path, availableDays, type),
