@@ -2,11 +2,11 @@
 
 **Spoiler:** Enthält die Lösungen aller 24 Tage.
 
-Tag 1 ist nach dem Login verfügbar. Ab Tag 2 gilt das jeweilige Kalenderdatum in Europe/Berlin. Frühere Inhalte bleiben verfügbar.
+Tag 1 ist beim Öffnen der App verfügbar. Ab Tag 2 gilt das jeweilige Kalenderdatum in Europe/Berlin. Frühere Inhalte bleiben verfügbar.
 
 ## Tag 1 – Der Ermittlungsauftrag
 
-- **Freischaltung:** Nach dem Login
+- **Freischaltung:** Beim Öffnen der App
 - **Programme:** E-Mail, Sherlock 95, Folders
 - **E-Mails:** Ein Weihnachtspaket ist verschwunden
 - **Aufgabe:** Wie lautet das geheime Passwort aus der E-Mail?

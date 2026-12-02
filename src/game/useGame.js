@@ -8,7 +8,7 @@ import {
   getNewlyUnlockedKeys,
   getUnlockedKeys,
   loadSolvedDays,
-  progressKey,
+  saveSolvedDays,
 } from "./progress";
 
 const testDay = new URLSearchParams(window.location.search).get("day");
@@ -49,12 +49,12 @@ export default function useGame() {
       return true;
     }
 
-    const next = Array.from(new Set([...loadSolvedDays(window.localStorage), ...solvedDays, day]));
-    setSolvedDays(next);
+    const next = [...new Set([...solvedDays, day])];
     try {
-      window.localStorage.setItem(progressKey, JSON.stringify(next));
+      setSolvedDays(saveSolvedDays(window.localStorage, next));
       setSaveFailed(false);
     } catch {
+      setSolvedDays(next);
       setSaveFailed(true);
     }
     return true;

@@ -1,4 +1,5 @@
 export const progressKey = "detektiv-app.solved-days.v1";
+const progressBackupKey = "detektiv-app.solved-days.backup.v1";
 export const playableDays = Array.from({ length: 24 }, (_, index) => index + 1);
 
 export function getCaseDate(now, testDay) {
@@ -76,13 +77,26 @@ export function answerFeedback(expected, submitted) {
   return "Die Antwort stimmt noch nicht. Schau noch einmal in den Hinweisen zur Aufgabe nach.";
 }
 
-export function loadSolvedDays(storage) {
+function readDays(storage, key) {
   try {
-    const stored = JSON.parse(storage.getItem(progressKey));
-    return Array.isArray(stored)
-      ? playableDays.filter((day) => stored.includes(day))
-      : [];
+    const stored = JSON.parse(storage.getItem(key));
+    return Array.isArray(stored) ? stored : [];
   } catch {
     return [];
   }
+}
+
+export function loadSolvedDays(storage) {
+  const primary = readDays(storage, progressKey);
+  const backup = readDays(storage, progressBackupKey);
+  return playableDays.filter((day) => primary.includes(day) || backup.includes(day));
+}
+
+export function saveSolvedDays(storage, days) {
+  const stored = loadSolvedDays(storage);
+  const merged = playableDays.filter((day) => stored.includes(day) || days.includes(day));
+  const serialized = JSON.stringify(merged);
+  storage.setItem(progressBackupKey, serialized);
+  storage.setItem(progressKey, serialized);
+  return merged;
 }

@@ -10,7 +10,7 @@ Zuletzt aktualisiert am 28. November 2026.
 
 Die Leiste für den Familien-Spielstand ist auf dem Desktop vorerst ausgeblendet.
 
-Tag 1 ist direkt nach dem Login verfügbar, auch vor dem ursprünglichen Startdatum. Ab Tag 2 gelten die geplanten Freischaltdaten.
+Die App startet direkt auf dem Desktop. Tag 1 ist sofort verfügbar, auch vor dem ursprünglichen Startdatum. Ab Tag 2 gelten die geplanten Freischaltdaten.
 
 Alle 24 Tage sind spielbar. Sherlock 95 verwendet die zentralen Falltage. Ab Tag 2 werden Aufgaben und Beweismittel nach Kalenderdatum (Europe/Berlin) freigeschaltet. Gelöste Tage bleiben im selben Browser gespeichert.
 
@@ -65,6 +65,12 @@ Zum lokalen Testen `npm run dev` starten und an die angezeigte URL `?day=1` bis 
 - [ ] Mit einer Person testen, die den Fall noch nicht kennt.
 
 ## Entwicklungsprotokoll
+
+- **2. Dezember 2026** – Lokale Spielstände behalten ihren bisherigen Speicherschlüssel und erhalten beim Speichern eine zweite Kopie. Beim Laden werden gültige gelöste Tage aus beiden Kopien zusammengeführt.
+
+Für spätere Updates den bestehenden Speicherstand weiterhin lesen und gelöste Tage ihren bisherigen Fallnummern zuordnen. Bei einem Formatwechsel zuerst den alten Stand übernehmen und die Migration mit vorhandenen Spielständen prüfen. Lokale Spielstände sind an das Browserprofil und die Website-Adresse gebunden.
+
+- **2. Dezember 2026** – Desktop-Login entfernt. Die App öffnet sich direkt auf dem Desktop.
 
 - **1. Dezember 2026** – E-Mails zeigen das Datum ihres Falltags in der Übersicht und in der geöffneten Mail. Der Posteingang zeigt die neuesten Mails zuerst.
 
