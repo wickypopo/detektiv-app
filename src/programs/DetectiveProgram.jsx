@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NewBadge from "../components/NewBadge";
 import { path } from "../data/data";
 import { answerFeedback, answerMatches, playableDays } from "../game/progress";
 
@@ -122,10 +123,16 @@ export default function DetectiveProgram({ game }) {
             type="button"
             key={number}
             disabled={!game.availableDays.includes(number)}
-            onClick={() => setDay(number)}
+            onClick={() => {
+              game.dismissBadge("tasks", number);
+              setDay(number);
+            }}
             className="material-out active:material-in flex justify-between gap-2 p-2 text-left disabled:text-gray-600"
           >
-            <span>Tag {number}</span>
+            <span className="relative pr-5">
+              Tag {number}
+              {game.availableDays.includes(number) && game.isUnread("tasks", number) && <NewBadge className="right-0 top-1/2 -translate-y-1/2" />}
+            </span>
             <span>
               {game.availableDays.includes(number)
                 ? (game.solvedDays.includes(number) ? "Gelöst" : "Offen")

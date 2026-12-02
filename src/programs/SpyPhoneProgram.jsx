@@ -10,6 +10,7 @@ export default function SpyPhoneProgram({ game }) {
     event.preventDefault();
     const pin = new FormData(event.currentTarget).get("pin").trim();
     const correct = pin === spyPhonePassword;
+    if (correct && archiveReady) game.dismissBadge("archives", "chat");
     setUnlocked(correct);
     setIncorrect(!correct);
   }

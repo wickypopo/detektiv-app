@@ -5,7 +5,6 @@ import {
   answerMatches,
   getAvailableDays,
   getCaseDate,
-  getNewlyUnlockedKeys,
   getUnlockedKeys,
   loadSolvedDays,
   saveSolvedDays,
@@ -30,11 +29,25 @@ export default function useGame() {
   const [openedBadges, setOpenedBadges] = useState(loadOpenedBadges);
   const family = useFamilyGame();
   const availableDays = getAvailableDays(path, date);
-  const badgeId = (type, key) => `${availableDays.at(-1)}:${type}:${key}`;
+  const currentSolvedDays = family.room ? family.days : solvedDays;
+
+  function badgeId(type, key) {
+    const day = type === "tasks" ? availableDays.find((day) => day === key)
+      : type === "archives" ? availableDays.find((day) => day === 17)
+      : availableDays.find((day) => path[day].unlocks[type].includes(key));
+    return day ? `${day}:${type}:${key}` : null;
+  }
+
+  function isUnread(type, key) {
+    const id = badgeId(type, key);
+    if (!id || (type === "tasks" && currentSolvedDays.includes(key))) return false;
+    return !openedBadges.includes(id) && !(type === "folders" &&
+      openedBadges.some((opened) => typeof opened === "string" && opened.endsWith(`:folders:${key}`)));
+  }
 
   function dismissBadge(type, key) {
     const id = badgeId(type, key);
-    if (openedBadges.includes(id)) return;
+    if (!id || !isUnread(type, key)) return;
     const next = [...new Set([...loadOpenedBadges(), ...openedBadges, id])];
     setOpenedBadges(next);
     try {
@@ -86,13 +99,13 @@ export default function useGame() {
 
   return {
     availableDays,
-    solvedDays: family.room ? family.days : solvedDays,
+    solvedDays: currentSolvedDays,
     family,
     saveFailed,
     solve,
     dismissBadge,
-    badgeDismissed: (type, key) => openedBadges.includes(badgeId(type, key)),
-    newlyUnlocked: (type) => getNewlyUnlockedKeys(path, availableDays, type),
+    isUnread,
+    hasUnread: (type) => [...getUnlockedKeys(path, availableDays, type)].some((key) => isUnread(type, key)),
     unlocked: (type) => getUnlockedKeys(path, availableDays, type),
   };
 }

@@ -10,7 +10,6 @@ function Desktop() {
   const [minimized, setMinimized] = useState(false);
   const game = useGame();
   const unlockedPrograms = game.unlocked("programs");
-  const newPrograms = game.newlyUnlocked("programs");
   const newProgramContent = {
     folders: ["folders", "files"],
     email: ["emails"],
@@ -18,16 +17,14 @@ function Desktop() {
   };
 
   function hasNewContent(programKey) {
-    return !game.badgeDismissed("programs", programKey) && (
-      newPrograms.has(programKey) ||
-      (newProgramContent[programKey] ?? []).some(
-        (type) => game.newlyUnlocked(type).size > 0,
-      )
-    );
+    if (programKey === "sherlock95") return game.availableDays.some((day) => game.isUnread("tasks", day));
+    if (programKey === "chat") return game.availableDays.includes(17) && game.isUnread("archives", "chat");
+    const content = newProgramContent[programKey];
+    return content ? content.some(game.hasUnread) : game.isUnread("programs", programKey);
   }
 
   function openApp(program) {
-    if (hasNewContent(program.key)) game.dismissBadge("programs", program.key);
+    game.dismissBadge("programs", program.key);
     setApp(program);
     setMinimized(false);
   }

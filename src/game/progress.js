@@ -8,7 +8,6 @@ export function getCaseDate(now, testDay) {
   }
 
   return new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "Europe/Berlin",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
@@ -21,11 +20,6 @@ export function getAvailableDays(path, date) {
 
 export function getUnlockedKeys(path, days, type) {
   return new Set(days.flatMap((day) => path[day].unlocks[type]));
-}
-
-export function getNewlyUnlockedKeys(path, days, type) {
-  const latestDay = days.at(-1);
-  return new Set(latestDay ? path[latestDay].unlocks[type] : []);
 }
 
 const normalizeAnswer = (value) =>

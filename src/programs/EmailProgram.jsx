@@ -14,7 +14,6 @@ export default function EmailProgram({ game, onOpenProgram }) {
   const [selectedId, setSelectedId] = useState(null);
   const [attachment, setAttachment] = useState(null);
   const unlocked = game.unlocked("emails");
-  const newlyUnlocked = game.newlyUnlocked("emails");
   const caseDays = Object.values(path);
   const inbox = emails
     .filter((mail) => unlocked.has(mail.id))
@@ -74,7 +73,7 @@ export default function EmailProgram({ game, onOpenProgram }) {
             type="button"
             key={mail.id}
             onClick={() => {
-              if (newlyUnlocked.has(mail.id)) game.dismissBadge("emails", mail.id);
+              game.dismissBadge("emails", mail.id);
               setSelectedId(mail.id);
             }}
             className="relative flex flex-col gap-1 border-b-2 border-mid bg-white py-3 pl-3 pr-9 text-left sm:pl-4"
@@ -82,7 +81,7 @@ export default function EmailProgram({ game, onOpenProgram }) {
             <MailDate date={mail.date} className="text-sm font-bold leading-tight text-dark" />
             <span className="text-2xl font-bold leading-tight sm:text-3xl">{mail.subject}</span>
             <span className="text-base leading-tight text-mid-dark">Von: {mail.sender}</span>
-            {newlyUnlocked.has(mail.id) && !game.badgeDismissed("emails", mail.id) && (
+            {game.isUnread("emails", mail.id) && (
               <NewBadge className="right-3 top-3" />
             )}
           </button>

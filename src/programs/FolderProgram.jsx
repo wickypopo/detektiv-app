@@ -10,8 +10,6 @@ export default function FolderProgram({ game }) {
   const [file, setFile] = useState(null);
   const unlockedFolders = game.unlocked("folders");
   const unlockedFiles = game.unlocked("files");
-  const newFolders = game.newlyUnlocked("folders");
-  const newFiles = game.newlyUnlocked("files");
   const visibleFolders = [
     ...desktopFolders,
     ...folders.filter((folder) => unlockedFolders.has(folder.key)),
@@ -61,11 +59,9 @@ export default function FolderProgram({ game }) {
                 icon={folder.icon}
                 label={folder.name}
                 light={false}
-                isNew={!game.badgeDismissed("folders", folder.key) && (newFolders.has(folder.key) || folder.files.some((item) => newFiles.has(item.key)))}
+                isNew={game.isUnread("folders", folder.key) || folder.files.some((item) => game.isUnread("files", item.key))}
                 onClick={() => {
-                  if (newFolders.has(folder.key) || folder.files.some((item) => newFiles.has(item.key))) {
-                    game.dismissBadge("folders", folder.key);
-                  }
+                  game.dismissBadge("folders", folder.key);
                   setFolder(folder);
                 }}
               />
@@ -81,9 +77,9 @@ export default function FolderProgram({ game }) {
                 label={file.name}
                 icon={file.icon}
                 light={false}
-                isNew={newFiles.has(file.key) && !game.badgeDismissed("files", file.key)}
+                isNew={game.isUnread("files", file.key)}
                 onClick={() => {
-                  if (newFiles.has(file.key)) game.dismissBadge("files", file.key);
+                  game.dismissBadge("files", file.key);
                   if (!file.clickable) return;
                   setFile(file);
                 }}

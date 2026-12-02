@@ -12,7 +12,10 @@ export default function InternetProgram({ game }) {
 
   function visit(event) {
     event.preventDefault();
-    setVisitedDomain(domain.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, ""));
+    const address = domain.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
+    const page = websites.find((entry) => unlocked.has(entry.key) && entry.domain.replace(/^www\./, "") === address);
+    if (page) game.dismissBadge("websites", page.key);
+    setVisitedDomain(address);
   }
   return (
     <div className="flex-1 flex flex-col">
