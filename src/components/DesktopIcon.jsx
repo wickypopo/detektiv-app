@@ -1,3 +1,5 @@
+import NewBadge from "./NewBadge";
+
 export default function DesktopIcon({
   icon = "/icons/Folder.png",
   label = "Label Here",
@@ -16,13 +18,7 @@ export default function DesktopIcon({
           alt=""
           className="size-[64px] object-fill image-rendering"
         />
-        {isNew && (
-          <img
-            src="/icons/small/new.png"
-            alt="Neu"
-            className="absolute -right-2 -top-2 size-3"
-          />
-        )}
+        {isNew && <NewBadge className="-right-2 -top-2" />}
       </span>
       <span
         className={`${light ? "text-white" : "text-black"} text-xl break-words`}

@@ -18,7 +18,7 @@ function Desktop() {
   };
 
   function hasNewContent(programKey) {
-    return (
+    return !game.badgeDismissed("programs", programKey) && (
       newPrograms.has(programKey) ||
       (newProgramContent[programKey] ?? []).some(
         (type) => game.newlyUnlocked(type).size > 0,
@@ -27,6 +27,7 @@ function Desktop() {
   }
 
   function openApp(program) {
+    if (hasNewContent(program.key)) game.dismissBadge("programs", program.key);
     setApp(program);
     setMinimized(false);
   }

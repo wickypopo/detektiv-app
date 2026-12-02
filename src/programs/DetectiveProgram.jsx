@@ -11,11 +11,18 @@ export default function DetectiveProgram({ game }) {
   function submit(event) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const answers = questions.map((_, index) => form.get(`answer-${index}`));
+    const answers = questions.map((question, index) =>
+      question.multiple
+        ? form.getAll(`answer-${index}`).join(" und ")
+        : form.get(`answer-${index}`),
+    );
     if (task.questions) {
       setResult(questions.map((question, index) => {
         const correct = answerMatches(question.answer, answers[index]);
-        return { correct, message: correct ? "Richtig!" : answerFeedback(question.answer, answers[index]) };
+        const message = question.multiple
+          ? "Vergleiche die beiden Passagierlisten noch einmal und markiere alle passenden Namen."
+          : answerFeedback(question.answer, answers[index]);
+        return { correct, message: correct ? "Richtig!" : message };
       }));
       game.solve(day, answers);
       return;
@@ -72,14 +79,14 @@ export default function DetectiveProgram({ game }) {
             </fieldset>
           ) : (
             <form onSubmit={submit} className="flex flex-col gap-3">
-              {questions.map(({ question, choices }, index) => (
+              {questions.map(({ question, choices, multiple }, index) => (
                 <div key={question} className="flex flex-col gap-2">
                   {choices ? (
-                    <fieldset className="material-in flex gap-4 bg-white p-3">
+                    <fieldset className={multiple ? "material-in grid gap-2 bg-white p-3 sm:grid-cols-2 lg:grid-cols-3" : "material-in flex flex-wrap gap-4 bg-white p-3"}>
                       <legend className="px-1">{question}</legend>
                       {choices.map((choice) => (
                         <label key={choice} className="flex items-center gap-2">
-                          <input type="radio" name={`answer-${index}`} value={choice} required />
+                          <input type={multiple ? "checkbox" : "radio"} name={`answer-${index}`} value={choice} required={!multiple} />
                           {choice}
                         </label>
                       ))}

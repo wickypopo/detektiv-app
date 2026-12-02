@@ -1,12 +1,13 @@
 import { useState } from "react";
+import NewBadge from "../components/NewBadge";
 import ReactMarkdown from "react-markdown";
 import Win95Audio from "../components/Audio";
 import { emails, path } from "../data/data";
 
-function MailDate({ date }) {
+function MailDate({ date, className }) {
   if (!date) return null;
   const [year, month, day] = date.split("-");
-  return <time dateTime={date}>{day}.{month}.{year}</time>;
+  return <time dateTime={date} className={className}>{day}.{month}.{year}</time>;
 }
 
 export default function EmailProgram({ game, onOpenProgram }) {
@@ -72,19 +73,17 @@ export default function EmailProgram({ game, onOpenProgram }) {
           <button
             type="button"
             key={mail.id}
-            onClick={() => setSelectedId(mail.id)}
-            className="relative flex flex-col border-b-2 border-mid bg-white p-2 pr-10 text-left"
+            onClick={() => {
+              if (newlyUnlocked.has(mail.id)) game.dismissBadge("emails", mail.id);
+              setSelectedId(mail.id);
+            }}
+            className="relative flex flex-col gap-1 border-b-2 border-mid bg-white py-3 pl-3 pr-9 text-left sm:pl-4"
           >
-            <span>{mail.subject}</span>
-            <span className="text-mid-dark">
-              Von: {mail.sender} · <MailDate date={mail.date} />
-            </span>
-            {newlyUnlocked.has(mail.id) && (
-              <img
-                src="/icons/small/new.png"
-                alt="Neu"
-                className="absolute right-2 top-2 size-6"
-              />
+            <MailDate date={mail.date} className="text-sm font-bold leading-tight text-dark" />
+            <span className="text-2xl font-bold leading-tight sm:text-3xl">{mail.subject}</span>
+            <span className="text-base leading-tight text-mid-dark">Von: {mail.sender}</span>
+            {newlyUnlocked.has(mail.id) && !game.badgeDismissed("emails", mail.id) && (
+              <NewBadge className="right-3 top-3" />
             )}
           </button>
         ))

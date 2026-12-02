@@ -1,4 +1,5 @@
 import { spyPhonePassword } from "./spyPhone";
+import { originalCargoManifest, passengerNames, passengerRecordsEmail } from "./day10";
 import { decodedMessage, encodedMessage, schoolArchive } from "./schoolInvestigation";
 import { recoveryAddress, recoveryAddressVariants, recoveryDepot } from "./finale";
 
@@ -176,19 +177,24 @@ export const path = {
 
   10: {
     title: "Passagierlisten vergleichen",
-    task: "Öffne den Ordner Passenger Records und vergleiche die Namen für dieselben Sitzplätze in beiden Listen.",
-    question:
-      "Welche zwei Personen werden durch den Vergleich besonders verdächtig?",
-    answer: "Walter Winter und Niko Klaus",
-    acceptedAnswers: ["Niko Klaus und Walter Winter", "Walter Winter, Niko Klaus", "Niko Klaus, Walter Winter"],
+    task: "Vergleiche die Passagierlisten und prüfe die Änderungen in der originalen Frachtliste im Ordner Passenger Records.",
+    questions: [
+      {
+        question: "Wer könnte verdächtig sein und ist mitgeflogen?",
+        choices: passengerNames,
+        multiple: true,
+        answer: "Niko Klaus und Walter Winter",
+      },
+      { question: "Wie viele Leute haben an der Ladungsliste geschummelt?", answer: "2" },
+    ],
     unlockDate: "2026-12-10",
 
     unlocks: {
       programs: [],
       folders: ["passenger-records"],
-      files: ["original-passenger-list", "modified-passenger-list"],
+      files: ["original-passenger-list", "modified-passenger-list", "original-cargo-manifest"],
       websites: [],
-      emails: [],
+      emails: ["hannah-passenger-records"],
     },
   },
 
@@ -458,7 +464,7 @@ export const folders = [
       {
         id: 905,
         key: "dhl-transport-report",
-        name: "DHL Transport Report.md",
+        name: "DHL-Transportübersicht",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -483,7 +489,7 @@ export const folders = [
       {
         id: 906,
         key: "ups-transport-overview",
-        name: "UPS Transport Overview.md",
+        name: "UPS-Transportübersicht",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -530,7 +536,7 @@ export const folders = [
       {
         id: 907,
         key: "international-christmas-flights",
-        name: "International Christmas Flights.md",
+        name: "Internationale Weihnachtsflüge",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -556,7 +562,7 @@ export const folders = [
       {
         id: 908,
         key: "dhl-order-confirmation",
-        name: "DHL Order Confirmation.md",
+        name: "DHL-Auftragsbestätigung",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -592,13 +598,7 @@ Weston, Florida, USA
 
 *28.11., 21:29 Uhr – Sendung eingeliefert*
 
-Die Sendung wurde erfolgreich entgegengenommen und zur weiteren Bearbeitung im internationalen Versandnetz erfasst.
-
-### Vermerke zur Weiterleitung
-
-- Abholscan in Kiel: 29.11., 05:30 Uhr. Vergleiche den Scan mit der DHL-Transportübersicht.
-- Die Flugverladung in Hamburg war für den 29.11. vorgesehen. Das gebuchte Ankunftsfenster in Miami lag zwischen 16:00 und 17:00 Uhr Ortszeit.
-- Die Weiterfahrt ab Miami war für den 29.11., 17:30 Uhr Ortszeit, gebucht. Die Buchung bestätigt keine Zustellung des Pakets.`,
+Die Sendung wurde erfolgreich entgegengenommen und zur weiteren Bearbeitung im internationalen Versandnetz erfasst.`,
       },
     ],
   },
@@ -612,7 +612,7 @@ Die Sendung wurde erfolgreich entgegengenommen und zur weiteren Bearbeitung im i
       {
         id: 909,
         key: "dhl-loading-list",
-        name: "DHL Loading List.md",
+        name: "DHL-Ladeliste",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -653,12 +653,12 @@ Die Sendung wurde erfolgreich entgegengenommen und zur weiteren Bearbeitung im i
       {
         id: 910,
         key: "ng241-air-cargo-manifest",
-        name: "NG 241 Air Cargo Manifest.md",
+        name: "Frachtliste NG 241",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
 
-        content: `# NORTHPOLE GLOBAL – AIR CARGO LOADING MANIFEST
+        content: `# NORTHPOLE GLOBAL – FRACHTLADELISTE
 ## Flug NG 241 | Verladung in Hamburg
 
 *Flugdatum:* 29.11.  
@@ -706,7 +706,7 @@ Die Sendung wurde erfolgreich entgegengenommen und zur weiteren Bearbeitung im i
       {
         id: 911,
         key: "ups-package-loading-list",
-        name: "UPS Package Loading List.md",
+        name: "UPS-Paketladeliste",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -742,7 +742,7 @@ Die Sendung **JD0146 8392 7510 42** stand auf der erwarteten Frachtliste. Beim E
       {
         id: 904,
         key: "flight-report-ng241",
-        name: "Flugbericht NPG 2911.md",
+        name: "Flugbericht NPG 2911",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -855,7 +855,7 @@ Abgesehen von der ungeplanten Zwischenlandung in Frankfurt verlief der Flug ohne
       {
         id: 912,
         key: "passenger-overview-ng241",
-        name: "Passagierübersicht NG 241.md",
+        name: "Passagierübersicht NG 241",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -871,7 +871,7 @@ Vorläufiger Auszug für den Flug vom 29.11. Die vollständige Namensliste ist s
       {
         id: 305,
         key: "freddy-airport-interview",
-        name: "Interview Flughafen – Freddy.md",
+        name: "Interview Flughafen – Freddy",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -901,7 +901,7 @@ Vorläufiger Auszug für den Flug vom 29.11. Die vollständige Namensliste ist s
       {
         id: 301,
         key: "freddy-personnel-file",
-        name: "Personalakte Freddy.md",
+        name: "Personalakte Freddy",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -914,7 +914,7 @@ Die beiden Pakete wurden später sichergestellt. Dieser Eintrag betrifft ausschl
       {
         id: 302,
         key: "freddy-duty-roster",
-        name: "Dienstplan Freddy.md",
+        name: "Dienstplan Freddy",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -929,7 +929,7 @@ Die beiden Pakete wurden später sichergestellt. Dieser Eintrag betrifft ausschl
       {
         id: 303,
         key: "freddy-report",
-        name: "Reportage Freddy.md",
+        name: "Reportage Freddy",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -942,7 +942,7 @@ Die Reportage entstand vor dem Vorfall auf NG 241.`,
       {
         id: 304,
         key: "missing-packages-article",
-        name: "Verschwundene Pakete aus Flugzeugen.md",
+        name: "Verschwundene Pakete aus Flugzeugen",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -955,7 +955,7 @@ Die Fluggesellschaften prüfen noch, ob die Vorfälle zusammenhängen.`,
       {
         id: 309,
         key: "nikolaus-donation-article",
-        name: "Nikolaus bittet um Unterstützung.md",
+        name: "Nikolaus bittet um Unterstützung",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -982,7 +982,7 @@ Denn Weihnachten und Nikolaus sollen für alle Kinder etwas Besonderes bleiben!`
       {
         id: 306,
         key: "freddy-statement",
-        name: "Aussage Freddy.md",
+        name: "Aussage Freddy",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -1006,42 +1006,46 @@ Hannahs Sendungsnummer endet auf **42**. Dieses Paket war nicht unter den beiden
       {
         id: 501,
         key: "original-passenger-list",
-        name: "Original Passenger List.md",
+        name: "Ursprüngliche Passagierliste",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
         content: `# NG 241 · Passagierliste beim Boarding
 
-Archivkopie aus Hamburg vom 29.11., 07:58 Uhr. Auszug aus Sitzgruppe 09–16. Alle aufgeführten Personen wurden beim Einstieg erfasst.
+Archivkopie aus Hamburg vom 29.11., 07:58 Uhr. Alle aufgeführten Personen wurden beim Einstieg erfasst.
 
-| Sitz | Name |
+| Nr. | Name |
 | --- | --- |
-| 09 | Amelie Apfelduft |
-| 10 | Walter Winter |
-| 11 | Ben Birnbaum |
-| 12 | Niko Klaus |
-| 13 | Clara Christstern |`,
+${passengerNames.map((name, index) => `| ${String(index + 1).padStart(2, "0")} | ${name} |`).join("\n")}`,
       },
       {
         id: 502,
         key: "modified-passenger-list",
-        name: "Modified Passenger List.md",
+        name: "Nachgereichte Passagierliste",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
         content: `# NG 241 · Nachgereichte Passagierliste
 
-Fassung aus Miami vom 29.11., 17:05 Uhr. Auszug für dieselbe Sitzgruppe.
+Fassung aus Miami vom 29.11., 17:05 Uhr. Auszug mit den ursprünglichen Listennummern.
 
-| Sitz | Name |
+| Nr. | Name |
 | --- | --- |
-| 09 | Amelie Apfelduft |
-| 10 | als unbelegt nachgetragen |
-| 11 | Ben Birnbaum |
-| 12 | als unbelegt nachgetragen |
-| 13 | Clara Christstern |
+| 01 | Amelie Apfelduft |
+| 07 | Clara Christkind |
+| 35 | als unbelegt nachgetragen |
+| 49 | als unbelegt nachgetragen |
 
 **Vermerk aus der Gepäckabfertigung:** Die zwei Sitzdatensätze wurden in getrennten Nachträgen geändert. Ein Grund für die Änderungen ist nicht dokumentiert.`,
+      },
+      {
+        id: 503,
+        key: "original-cargo-manifest",
+        name: "Ursprüngliche Frachtliste",
+        type: "txt",
+        icon: "/icons/Notepad document.png",
+        clickable: true,
+        content: originalCargoManifest,
       },
     ],
   },
@@ -1055,7 +1059,7 @@ Fassung aus Miami vom 29.11., 17:05 Uhr. Auszug für dieselbe Sitzgruppe.
       {
         id: 601,
         key: "walter-cv",
-        name: "Lebenslauf Walter Winter.md",
+        name: "Lebenslauf Walter Winter",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -1068,7 +1072,7 @@ Spezialgebiet: Frachtlisten, Umladungen und kurzfristige Umbuchungen.`,
       {
         id: 602,
         key: "frida-walter-chat",
-        name: "Chat – Frida & Walter.md",
+        name: "Chat – Frida & Walter",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -1085,7 +1089,7 @@ Spezialgebiet: Frachtlisten, Umladungen und kurzfristige Umbuchungen.`,
       {
         id: 603,
         key: "walter-contract",
-        name: "Arbeitsvertrag Walter Winter.md",
+        name: "Arbeitsvertrag Walter Winter",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -1102,7 +1106,7 @@ Walter darf Transportunterlagen einsehen und Änderungen vorbereiten. Freigaben 
       {
         id: 604,
         key: "walter-flight-info",
-        name: "Fluginformationen Walter.md",
+        name: "Fluginformationen Walter",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -1118,7 +1122,7 @@ Für die Rückreise ist keine Paketübergabe im Reiseauftrag vermerkt.`,
       {
         id: 605,
         key: "walter-tickets",
-        name: "Tickets Walter Winter.md",
+        name: "Tickets Walter Winter",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -1160,7 +1164,7 @@ Handschriftlicher Vermerk am Rand: „Drei nach links. Sonderzeichen bleiben ste
       {
         id: 610,
         key: "walter-school-record",
-        name: "Schulnachweis Walter Winter.md",
+        name: "Schulnachweis Walter Winter",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -1173,7 +1177,7 @@ Handschriftlicher Vermerk am Rand: „Drei nach links. Sonderzeichen bleiben ste
       {
         id: 609,
         key: "walter-confession",
-        name: "Geständnis Walter Winter.md",
+        name: "Geständnis Walter Winter",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -1197,7 +1201,7 @@ In Halle B sagte ich Peter, wo die Kiste stand. Ich ging mit meiner Dokumentenma
       {
         id: 801,
         key: "nikolaus-statement",
-        name: "Stellungnahme Nikolaus Co. KG.md",
+        name: "Stellungnahme Nikolaus Co. KG",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -1210,7 +1214,7 @@ Laut Übergabebogen hat Niko bei dem Termin lediglich die Abholpapiere quittiert
       {
         id: 702,
         key: "security-log-peter-present",
-        name: "Security Log – Peter Present.md",
+        name: "Sicherheitsprotokoll – Peter Present",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -1241,7 +1245,7 @@ Peter Present wurde zur Kontrolle angehalten. Das Etikett war auf der Aufnahme n
       {
         id: 802,
         key: "accomplices-statement",
-        name: "Bericht zur Paketsuche.md",
+        name: "Bericht zur Paketsuche",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -1254,7 +1258,7 @@ Niko Klaus quittierte damals nur die regulären Abholpapiere. Jetzt hilft er uns
       {
         id: 803,
         key: "depot-directory",
-        name: "Depotverzeichnis Weston.md",
+        name: "Depotverzeichnis Weston",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -1280,7 +1284,7 @@ Die Straßenbezeichnungen sind interne Adressen im fiktiven Depotnetz.
       {
         id: 901,
         key: "final-message",
-        name: "Final Message.md",
+        name: "Abschlussnachricht",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -1798,6 +1802,13 @@ export const northpolePodcast = {
 
 export const emails = [
   {
+    id: "hannah-passenger-records",
+    subject: "Neue Spuren in den Passagier- und Frachtlisten",
+    sender: "Hannah Metz",
+    body: passengerRecordsEmail,
+    attachments: [],
+  },
+  {
     id: "hannah-freddy-research",
     subject: "Neue Spuren zu Freddy Fliegerich",
     sender: "Hannah Metz",
@@ -1825,6 +1836,8 @@ Liebe Grüße`,
 ich habe für euch die infrage kommenden Transportlisten in den Ordnern herausgesucht und abgelegt.
 
 Vielleicht könnt ihr anhand dieser Listen herausfinden, welche Transporter und welcher Flug für den Transport des Pakets infrage gekommen sein könnten.
+
+Beachtet, dass in der Weihnachtszeit die Paketabwicklung höchstens 40 Minuten dauern darf.
 
 Ich bin gespannt, ob wir so etwas mehr herausfinden können!
 
@@ -2021,7 +2034,7 @@ Eure Hannah`,
 export const programs = [
   { key: "address-search", label: "Adresssuche", icon: "/icons/Agent.png", program: AddressSearchProgram },
   { key: "camera", label: "Kamera-Archiv", icon: "/icons/Painting.png", program: CameraProgram },
-  { key: "folders", label: "Folders", icon: "/icons/Folder.png", program: FolderProgram },
+  { key: "folders", label: "Ordner", icon: "/icons/Folder.png", program: FolderProgram },
   { key: "internet", label: "Internet", icon: "/icons/Network.png", program: InternetProgram },
   {
     key: "email",
@@ -2043,7 +2056,7 @@ export const programs = [
   },
   {
     key: "decryptor",
-    label: "decryptor.exe",
+    label: "Entschlüsselung",
     icon: "/icons/Drive2.png",
     program: DecryptorProgram,
   },
