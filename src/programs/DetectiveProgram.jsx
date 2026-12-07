@@ -146,8 +146,8 @@ export default function DetectiveProgram({ game }) {
                   }
                 }}>
                   {choices ? (
-                    <fieldset className={multiple ? "grid gap-2 sm:grid-cols-2 lg:grid-cols-3" : "material-in flex flex-wrap gap-4 bg-white p-3"}>
-                      <legend className={multiple ? "mb-2" : "px-1"}>{question}</legend>
+                    <fieldset className={multiple ? "grid gap-2 sm:grid-cols-2 lg:grid-cols-3" : "flex flex-wrap gap-4 bg-white py-3"}>
+                      <legend className={multiple ? "mb-2" : undefined}>{question}</legend>
                       {choices.map((choice) => (
                         <label key={choice} className="flex items-center gap-2">
                           <input

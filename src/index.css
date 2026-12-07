@@ -61,6 +61,53 @@
   }
 }
 
+@layer base {
+  input[type="radio"] {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    flex-shrink: 0;
+    inline-size: 15px;
+    block-size: 15px;
+    vertical-align: middle;
+    border: 1px solid;
+    border-color: var(--color-mid-dark) var(--color-light) var(--color-light) var(--color-mid-dark);
+    border-radius: 50%;
+    background: white;
+    box-shadow: inset 1px 1px var(--color-dark), inset -1px -1px var(--color-mid);
+    cursor: pointer;
+  }
+
+  input[type="radio"]:checked::before {
+    content: "";
+    inline-size: 5px;
+    block-size: 5px;
+    border-radius: 50%;
+    background: var(--color-dark);
+  }
+
+  input[type="radio"]:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: 2px;
+  }
+
+  input[type="radio"]:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  @media (forced-colors: active) {
+    input[type="radio"] {
+      appearance: auto;
+      box-shadow: none;
+    }
+
+    input[type="radio"]:checked::before {
+      content: none;
+    }
+  }
+}
+
 .document-body {
   line-height: 1.45;
   overflow-wrap: break-word;
