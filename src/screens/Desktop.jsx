@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AudioWindow from "../components/AudioWindow";
 import BottomBar from "../components/BottomBar";
 import DesktopIcon from "../components/DesktopIcon";
 import Modal from "../components/Modal";
@@ -8,6 +9,7 @@ import useGame from "../game/useGame";
 function Desktop() {
   const [app, setApp] = useState(null);
   const [minimized, setMinimized] = useState(false);
+  const [audio, setAudio] = useState(null);
   const game = useGame();
   const unlockedPrograms = game.unlocked("programs");
   const newProgramContent = {
@@ -51,6 +53,7 @@ function Desktop() {
             key={app.key}
             app={app}
             game={game}
+            onPlayAudio={setAudio}
             onOpenProgram={(key) => {
               const program = programs.find((item) => item.key === key);
               if (program && unlockedPrograms.has(key)) openApp(program);
@@ -62,6 +65,7 @@ function Desktop() {
         )}
       </section>
       <BottomBar app={app} minimized={minimized} onRestore={() => setMinimized(false)} />
+      {audio && <AudioWindow audio={audio} onClose={() => setAudio(null)} />}
     </div>
   );
 }

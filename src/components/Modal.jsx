@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export default function Modal({ app, game, minimized, onMinimize, onClose, onOpenProgram }) {
+export default function Modal({ app, game, minimized, onMinimize, onClose, onOpenProgram, onPlayAudio }) {
   const [maximized, setMaximized] = useState(false);
   const windowRef = useRef(null);
   const Program = app.program;
@@ -44,7 +44,7 @@ export default function Modal({ app, game, minimized, onMinimize, onClose, onOpe
         </div>
       </div>
       <div className="material-in mt-1 flex min-h-0 min-w-0 flex-1 overflow-auto bg-white p-1 text-xl sm:text-2xl">
-        <Program game={game} onOpenProgram={onOpenProgram} />
+        <Program game={game} onOpenProgram={onOpenProgram} onPlayAudio={onPlayAudio} />
       </div>
     </div>
   );

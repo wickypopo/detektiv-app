@@ -1,7 +1,6 @@
 import { useState } from "react";
 import NewBadge from "../components/NewBadge";
 import ReactMarkdown from "react-markdown";
-import Win95Audio from "../components/Audio";
 import { emails, path } from "../data/data";
 
 function MailDate({ date, className }) {
@@ -10,7 +9,7 @@ function MailDate({ date, className }) {
   return <time dateTime={date} className={className}>{day}.{month}.{year}</time>;
 }
 
-export default function EmailProgram({ game, onOpenProgram }) {
+export default function EmailProgram({ game, onOpenProgram, onPlayAudio }) {
   const [selectedId, setSelectedId] = useState(null);
   const [attachment, setAttachment] = useState(null);
   const unlocked = game.unlocked("emails");
@@ -57,7 +56,13 @@ export default function EmailProgram({ game, onOpenProgram }) {
               <button
                 type="button"
                 key={item.src}
-                onClick={() => setAttachment(item)}
+                onClick={(event) => {
+                  if (item.type === "audio") {
+                    onPlayAudio({ src: item.src, label: item.label, trigger: event.currentTarget });
+                  } else {
+                    setAttachment(item);
+                  }
+                }}
                 className="material-out active:material-in px-3"
               >
                 {item.label}
@@ -65,7 +70,6 @@ export default function EmailProgram({ game, onOpenProgram }) {
             ))}
           </div>
           {attachment?.type === "img" && <img src={attachment.src} alt={attachment.label} />}
-          {attachment?.type === "audio" && <Win95Audio src={attachment.src} />}
         </article>
       ) : (
         inbox.map((mail) => (

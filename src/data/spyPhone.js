@@ -5,7 +5,7 @@ export const spyPhoneMessages = [
     id: 1,
     time: "28.11., 21:03",
     sender: "Walter Winter",
-    text: "Frida hat die Übergabe direkt am Flugzeug abgelehnt. Die reguläre Abfertigung bleibt bestehen.",
+    text: "Frida rechnet damit, dass ich das Paket auf dem Rückflug mitbringe. Von unserer Übergabe weiß sie nichts.",
   },
   {
     id: 2,

@@ -84,8 +84,11 @@ export const path = {
   5: {
     title: "Fluginformationen",
     task: "Untersuche Passagierliste, Pilot und Flugbericht.",
-    question: "Wer war laut offiziellem Flugbericht der Pilot?",
-    answer: "Freddy Fliegerich",
+    question: "Sollen wir diese Spur weiterverfolgen?",
+    choices: ["Ja", "Nein"],
+    answer: "Ja",
+    successFeedback: "Richtig! Aufgabe gelöst. Ich melde mich morgen!",
+    incorrectChoiceFeedback: "Wo ist euer Entdeckergeist??",
     unlockDate: "2026-12-05",
 
     unlocks: {
@@ -176,23 +179,16 @@ export const path = {
   },
 
   10: {
-    title: "Passagierlisten vergleichen",
-    task: "Vergleiche die Passagierlisten und prüfe die Änderungen in der originalen Frachtliste im Ordner Passenger Records.",
-    questions: [
-      {
-        question: "Wer könnte verdächtig sein und ist mitgeflogen?",
-        choices: passengerNames,
-        multiple: true,
-        answer: "Niko Klaus und Walter Winter",
-      },
-      { question: "Wie viele Leute haben an der Ladungsliste geschummelt?", answer: "2" },
-    ],
+    title: "Die originale Frachtliste",
+    task: "Prüfe die Änderungen in der originalen Frachtliste im Ordner Passenger Records.",
+    question: "Wie viele Leute haben die Frachtliste vermutlich bearbeitet?",
+    answer: "2",
     unlockDate: "2026-12-10",
 
     unlocks: {
       programs: [],
       folders: ["passenger-records"],
-      files: ["original-passenger-list", "modified-passenger-list", "original-cargo-manifest"],
+      files: ["original-cargo-page-1", "original-cargo-page-2", "original-cargo-page-3"],
       websites: [],
       emails: ["hannah-passenger-records"],
     },
@@ -200,10 +196,11 @@ export const path = {
 
   11: {
     title: "Freddys Aussage",
-    task: "Lies Freddys Aussage im Freddy-Backup. Gleiche seine beiden Sendungsnummern mit Hannahs Auftrag ab.",
-    question: "Wo hörte Freddy das verdächtige Geräusch?",
-    answer: "Paketkammer",
-    acceptedAnswers: ["in der Paketkammer", "in der Frachtkammer", "Frachtkammer"],
+    task: "Höre dir Freddys Aussage im Ordner Freddy Backup an.",
+    question: "Ist Freddy noch verdächtig?",
+    choices: ["Nicht wirklich", "Ja, sehr"],
+    answer: "Nicht wirklich",
+    incorrectChoiceFeedback: "Hört euch Freddys Aussage noch einmal an.",
     unlockDate: "2026-12-11",
 
     unlocks: {
@@ -217,10 +214,11 @@ export const path = {
 
   12: {
     title: "Walter Winter",
-    task: "Untersuche Walters Unterlagen im Ordner Walter Winter und vergleiche die beiden Tickets.",
-    question:
-      "Für welche Person ist auf beiden Tickets kein Aufgabegepäck gebucht?",
-    answer: "Walter Winter",
+    task: "Vergleiche Walters Chat mit Frida mit dem Gepäckvermerk auf seinem Rückflugticket.",
+    question: "Ist der Plan der beiden aufgegangen?",
+    choices: ["Ja", "Nein"],
+    answer: "Nein",
+    incorrectChoiceFeedback: "Schaut noch einmal nach, ob Walter das gebuchte Gepäck tatsächlich aufgegeben hat.",
     unlockDate: "2026-12-12",
 
     unlocks: {
@@ -234,7 +232,7 @@ export const path = {
         "walter-tickets",
       ],
       websites: [],
-      emails: [],
+      emails: ["hannah-walter-documents"],
     },
   },
 
@@ -494,8 +492,7 @@ export const folders = [
         icon: "/icons/Notepad document.png",
         clickable: true,
 
-        content: `# UPS – TRANSPORTÜBERSICHT
-## Miami International Airport → Weston, Florida
+        content: `## Miami International Airport → Weston, Florida
 
 *Dokument:* UPS-MIA-WES-2911  
 *Zeitraum:* 29.11., 10:00 Uhr bis 30.11., 15:00 Uhr  
@@ -541,9 +538,7 @@ export const folders = [
         icon: "/icons/Notepad document.png",
         clickable: true,
 
-        content: `# FLUGÜBERSICHT – INTERNATIONALE WEIHNACHTSTRANSPORTE
-
-*Fluggesellschaft:* Northpole Global  
+        content: `*Fluggesellschaft:* Northpole Global\x20\x20
 *Zeitraum:* 27.11.–30.11.  
 
 | Nr. | Flugnummer | Strecke | Abflug | Ankunft |
@@ -567,8 +562,7 @@ export const folders = [
         icon: "/icons/Notepad document.png",
         clickable: true,
 
-        content: `# DHL – AUFTRAGSBESTÄTIGUNG
-## Internationaler Paketversand
+        content: `## Internationaler Paketversand
 
 *Sendungsnummer:* JD0146 8392 7510 42
 
@@ -617,8 +611,7 @@ Die Sendung wurde erfolgreich entgegengenommen und zur weiteren Bearbeitung im i
         icon: "/icons/Notepad document.png",
         clickable: true,
 
-        content: `# DHL – VERLADELISTE / SENDUNGSÜBERSICHT
-## Transport Kiel → Flughafen Hamburg
+        content: `## Transport Kiel → Flughafen Hamburg
 
 *Dokument-Nr.:* DHL-KI-091-2911\x20\x20
 *Fahrzeug-ID:* DHL-KI-091\x20\x20
@@ -658,8 +651,7 @@ Die Sendung wurde erfolgreich entgegengenommen und zur weiteren Bearbeitung im i
         icon: "/icons/Notepad document.png",
         clickable: true,
 
-        content: `# NORTHPOLE GLOBAL – FRACHTLADELISTE
-## Flug NG 241 | Verladung in Hamburg
+        content: `## Verladung in Hamburg · Northpole Global
 
 *Flugdatum:* 29.11.  
 *Abflug:* Hamburg, 08:15 Uhr  
@@ -711,9 +703,7 @@ Die Sendung wurde erfolgreich entgegengenommen und zur weiteren Bearbeitung im i
         icon: "/icons/Notepad document.png",
         clickable: true,
 
-        content: `# UPS – Paketladeliste des Transportfahrzeugs
-
-*Fahrzeug:* UPS-MIA-143  
+        content: `*Fahrzeug:* UPS-MIA-143\x20\x20
 *Kennzeichen:* FL-UPS 8456  
 *Abfahrt:* 29.11. – 17:30 Uhr  
 *Ankunft:* 29.11. – 18:20 Uhr  
@@ -747,8 +737,7 @@ Die Sendung **JD0146 8392 7510 42** stand auf der erwarteten Frachtliste. Beim E
         icon: "/icons/Notepad document.png",
         clickable: true,
 
-        content: `# NORTHPOLE GLOBAL
-## OFFIZIELLER FLUGBERICHT
+        content: `**Northpole Global**
 
 **Dokumentennummer:** NPG-FR-2911-087  
 **Flugnummer:** NPG 2911  
@@ -859,9 +848,7 @@ Abgesehen von der ungeplanten Zwischenlandung in Frankfurt verlief der Flug ohne
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Passagierübersicht NG 241
-
-Vorläufiger Auszug für den Flug vom 29.11. Die vollständige Namensliste ist separat archiviert.
+        content: `Vorläufiger Auszug für den Flug vom 29.11. Die vollständige Namensliste ist separat archiviert.
 
 | Sitzgruppe | Gebuchte Strecke | Status am Abflugort |
 | --- | --- | --- |
@@ -875,9 +862,7 @@ Vorläufiger Auszug für den Flug vom 29.11. Die vollständige Namensliste ist s
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Flughafeninterview mit Freddy Fliegerich
-
-**Hannah:** Im Bericht steht, dass ihr wegen zu wenig Treibstoff in Frankfurt notlanden musstet. Stimmt das?
+        content: `**Hannah:** Im Bericht steht, dass ihr wegen zu wenig Treibstoff in Frankfurt notlanden musstet. Stimmt das?
 
 **Freddy:** Im Tank war genug Treibstoff. Ich hatte die Anzeige vor dem Sinkflug noch einmal geprüft. Wir hätten Miami mit der vorgesehenen Reserve erreichen können.
 
@@ -905,9 +890,7 @@ Vorläufiger Auszug für den Flug vom 29.11. Die vollständige Namensliste ist s
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Personalakte · Freddy Fliegerich
-
-**Eintrag vom 18.11.** Die interne Untersuchung zum Regionalflug NG 118 ist abgeschlossen. Die Auswertung der Ladeprotokolle und Freddys eigene Aussage bestätigen, dass er zwei Weihnachtspakete ohne Freigabe aus der Paketkammer nahm.
+        content: `**Eintrag vom 18.11.** Die interne Untersuchung zum Regionalflug NG 118 ist abgeschlossen. Die Auswertung der Ladeprotokolle und Freddys eigene Aussage bestätigen, dass er zwei Weihnachtspakete ohne Freigabe aus der Paketkammer nahm.
 
 Die beiden Pakete wurden später sichergestellt. Dieser Eintrag betrifft ausschließlich NG 118.`,
       },
@@ -918,7 +901,7 @@ Die beiden Pakete wurden später sichergestellt. Dieser Eintrag betrifft ausschl
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Auszug aus dem Dienstplan
+        content: `*Auszug*
 
 | Datum | Flug | Rolle |
 | --- | --- | --- |
@@ -933,7 +916,7 @@ Die beiden Pakete wurden später sichergestellt. Dieser Eintrag betrifft ausschl
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Reportage · Hinter der Cockpittür
+        content: `## Hinter der Cockpittür
 
 Freddy beschreibt, wie die Besatzung bei Frachtflügen arbeitet: „Die Paketkammer ist für die Crew zugänglich. Wenn eine Ladung während eines Zwischenstopps an Bord bleibt, muss niemand jedes Paket noch einmal einzeln scannen.“
 
@@ -946,9 +929,7 @@ Die Reportage entstand vor dem Vorfall auf NG 241.`,
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Schon wieder Pakete aus einem Flugzeug verschwunden
-
-Nach mehreren Meldungen über fehlende Weihnachtspakete hat unsere Redaktion bei Niko Klaus nachgefragt. Seine Nikolaus-Firma arbeite bei der Verteilung mit Fluggesellschaften zusammen, teilte er mit. Zu den einzelnen Sendungen wollte er sich nicht äußern.
+        content: `Nach mehreren Meldungen über fehlende Weihnachtspakete hat unsere Redaktion bei Niko Klaus nachgefragt. Seine Nikolaus-Firma arbeite bei der Verteilung mit Fluggesellschaften zusammen, teilte er mit. Zu den einzelnen Sendungen wollte er sich nicht äußern.
 
 Die Fluggesellschaften prüfen noch, ob die Vorfälle zusammenhängen.`,
       },
@@ -963,7 +944,7 @@ Die Fluggesellschaften prüfen noch, ob die Vorfälle zusammenhängen.`,
 
 ---
 
-# Wenn Mandarinen und Nüsse nicht mehr reichen – Nikolaus bittet um Unterstützung
+## Wenn Mandarinen und Nüsse nicht mehr reichen
 
 **Die Kosten für Nikolaus-Geschenke steigen: Immer häufiger wünschen sich Kinder mehr als die traditionellen Kleinigkeiten. Nun wird die Finanzierung für den Nikolaus zunehmend zum Problem.**
 
@@ -982,17 +963,11 @@ Denn Weihnachten und Nikolaus sollen für alle Kinder etwas Besonderes bleiben!`
       {
         id: 306,
         key: "freddy-statement",
-        name: "Aussage Freddy",
-        type: "txt",
-        icon: "/icons/Notepad document.png",
+        name: "Aussage Freddy.mp3",
+        type: "audio",
+        icon: "/icons/Volume Wave.png",
         clickable: true,
-        content: `# Aussage von Freddy Fliegerich
-
-Auf NG 241 habe ich zwei Pakete an mich genommen: **JD0146 8392 7510 44** und **JD0146 8392 7510 50**. Beide waren für Miami bestimmt. Die Nummern habe ich von den Versandetiketten abgeschrieben.
-
-Als ich in der Paketkammer war, hörte ich auf der anderen Seite der Trennwand ein Scharren und dann den Verschluss einer Transportkiste. Ich konnte von dort aus niemanden sehen.
-
-Hannahs Sendungsnummer endet auf **42**. Dieses Paket war nicht unter den beiden, die ich genommen habe.`,
+        src: "sounds/Aussage_Freddy.mp3",
       },
     ],
   },
@@ -1010,7 +985,7 @@ Hannahs Sendungsnummer endet auf **42**. Dieses Paket war nicht unter den beiden
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# NG 241 · Passagierliste beim Boarding
+        content: `*NG 241 · Beim Boarding*
 
 Archivkopie aus Hamburg vom 29.11., 07:58 Uhr. Alle aufgeführten Personen wurden beim Einstieg erfasst.
 
@@ -1025,7 +1000,7 @@ ${passengerNames.map((name, index) => `| ${String(index + 1).padStart(2, "0")} |
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# NG 241 · Nachgereichte Passagierliste
+        content: `*NG 241*
 
 Fassung aus Miami vom 29.11., 17:05 Uhr. Auszug mit den ursprünglichen Listennummern.
 
@@ -1047,6 +1022,16 @@ Fassung aus Miami vom 29.11., 17:05 Uhr. Auszug mit den ursprünglichen Listennu
         clickable: true,
         content: originalCargoManifest,
       },
+      ...[1, 2, 3].map((page) => ({
+        id: 503 + page,
+        key: `original-cargo-page-${page}`,
+        name: `Frachtliste – Seite ${page}`,
+        type: "img",
+        icon: "/icons/Painting.png",
+        clickable: true,
+        src: `attachments/Frachtliste-Seite-${page}.png`,
+        landscapePage: true,
+      })),
     ],
   },
 
@@ -1063,11 +1048,29 @@ Fassung aus Miami vom 29.11., 17:05 Uhr. Auszug mit den ursprünglichen Listennu
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Lebenslauf · Walter Winter
+        content: `**Name:** Walter Winter\x20\x20
+**Geburtsdatum: 17.08.1990**\x20\x20
+**Geburtsort:** Hamburg, Deutschland\x20\x20
+**Wohnort:** Hamburg, Deutschland
 
-Walter Winter arbeitete in der Versandabfertigung und wechselte anschließend als Assistent von Frida Frost zu Northpole Global. Er koordiniert Übergaben mit den Regionalpartnern und kennt die Abläufe an den Flughäfen.
+### Schulischer und beruflicher Werdegang
 
-Spezialgebiet: Frachtlisten, Umladungen und kurzfristige Umbuchungen.`,
+- **1996–2000:** Besuch der Grundschule am Stadtpark
+- **2000–2006:** Besuch der weiterführenden Schule, Abschluss mit mittlerer Reife
+- **2006–2009:** Ausbildung zum Kaufmann für Büromanagement
+- **2009–2018:** Verschiedene Tätigkeiten in der Büroorganisation und Verwaltung
+- **Seit 2018:** Persönlicher Assistent von Frida Frost bei Northpole Global
+
+### Kenntnisse und Fähigkeiten
+
+- Organisation und Terminplanung
+- Interne Kommunikation
+- Büroverwaltung und Dokumentation
+- Zuverlässige und strukturierte Arbeitsweise
+
+### Persönliche Angaben
+
+Walter Winter gilt als zurückhaltend, pflichtbewusst und organisiert. Er arbeitet eng mit Frida Frost zusammen und kümmert sich um deren Termine, Korrespondenz und interne Angelegenheiten.`,
       },
       {
         id: 602,
@@ -1076,15 +1079,25 @@ Spezialgebiet: Frachtlisten, Umladungen und kurzfristige Umbuchungen.`,
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Chat · Frida Frost und Walter Winter
+        content: `**Frida – 14:32 Uhr:** Hallo Walter, hast du dir Gedanken darüber gemacht, wie wir das Paket zurück nach Deutschland bekommen?
 
-**27.11., 16:10 · Walter:** Wenn wir die Übergabe direkt am Flugzeug organisieren, sparen wir den zweiten Weg durch die Halle.
+**Walter – 14:34 Uhr:** Ja, ich würde mit nach Miami fliegen und das Paket aus dem Frachtraum nehmen, bevor es für den Weitertransport verladen wird.
 
-**27.11., 16:12 · Frida:** Nur mit schriftlicher Freigabe. Bis dahin bleibt die normale Route bestehen.
+**Frida – 14:35 Uhr:** Das klingt gut. Allerdings darf dich dabei niemand im Frachtraum entdecken. Offiziell bist du nur als Passagier an Bord.
 
-**28.11., 09:05 · Walter:** Die Freigabe wurde abgelehnt. Mein Plan ist damit vom Tisch.
+**Walter – 14:36 Uhr:** Das ist mir bewusst. Ich werde vorsichtig sein.
 
-**28.11., 09:07 · Frida:** Verstanden. Bitte informiere die Abfertigung.`,
+**Frida – 14:38 Uhr:** Und wie bekommst du das Paket zurück nach Deutschland?
+
+**Walter – 14:39 Uhr:** Für den Rückflug habe ich zusätzliches Aufgabegepäck gebucht. Darin kann ich das Paket mitnehmen.
+
+**Frida – 14:40 Uhr:** Sehr gut. Sobald du wieder in Deutschland bist, bringst du das Paket bitte persönlich zu mir.
+
+**Walter – 14:41 Uhr:** Natürlich. Ich habe beide Flüge bereits gebucht.
+
+**Frida – 14:42 Uhr:** Wunderbar. Bitte behalte unseren Plan für dich. Niemand sonst soll davon erfahren.
+
+**Walter – 14:43 Uhr:** Verstanden. Ich melde mich, sobald ich das Paket habe.`,
       },
       {
         id: 603,
@@ -1093,15 +1106,94 @@ Spezialgebiet: Frachtlisten, Umladungen und kurzfristige Umbuchungen.`,
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Arbeitsvertrag · Auszug
+        content: `**Northpole Global**
 
-**Arbeitgeber:** Northpole Global
+*Zwischen*
 
-**Mitarbeiter:** Walter Winter
+Northpole Global\x20\x20
+Vertreten durch die Geschäftsführerin Frida Frost\x20\x20
+Hamburg, Deutschland\x20\x20
 
-**Funktion:** Assistent der Geschäftsführung, internationale Abfertigung
+– nachfolgend „Arbeitgeber“ genannt –
 
-Walter darf Transportunterlagen einsehen und Änderungen vorbereiten. Freigaben für außerplanmäßige Übergaben erteilt die Geschäftsführung.`,
+und
+
+*Walter Winter*\x20\x20
+Hamburg, Deutschland\x20\x20
+
+– nachfolgend „Arbeitnehmer“ genannt –
+
+wird folgender Arbeitsvertrag geschlossen:
+
+### § 1 Beginn und Dauer des Arbeitsverhältnisses
+
+Das Arbeitsverhältnis beginnt am *01.11.2025* und wird auf unbestimmte Zeit geschlossen.
+
+### § 2 Tätigkeitsbereich
+
+Walter Winter wird als *Persönlicher Assistent der Geschäftsführerin Frida Frost* beschäftigt.
+
+Zu seinen Aufgaben gehören insbesondere:
+- Organisation und Koordination von Terminen
+- Bearbeitung der internen und externen Kommunikation
+- Vorbereitung von Besprechungen und Geschäftsunterlagen
+- Unterstützung bei internationalen Projekten
+- Koordination vertraulicher Angelegenheiten der Geschäftsführung
+- Organisation von Reisen und Transportangelegenheiten
+
+Der Arbeitnehmer verpflichtet sich, weitere zumutbare Aufgaben im Interesse des Unternehmens zu übernehmen.
+
+### § 3 Arbeitszeit
+
+Die regelmäßige Arbeitszeit beträgt 40 Stunden pro Woche.
+
+Aufgrund der internationalen Tätigkeit von Northpole Global können gelegentlich Einsätze außerhalb der üblichen Bürozeiten erforderlich sein.
+
+### § 4 Vergütung
+
+Der Arbeitnehmer erhält eine monatliche Bruttovergütung in Höhe von *3.400,00 Euro*.
+
+Die Auszahlung erfolgt jeweils zum Monatsende auf das vom Arbeitnehmer angegebene Bankkonto.
+
+### § 5 Verschwiegenheitspflicht
+
+Der Arbeitnehmer verpflichtet sich, sämtliche vertraulichen Informationen über Northpole Global, die Geschäftsführung und interne Unternehmensabläufe geheim zu halten.
+
+Diese Verpflichtung gilt auch nach Beendigung des Arbeitsverhältnisses.
+
+### § 6 Besondere Vertrauensstellung
+
+Aufgrund seiner unmittelbaren Zusammenarbeit mit Frida Frost erhält Walter Winter Zugang zu internen Dokumenten, Reiseplanungen und vertraulichen Unternehmensinformationen.
+
+Der Arbeitnehmer verpflichtet sich, diese Informationen ausschließlich für dienstliche Zwecke zu verwenden.
+
+### § 7 Urlaub
+
+Der Arbeitnehmer erhält einen jährlichen Urlaubsanspruch von 28 Arbeitstagen.
+
+Urlaub während der Hauptsaison des internationalen Weihnachtsgeschäfts ist mit der Geschäftsführung abzustimmen.
+
+### § 8 Kündigung
+
+Es gelten die gesetzlichen Kündigungsfristen. Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt.
+
+### § 9 Schlussbestimmungen
+
+Änderungen und Ergänzungen dieses Vertrags bedürfen der Schriftform.
+
+Sollten einzelne Bestimmungen unwirksam sein, bleiben die übrigen Vertragsbestimmungen davon unberührt.
+
+---
+
+*Hamburg, 01.11.2025*
+
+__________\x20\x20
+*Frida Frost*\x20\x20
+Geschäftsführerin – Northpole Global
+
+__________\x20\x20
+*Walter Winter*\x20\x20
+Arbeitnehmer`,
       },
       {
         id: 604,
@@ -1110,12 +1202,12 @@ Walter darf Transportunterlagen einsehen und Änderungen vorbereiten. Freigaben 
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Dienstreise · Walter Winter
+        content: `*Dienstreise*
 
-| Datum | Flug | Strecke | Zweck |
-| --- | --- | --- | --- |
-| 29.11. | NG 241 | Hamburg → Miami | Abfertigung vor Ort |
-| 30.11. | NG 242 | Miami → Hamburg | Rückreise |
+| Datum | Flug | Strecke | Abflug | Ankunft |
+| --- | --- | --- | --- | --- |
+| 29.11. | NG 241 | Hamburg → Frankfurt → Miami | 08:15 | 16:20 |
+| 03.12. | NG 318 | Miami → Hamburg | 10:30 | 17:45 |
 
 Für die Rückreise ist keine Paketübergabe im Reiseauftrag vermerkt.`,
       },
@@ -1124,16 +1216,54 @@ Für die Rückreise ist keine Paketübergabe im Reiseauftrag vermerkt.`,
         key: "walter-tickets",
         name: "Tickets Walter Winter",
         type: "txt",
+        presentation: "tickets",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Ticketbelege
+        content: `# NORTHPOLE GLOBAL AIRLINES
+## ELEKTRONISCHES FLUGTICKET – HINFLUG
 
-| Reisender | Datum | Flug | Handgepäck | Aufgabegepäck |
-| --- | --- | --- | --- | --- |
-| Walter Winter | 29.11. | NG 241 | 1 Stück | 0 Stück |
-| Walter Winter | 30.11. | NG 242 | 1 Stück | 0 Stück |
+*Buchungsnummer:* NG-WW-2911-84\x20\x20
+*Passagier:* Walter Winter\x20\x20
+*Flugnummer:* NG 241\x20\x20
+*Datum:* 29.11.\x20\x20
+*Abflug:* Hamburg (HAM), 08:15 Uhr\x20\x20
+*Zwischenstopp:* Frankfurt (FRA), 10:40 Uhr\x20\x20
+*Ankunft:* Miami (MIA), 16:20 Uhr\x20\x20
 
-Die Belege erfassen persönliches Reisegepäck. Fracht wird separat dokumentiert.`,
+*Beförderungsklasse:* Economy\x20\x20
+*Sitzplatz:* 24A\x20\x20
+*Gepäck:* Kein Aufgabegepäck gebucht\x20\x20
+*Handgepäck:* 1 Stück inklusive\x20\x20
+
+*Ticketstatus:* Bestätigt\x20\x20
+*Check-in:* Erfolgreich
+
+---
+
+# NORTHPOLE GLOBAL AIRLINES
+## ELEKTRONISCHES FLUGTICKET – RÜCKFLUG
+
+*Buchungsnummer:* NG-WW-0312-27\x20\x20
+*Passagier:* Walter Winter\x20\x20
+*Flugnummer:* NG 318\x20\x20
+*Datum:* 03.12.\x20\x20
+*Abflug:* Miami (MIA), 10:30 Uhr\x20\x20
+*Ankunft:* Hamburg (HAM), 17:45 Uhr\x20\x20
+
+*Beförderungsklasse:* Economy\x20\x20
+*Sitzplatz:* 18C\x20\x20
+*Gepäck:* 1 Stück Aufgabegepäck (bis 23 kg) gebucht\x20\x20
+*Handgepäck:* 1 Stück inklusive\x20\x20
+
+*Ticketstatus:* Bestätigt\x20\x20
+*Check-in:* Erfolgreich`,
+        note: `### Gepäckvermerk – Rückflug
+
+Laut Buchung wurde für Walter Winter ein Aufgabegepäckstück angemeldet und bezahlt.
+
+Bei der Abfertigung am Flughafen Miami wurde jedoch *kein Aufgabegepäckstück für den Passagier registriert*.
+
+*Gepäckstatus:* Nicht aufgegeben / kein Gepäckstück vorhanden`,
       },
       {
         id: 606,
@@ -1142,9 +1272,7 @@ Die Belege erfassen persönliches Reisegepäck. Fracht wird separat dokumentiert
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Notiz von Walter
-
-Ersatzhandy · PIN für das Chatarchiv
+        content: `Ersatzhandy · PIN für das Chatarchiv
 
 **${spyPhonePassword}**`,
       },
@@ -1155,9 +1283,7 @@ Ersatzhandy · PIN für das Chatarchiv
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Abgeschriebene Nachricht
-
-**${encodedMessage}**
+        content: `**${encodedMessage}**
 
 Handschriftlicher Vermerk am Rand: „Drei nach links. Sonderzeichen bleiben stehen.“`,
       },
@@ -1168,9 +1294,7 @@ Handschriftlicher Vermerk am Rand: „Drei nach links. Sonderzeichen bleiben ste
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Schulnachweis · Walter Winter
-
-**Schule:** ${schoolArchive.school}
+        content: `**Schule:** ${schoolArchive.school}
 
 **Klasse:** ${schoolArchive.className}`,
       },
@@ -1181,9 +1305,7 @@ Handschriftlicher Vermerk am Rand: „Drei nach links. Sonderzeichen bleiben ste
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Geständnis · Walter Winter
-
-Frida lehnte meinen Vorschlag für eine direkte Übergabe am Flugzeug ab. Damit war die Sache für mich erledigt. Dann meldete sich Peter. Er hatte die alte Ausgabeliste vom Schulfest aufgehoben und drohte, sie zusammen mit meiner geänderten Fassung an Frida zu schicken. Ich hatte Angst, deswegen meine Arbeit zu verlieren.
+        content: `Frida lehnte meinen Vorschlag für eine direkte Übergabe am Flugzeug ab. Damit war die Sache für mich erledigt. Dann meldete sich Peter. Er hatte die alte Ausgabeliste vom Schulfest aufgehoben und drohte, sie zusammen mit meiner geänderten Fassung an Frida zu schicken. Ich hatte Angst, deswegen meine Arbeit zu verlieren.
 
 Peter wollte die Sendung mit der Endnummer **42** aus dem regulären Versand nehmen. Er sagte, er wolle öffentlich zeigen, dass bei Northpole Global Pakete verschwinden. Während des Stopps in Frankfurt legte ich das Paket in eine neutrale Transportkiste. Deshalb wurde die Sendungsnummer beim Entladen in Miami nicht mehr erfasst.
 
@@ -1205,9 +1327,7 @@ In Halle B sagte ich Peter, wo die Kiste stand. Ich ging mit meiner Dokumentenma
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Stellungnahme · Nikolaus Co. KG
-
-Unser Vertreter Niko Klaus war am 29.11. zur Abstimmung der Abholung in Halle B. Seine Terminkarte trägt die Kennung **NK-04**. Dort sollte er Walter Winter um 16:48 Uhr treffen.
+        content: `Unser Vertreter Niko Klaus war am 29.11. zur Abstimmung der Abholung in Halle B. Seine Terminkarte trägt die Kennung **NK-04**. Dort sollte er Walter Winter um 16:48 Uhr treffen.
 
 Laut Übergabebogen hat Niko bei dem Termin lediglich die Abholpapiere quittiert. Eine Übernahme der gesuchten Sendung ist auf diesem Bogen nicht vermerkt.`,
       },
@@ -1218,7 +1338,7 @@ Laut Übergabebogen hat Niko bei dem Termin lediglich die Abholpapiere quittiert
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Sicherheitsprotokoll · Tor B
+        content: `*Tor B*
 
 **Datum:** 29.11.
 
@@ -1249,9 +1369,7 @@ Peter Present wurde zur Kontrolle angehalten. Das Etikett war auf der Aufnahme n
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Hannahs Bericht zur Paketsuche
-
-Peter organisierte die Umleitung und Walter verbarg das Paket in der Kiste. Freddy hat zwei andere Pakete aus dem Flug genommen. In den Nachrichten und Übergabepapieren gibt es keinen Hinweis darauf, dass er von Peters Plan wusste. Freddy fliegt heute Weihnachtspakete aus und ist nicht erreichbar.
+        content: `Peter organisierte die Umleitung und Walter verbarg das Paket in der Kiste. Freddy hat zwei andere Pakete aus dem Flug genommen. In den Nachrichten und Übergabepapieren gibt es keinen Hinweis darauf, dass er von Peters Plan wusste. Freddy fliegt heute Weihnachtspakete aus und ist nicht erreichbar.
 
 Niko Klaus quittierte damals nur die regulären Abholpapiere. Jetzt hilft er uns bei der Suche. Er hat das Begleitblatt für Peters kontrollierte Kiste gefunden. Darauf steht als Ziel **Depot ${recoveryDepot}**. Das Depotverzeichnis ist angefordert.`,
       },
@@ -1262,9 +1380,7 @@ Niko Klaus quittierte damals nur die regulären Abholpapiere. Jetzt hilft er uns
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Depotverzeichnis · Weston
-
-Die Straßenbezeichnungen sind interne Adressen im fiktiven Depotnetz.
+        content: `Die Straßenbezeichnungen sind interne Adressen im fiktiven Depotnetz.
 
 | Depot | Straße und Hausnummer |
 | --- | --- |
@@ -1288,7 +1404,7 @@ Die Straßenbezeichnungen sind interne Adressen im fiktiven Depotnetz.
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `# Abschlussbericht · Die Sendung ist wieder da
+        content: `## Die Sendung ist wieder da
 
 Im Depot **${recoveryDepot}** am **${recoveryAddress}** wurde Peters verschnürte Kiste gefunden. Darin lag das ungeöffnete Paket mit der Sendungsnummer **JD0146 8392 7510 42**. Die Nummer bestätigt, dass es Hannahs gesuchte Sendung ist. Die Weihnachtsfrau bringt sie zur Empfängerfamilie.
 
@@ -1300,7 +1416,7 @@ Peter hatte Walter mit der alten Schulliste unter Druck gesetzt, um einen Fehler
 
 ## Was die anderen Spuren zeigen
 
-Der ursprüngliche Vorschlag an Frida war eine abgelehnte Änderung der regulären Übergabe. Frida war an Peters späterem Plan nicht beteiligt. Die Änderungen der Sitzdaten zeigen, dass die nachgereichte Liste unzuverlässig war. Sie belegen für sich weder einen Diebstahl noch, wer die Daten geändert hat.
+Frida stimmte Walters ursprünglichem Plan zu, ein Paket aus Miami zurückzubringen. Der Plan wurde nicht wie besprochen ausgeführt. Frida war an Peters späterer Umleitung nicht beteiligt. Die Änderungen der Sitzdaten zeigen, dass die nachgereichte Liste unzuverlässig war. Sie belegen für sich weder einen Diebstahl noch, wer die Daten geändert hat.
 
 Die Begegnung im Kamera-Archiv deckt sich mit Nikos Stellungnahme zur regulären Abholung. Die Spenden auf Nikolaus’ Konto gingen ab dem 1.12. nach seinem öffentlichen Spendenaufruf ein. Die Buchungsdaten allein belegten keine Bezahlung für einen Diebstahl.`,
       },
@@ -1792,18 +1908,32 @@ import BankingProgram from "../programs/BankingProgram";
 
 export const northpolePodcast = {
   title: "Wie die Weihnachtspost um die Welt kommt",
-  transcript: [
-    "Willkommen bei einer neuen Folge unseres Logistik-Podcasts. Heute geht es darum, wie Weihnachtspakete über den Atlantik gelangen.",
-    "Zuerst sammeln regionale Transporter die Sendungen ein und bringen sie zum Flughafen. Dort werden sie anhand ihrer Sendungsnummern erfasst und für die Verladung nach Ziel sortiert.",
-    "Die internationalen Weihnachtstransporte organisiert Northpole Global. In Miami übernimmt ein regionaler Partner die Pakete und bringt sie zu den Verteilzentren.",
-    "Ein Scan beim Verladen und ein weiterer beim Entladen zeigen, ob ein Paket mit dem Flug angekommen ist. Morgen stehen die Unterlagen zu Flug NG 241 für die Ermittlungen bereit.",
-  ],
 };
 
 export const emails = [
   {
+    id: "hannah-walter-documents",
+    subject: "Unterlagen zu Walter Winter",
+    sender: "Hannah Metz",
+    body: `Hallo ihr Lieben,
+
+ich habe inzwischen einige Unterlagen zu Walter Winter zusammentragen können. Neben seinem Lebenslauf und seinem Arbeitsvertrag liegen mir auch die Tickets für seinen Hin- und Rückflug sowie ein interessanter Chatverlauf zwischen ihm und Frida Frost vor.
+
+Ich habe euch alle Dokumente im Ordner „Walter Winter“ hinterlegt.
+
+Schaut euch insbesondere den Chatverlauf an und vergleicht seine Aussagen mit den Angaben auf seinen Flugtickets. Ist Walter tatsächlich so vorgegangen, wie er es mit Frida besprochen hatte?
+
+Vielleicht fällt euch dabei etwas auf, das darauf hindeutet, dass sich seine Pläne kurzfristig geändert haben.
+
+Ich bin gespannt, was ihr herausfindet!
+
+Liebe Grüße\x20\x20
+Hannah`,
+    attachments: [],
+  },
+  {
     id: "hannah-passenger-records",
-    subject: "Neue Spuren in den Passagier- und Frachtlisten",
+    subject: "Die originale Frachtliste ist da",
     sender: "Hannah Metz",
     body: passengerRecordsEmail,
     attachments: [],
@@ -1940,7 +2070,16 @@ Hannah`,
     id: "freddy-statement-mail",
     subject: "Freddy hat eine Aussage gemacht",
     sender: "Hannah Metz",
-    body: "Im Ordner **Freddy Backup** liegt jetzt Freddys Aussage. Vergleiche die Sendungsnummern mit der Nummer aus meiner ersten E-Mail und achte darauf, was er an Bord gehört hat.",
+    body: `Liebe Familie,
+
+es scheint, als würden inzwischen alle Spuren zu Freddy Fliegerich führen. Die Hinweise verdichten sich und langsam wird es wirklich spannend!
+
+Ich habe die Gelegenheit beim Schopf gepackt und Freddy zur Rede gestellt. Nach einigem Hin und Her konnte ich ihn schließlich zu einer Aussage bewegen.
+
+Was er zu sagen hat, solltet ihr euch unbedingt selbst anhören. Ich habe die Aufnahme für euch im Ordner **Freddy Backup** hinterlegt.
+
+Liebe Weihnachtsgrüße\x20\x20
+Eure Hannah`,
     attachments: [],
   },
   {

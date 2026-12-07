@@ -8,24 +8,40 @@ export default function DetectiveProgram({ game }) {
   const [result, setResult] = useState(null);
   const task = game.availableDays.includes(day) ? path[day] : null;
   const questions = task?.questions ?? (task ? [task] : []);
+  const solved = game.solvedDays.includes(day);
 
   function submit(event) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    checkForm(event.currentTarget, questions.length - 1);
+  }
+
+  function checkForm(formElement, indexToCheck) {
+    const form = new FormData(formElement);
     const answers = questions.map((question, index) =>
       question.multiple
         ? form.getAll(`answer-${index}`).join(" und ")
         : form.get(`answer-${index}`),
     );
     if (task.questions) {
-      setResult(questions.map((question, index) => {
+      const feedback = questions.map((question, index) => {
         const correct = answerMatches(question.answer, answers[index]);
         const message = question.multiple
           ? "Vergleiche die beiden Passagierlisten noch einmal und markiere alle passenden Namen."
           : answerFeedback(question.answer, answers[index]);
-        return { correct, message: correct ? "Richtig!" : message };
-      }));
-      game.solve(day, answers);
+        return { correct, answer: answers[index], message: correct ? "Richtig!" : message };
+      });
+      if (task.checkQuestionsSeparately) {
+        const checked = questions.map((_, index) =>
+          index === indexToCheck ? feedback[index] : result?.[index],
+        );
+        setResult(checked);
+        if (checked.every((entry, index) => entry?.correct && entry.answer === answers[index])) {
+          game.solve(day, answers);
+        }
+      } else {
+        setResult(feedback);
+        game.solve(day, answers);
+      }
       return;
     }
     checkAnswer(answers[0]);
@@ -34,7 +50,12 @@ export default function DetectiveProgram({ game }) {
   function checkAnswer(answer) {
     setResult(
       game.solve(day, answer)
-        ? { correct: true, message: task.helpChoice && answer === task.helpChoice ? task.helpFeedback : "Richtig! Aufgabe gelöst." }
+        ? {
+            correct: true,
+            message: task.helpChoice && answer === task.helpChoice
+              ? task.helpFeedback
+              : task.successFeedback ?? "Richtig! Aufgabe gelöst.",
+          }
         : {
             correct: false,
             message: task.choices
@@ -63,7 +84,7 @@ export default function DetectiveProgram({ game }) {
           <h2 className="text-3xl font-semibold">{task.title}</h2>
           {task.task && <p>{task.task}</p>}
           {task.programOnly ? (
-            <p>{game.solvedDays.includes(day) ? "Aufgabe abgeschlossen." : "Die Aufgabe ist noch offen."}</p>
+            <p>{solved ? "Aufgabe abgeschlossen." : "Die Aufgabe ist noch offen."}</p>
           ) : task.choices ? (
             <fieldset className="flex flex-wrap gap-2">
               <legend className="mb-2">{task.question}</legend>
@@ -71,23 +92,34 @@ export default function DetectiveProgram({ game }) {
                 <button
                   key={choice}
                   type="button"
-                  className="material-out active:material-in px-3 py-1"
+                  className={`material-out active:material-in px-3 py-1 ${solved && choice === task.answer ? "font-bold text-green-800" : ""}`}
                   onClick={() => checkAnswer(choice)}
                 >
                   {choice}
+                  {solved && choice === task.answer && <span className="sr-only"> (richtige Antwort)</span>}
                 </button>
               ))}
             </fieldset>
           ) : (
             <form onSubmit={submit} className="flex flex-col gap-3">
-              {questions.map(({ question, choices, multiple }, index) => (
-                <div key={question} className="flex flex-col gap-2">
+              {questions.map(({ question, choices, multiple, answer }, index) => (
+                <div key={question} className="flex flex-col gap-2" onChange={() => {
+                  if (task.checkQuestionsSeparately) {
+                    setResult((current) => current?.map((entry, position) => position === index ? undefined : entry) ?? null);
+                  }
+                }}>
                   {choices ? (
-                    <fieldset className={multiple ? "material-in grid gap-2 bg-white p-3 sm:grid-cols-2 lg:grid-cols-3" : "material-in flex flex-wrap gap-4 bg-white p-3"}>
-                      <legend className="px-1">{question}</legend>
+                    <fieldset className={multiple ? "grid gap-2 sm:grid-cols-2 lg:grid-cols-3" : "material-in flex flex-wrap gap-4 bg-white p-3"}>
+                      <legend className={multiple ? "mb-2" : "px-1"}>{question}</legend>
                       {choices.map((choice) => (
                         <label key={choice} className="flex items-center gap-2">
-                          <input type={multiple ? "checkbox" : "radio"} name={`answer-${index}`} value={choice} required={!multiple} />
+                          <input
+                            type={multiple ? "checkbox" : "radio"}
+                            name={`answer-${index}`}
+                            value={choice}
+                            defaultChecked={solved && (multiple ? answer.split(" und ").includes(choice) : choice === answer)}
+                            required={!multiple}
+                          />
                           {choice}
                         </label>
                       ))}
@@ -95,19 +127,28 @@ export default function DetectiveProgram({ game }) {
                   ) : (
                     <label className="flex flex-col gap-2">
                       {question}
-                      <input name={`answer-${index}`} required className="material-in p-2" />
+                      <input name={`answer-${index}`} defaultValue={solved ? answer : ""} required className="material-in p-2" />
                     </label>
                   )}
-                  {Array.isArray(result) && (
+                  {task.checkQuestionsSeparately && (
+                    <button
+                      type="button"
+                      className="material-out active:material-in self-start px-3 py-1"
+                      onClick={(event) => checkForm(event.currentTarget.form, index)}
+                    >
+                      Antwort prüfen
+                    </button>
+                  )}
+                  {Array.isArray(result) && result[index] && (
                     <span role="status" className={result[index].correct ? "text-green-700" : "text-red-700"}>
                       {result[index].message}
                     </span>
                   )}
                 </div>
               ))}
-              <button type="submit" className="material-out active:material-in self-start px-3 py-1">
+              {!task.checkQuestionsSeparately && <button type="submit" className="material-out active:material-in self-start px-3 py-1">
                 {task.questions ? "Antworten prüfen" : "Antwort prüfen"}
-              </button>
+              </button>}
             </form>
           )}
           {result !== null && !Array.isArray(result) && (

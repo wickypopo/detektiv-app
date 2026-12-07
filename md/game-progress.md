@@ -39,7 +39,7 @@ Tag 1 ist beim Öffnen der App verfügbar. Ab Tag 2 gilt das jeweilige Kalenderd
 - **Freischaltung:** 4. Dezember 2026
 - **Programme:** MediaPlayer
 - **E-Mails:** Wie kommen die Pakete über den Atlantik?
-- **Im MediaPlayer:** Podcastaufnahme und Transkript
+- **Im MediaPlayer:** Podcastaufnahme
 - **Aufgabe:** Höre den Podcast über die internationale Paketverteilung.
 - **Frage:** Welches Unternehmen organisiert die internationalen Weihnachtstransporte?
 - **Lösung:** Northpole Global
@@ -86,6 +86,8 @@ Weitere akzeptierte Antworten: „Paket“, „Weihnachtspakete“.
 1. Hatte Freddy am 29.11. einen Grund, ein Paket zu klauen? **Lösung:** Ja.
 2. Hatte der Nikolaus Niko Klaus am 29.11. einen Grund, ein Paket zu klauen? **Lösung:** Ja.
 
+Für beide Fragen stehen „Ja“ und „Nein“ zur Auswahl. Tag 8 gilt als gelöst, wenn beide Antworten richtig sind.
+
 ## Tag 9 – Northpole Global
 
 - **Freischaltung:** 9. Dezember 2026
@@ -110,22 +112,23 @@ Weitere akzeptierte Antworten: „Niko Klaus und Walter Winter“, „Walter Win
 ## Tag 11 – Freddys Aussage
 
 - **Freischaltung:** 11. Dezember 2026
-- **Dateien:** Aussage Freddy.md
+- **Datei in Freddy Backup:** Aussage Freddy.mp3
 - **E-Mails:** Freddy hat eine Aussage gemacht
-- **Aufgabe:** Lies Freddys Aussage im Freddy-Backup. Gleiche seine beiden Sendungsnummern mit Hannahs Auftrag ab.
-- **Frage:** Wo hörte Freddy das verdächtige Geräusch?
-- **Lösung:** Paketkammer
-
-Weitere akzeptierte Antworten: „in der Paketkammer“, „in der Frachtkammer“, „Frachtkammer“.
+- **Aufgabe:** Höre dir Freddys Aussage im Ordner Freddy Backup an.
+- **Frage:** Ist Freddy noch verdächtig?
+- **Auswahl:** Nicht wirklich, Ja, sehr
+- **Lösung:** Nicht wirklich
 
 ## Tag 12 – Walter Winter
 
 - **Freischaltung:** 12. Dezember 2026
 - **Ordner:** Walter Winter
-- **Dateien:** Lebenslauf Walter Winter.md, Chat – Frida & Walter.md, Arbeitsvertrag Walter Winter.md, Fluginformationen Walter.md, Tickets Walter Winter.md
-- **Aufgabe:** Untersuche Walters Unterlagen im Ordner Walter Winter und vergleiche die beiden Tickets.
-- **Frage:** Für welche Person ist auf beiden Tickets kein Aufgabegepäck gebucht?
-- **Lösung:** Walter Winter
+- **Dateien:** Lebenslauf Walter Winter, Chat – Frida & Walter, Arbeitsvertrag Walter Winter, Fluginformationen Walter, Tickets Walter Winter
+- **E-Mails:** Unterlagen zu Walter Winter
+- **Aufgabe:** Vergleiche Walters Chat mit Frida mit dem Gepäckvermerk auf seinem Rückflugticket.
+- **Frage:** Ist der Plan der beiden aufgegangen?
+- **Auswahl:** Ja, Nein
+- **Lösung:** Nein. Für den Rückflug war ein Gepäckstück gebucht und bezahlt, beim Check-in in Miami wurde aber keines aufgegeben.
 
 ## Tag 13 – Überwachungskamera
 
