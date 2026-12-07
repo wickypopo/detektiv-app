@@ -101,7 +101,9 @@ Vielleicht begegnen euch dort inzwischen Namen, mit denen ihr vor ein paar Tagen
 
 Kommen euch zwei der Passagiere mittlerweile bekannt vor?
 
-Ich bin gespannt, ob sich hier eine neue Spur ergibt!
+Außerdem sind mir inzwischen die Originale der Frachtlisten zugeschickt worden. Beim ersten Durchsehen sind mir einige Ungereimtheiten aufgefallen. Schaut euch die Listen doch auch einmal genauer an. Vielleicht entdeckt ihr etwas Verdächtiges, das uns bisher entgangen ist.
+
+Ich bin gespannt, ob sich hier neue Spuren ergeben!
 
 Liebe Grüße\\
 Hannah`;

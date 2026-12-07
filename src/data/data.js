@@ -209,10 +209,26 @@ export const path = {
 
   10: {
     title: "Die originale Frachtliste",
-    task: "Öffne den Flugbericht im Ordner Ladungslisten und vergleiche die Namen mit denen auf der Website von Northpole Global.",
-    question: "Wie viele Personen waren am Diebstahl von Paketen beteiligt?",
-    answer: "2",
-    acceptedAnswers: ["zwei"],
+    task: "Öffne den Flugbericht im Ordner Ladungslisten und vergleiche die Namen mit denen auf der Website von Northpole Global. Prüfe auch die Streichungen in den Frachtlisten im Ordner Passenger Records.",
+    checkQuestionsSeparately: true,
+    questions: [
+      {
+        question: "Wie viele Personen haben vermutlich Pakete von der Frachtliste gestrichen?",
+        answer: "2",
+        acceptedAnswers: ["zwei"],
+      },
+      {
+        question: "Welche Personen sind nun besonders verdächtig?",
+        answer: "Walter Winter und Niko Klaus",
+        acceptedAnswers: [
+          "Niko Klaus und Walter Winter",
+          "Walter Winter Niko Klaus",
+          "Niko Klaus Walter Winter",
+          "Walter Winter, Niko Klaus",
+          "Niko Klaus, Walter Winter",
+        ],
+      },
+    ],
     unlockDate: "2026-12-10",
 
     unlocks: {

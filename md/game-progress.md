@@ -102,16 +102,18 @@ Für beide Fragen stehen „Ja“ und „Nein“ zur Auswahl. Tag 8 gilt als gel
 
 Jede Antwort wird einzeln geprüft. Tag 9 gilt als gelöst, sobald alle vier Antworten richtig geprüft wurden.
 
-## Tag 10 – Passagierlisten vergleichen
+## Tag 10 – Flugbericht und Frachtlisten
 
 - **Freischaltung:** 10. Dezember 2026
 - **Ordner:** Passenger Records
-- **Dateien:** Original Passenger List.md, Modified Passenger List.md
-- **Aufgabe:** Öffne den Ordner Passenger Records und vergleiche die Namen für dieselben Sitzplätze in beiden Listen.
-- **Frage:** Welche zwei Personen werden durch den Vergleich besonders verdächtig?
-- **Lösung:** Walter Winter und Niko Klaus
+- **Dateien:** Frachtliste – Seite 1, Seite 2 und Seite 3
+- **E-Mails:** Die originale Frachtliste ist da
+- **Aufgabe:** Vergleiche die Namen im vorhandenen Flugbericht mit der Website von Northpole Global und prüfe die Streichungen in den Frachtlisten.
 
-Weitere akzeptierte Antworten: „Niko Klaus und Walter Winter“, „Walter Winter, Niko Klaus“, „Niko Klaus, Walter Winter“.
+1. Wie viele Personen haben vermutlich Pakete von der Frachtliste gestrichen? **Lösung:** 2 oder „zwei“.
+2. Welche Personen sind nun besonders verdächtig? **Lösung:** Walter Winter und Niko Klaus.
+
+Beide Antworten werden einzeln geprüft. Die Namen können in beiden Reihenfolgen eingegeben werden.
 
 ## Tag 11 – Freddys Aussage
 
