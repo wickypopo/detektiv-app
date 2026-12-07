@@ -86,7 +86,7 @@ export const path = {
 
   5: {
     title: "Fluginformationen",
-    task: "Untersuche Passagierliste, Pilot und Flugbericht.",
+    task: "Öffne den Flugbericht und schau dir die Angaben zur Besatzung und zum Flugverlauf an.",
     question: "Sollen wir diese Spur weiterverfolgen?",
     choices: ["Ja", "Nein"],
     answer: "Ja",
@@ -97,7 +97,7 @@ export const path = {
     unlocks: {
       programs: [],
       folders: [],
-      files: ["flight-report-ng241", "passenger-overview-ng241"],
+      files: ["flight-report-ng241"],
       websites: [],
       emails: ["hannah-flight-report"],
     },
@@ -209,7 +209,7 @@ export const path = {
 
   10: {
     title: "Die originale Frachtliste",
-    task: "Öffne den Flugbericht im Ordner Ladungslisten und vergleiche die Namen mit denen auf der Website von Northpole Global. Prüfe auch die Streichungen in den Frachtlisten im Ordner Passenger Records.",
+    task: "Öffne den Flugbericht im Ordner Ladungslisten und vergleiche die Namen mit denen auf der Website von Northpole Global. Prüfe auch die Streichungen im Ordner Frachtlisten.",
     checkQuestionsSeparately: true,
     questions: [
       {
@@ -778,7 +778,7 @@ Die Sendung **JD0146 8392 7510 42** stand auf der erwarteten Frachtliste. Beim E
       {
         id: 904,
         key: "flight-report-ng241",
-        name: "Flugbericht NPG 2911",
+        name: "Flugbericht NG241",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
@@ -786,13 +786,11 @@ Die Sendung **JD0146 8392 7510 42** stand auf der erwarteten Frachtliste. Beim E
         content: `**Northpole Global**
 
 **Dokumentennummer:** NPG-FR-2911-087  
-**Flugnummer:** NPG 2911  
+**Flugnummer:** NG 241  
 **Datum:** 29. November  
 **Abflughafen:** Hamburg (HAM)  
 **Zwischenlandung:** Frankfurt am Main (FRA)  
 **Zielflughafen:** Miami International Airport (MIA)
-
-*In den Versandunterlagen ist derselbe Flug als NG 241 erfasst.*
 
 ### 1. Flugbesatzung
 
@@ -888,20 +886,6 @@ Abgesehen von der ungeplanten Zwischenlandung in Frankfurt verlief der Flug ohne
 **Dokumentstatus:** FREIGEGEBEN – INTERN`,
       },
       {
-        id: 912,
-        key: "passenger-overview-ng241",
-        name: "Passagierübersicht NG 241",
-        type: "txt",
-        icon: "/icons/Notepad document.png",
-        clickable: true,
-        content: `Vorläufiger Auszug für den Flug vom 29.11. Die vollständige Namensliste ist separat archiviert.
-
-| Sitzgruppe | Gebuchte Strecke | Status am Abflugort |
-| --- | --- | --- |
-| 01–08 | Hamburg → Miami | Eingestiegen |
-| 09–16 | Hamburg → Miami | Eingestiegen |`,
-      },
-      {
         id: 305,
         key: "freddy-airport-interview",
         name: "Interview Flughafen – Freddy",
@@ -972,7 +956,7 @@ Abgesehen von der ungeplanten Zwischenlandung in Frankfurt verlief der Flug ohne
   {
     id: 5,
     key: "passenger-records",
-    name: "Passenger Records",
+    name: "Frachtlisten",
     icon: "/icons/Folder.png",
     files: [
       {
@@ -1124,7 +1108,7 @@ wird folgender Arbeitsvertrag geschlossen:
 
 ### § 1 Beginn und Dauer des Arbeitsverhältnisses
 
-Das Arbeitsverhältnis beginnt am *01.11.2025* und wird auf unbestimmte Zeit geschlossen.
+Das Arbeitsverhältnis beginnt am *01.11.2018* und wird auf unbestimmte Zeit geschlossen.
 
 ### § 2 Tätigkeitsbereich
 
@@ -1182,7 +1166,7 @@ Sollten einzelne Bestimmungen unwirksam sein, bleiben die übrigen Vertragsbesti
 
 ---
 
-*Hamburg, 01.11.2025*
+*Hamburg, 01.11.2018*
 
 __________\x20\x20
 *Frida Frost*\x20\x20
@@ -1914,7 +1898,7 @@ export const emails = [
     sender: "Hannah Metz",
     body: `Hallo ihr Lieben,
 
-ich habe inzwischen einige Unterlagen zu Walter Winter zusammentragen können. Neben seinem Lebenslauf und seinem Arbeitsvertrag liegen mir auch die Tickets für seinen Hin- und Rückflug sowie ein interessanter Chatverlauf zwischen ihm und Frida Frost vor.
+ich habe inzwischen einige Unterlagen zu Walter Winter zusammentragen können. Neben seinem Lebenslauf und seinem Arbeitsvertrag liegen mir auch die Tickets für seinen Hin- und Rückflug sowie ein von Frida Frost bereitgestellter interessanter Chatverlauf zwischen ihr und Walter Winter vor.
 
 Ich habe euch alle Dokumente im Ordner „Walter Winter“ hinterlegt.
 

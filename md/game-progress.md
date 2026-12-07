@@ -47,9 +47,9 @@ Tag 1 ist beim Öffnen der App verfügbar. Ab Tag 2 gilt das jeweilige Kalenderd
 ## Tag 5 – Fluginformationen
 
 - **Freischaltung:** 5. Dezember 2026
-- **Dateien:** Flugbericht NPG 2911.md, Passagierübersicht NG 241.md
+- **Dateien:** Flugbericht NG241.md
 - **E-Mails:** Der Flugbericht ist da
-- **Aufgabe:** Untersuche Passagierliste, Pilot und Flugbericht.
+- **Aufgabe:** Öffne den Flugbericht und schau dir die Angaben zur Besatzung und zum Flugverlauf an.
 - **Frage:** Wer war laut offiziellem Flugbericht der Pilot?
 - **Lösung:** Freddy Fliegerich
 
@@ -105,7 +105,7 @@ Jede Antwort wird einzeln geprüft. Tag 9 gilt als gelöst, sobald alle vier Ant
 ## Tag 10 – Flugbericht und Frachtlisten
 
 - **Freischaltung:** 10. Dezember 2026
-- **Ordner:** Passenger Records
+- **Ordner:** Frachtlisten
 - **Dateien:** Frachtliste – Seite 1, Seite 2 und Seite 3
 - **E-Mails:** Die originale Frachtliste ist da
 - **Aufgabe:** Vergleiche die Namen im vorhandenen Flugbericht mit der Website von Northpole Global und prüfe die Streichungen in den Frachtlisten.
