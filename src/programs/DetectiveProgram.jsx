@@ -1,18 +1,34 @@
-import { useState } from "react";
-import NewBadge from "../components/NewBadge";
+import { useEffect, useState } from "react";
 import { path } from "../data/data";
 import { answerFeedback, playableDays, questionMatches } from "../game/progress";
 
 export default function DetectiveProgram({ game }) {
+  const [introStep, setIntroStep] = useState(() =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? null : 1,
+  );
   const [day, setDay] = useState(null);
   const [result, setResult] = useState(null);
   const task = game.availableDays.includes(day) ? path[day] : null;
   const questions = task?.questions ?? (task ? [task] : []);
   const solved = game.solvedDays.includes(day);
 
+  useEffect(() => {
+    if (introStep === null) return;
+    const timer = window.setTimeout(
+      () => setIntroStep(introStep < 6 ? introStep + 1 : null),
+      200,
+    );
+    return () => window.clearTimeout(timer);
+  }, [introStep]);
+
+  function closeTask() {
+    setDay(null);
+    setResult(null);
+  }
+
   function submit(event) {
     event.preventDefault();
-    checkForm(event.currentTarget, questions.length - 1);
+    if (!task.checkQuestionsSeparately) checkForm(event.currentTarget);
   }
 
   function checkForm(formElement, indexToCheck) {
@@ -20,10 +36,17 @@ export default function DetectiveProgram({ game }) {
     const answers = questions.map((question, index) =>
       question.multiple
         ? form.getAll(`answer-${index}`).join(" und ")
-        : form.get(`answer-${index}`),
+        : form.get(`answer-${index}`) ?? "",
     );
     if (task.questions) {
       const feedback = questions.map((question, index) => {
+        if (!answers[index].trim()) {
+          return {
+            correct: false,
+            answer: answers[index],
+            message: question.choices ? "Bitte wähle eine Antwort aus." : "Bitte gib eine Antwort ein.",
+          };
+        }
         const correct = questionMatches(question, answers[index]);
         const message = question.multiple
           ? "Vergleiche die beiden Passagierlisten noch einmal und markiere alle passenden Namen."
@@ -40,11 +63,15 @@ export default function DetectiveProgram({ game }) {
         }
       } else {
         setResult(feedback);
-        game.solve(day, answers);
+        if (feedback.every((entry) => entry.correct)) game.solve(day, answers);
       }
       return;
     }
-    checkAnswer(answers[0]);
+    if (answers[0].trim()) {
+      checkAnswer(answers[0]);
+    } else {
+      setResult({ correct: false, message: "Bitte gib eine Antwort ein." });
+    }
   }
 
   function checkAnswer(answer) {
@@ -68,31 +95,41 @@ export default function DetectiveProgram({ game }) {
   }
 
   return (
-    <div className="flex flex-1 flex-col gap-3 p-6">
-      {task ? (
+    <div className="flex flex-1 flex-col p-2 relative min-w-0">
+      {introStep !== null ? (
+        <div className="flex flex-1 flex-col gap-2 items-center justify-center">
+          <div className="material-in flex items-center justify-center py-4 w-80 max-w-full" aria-hidden="true">
+            <span className="text-4xl leading-none -mb-6">{"*".repeat(introStep)}</span>
+          </div>
+          <div className="flex w-80 justify-between max-w-full">
+            <span>Enter Password</span>
+            <button type="button" onClick={() => setIntroStep(null)} className="text-white px-4 primary-out active:primary-in">
+              Login
+            </button>
+          </div>
+        </div>
+      ) : task ? (
         <>
           <button
             type="button"
-            className="material-out active:material-in self-start px-3"
-            onClick={() => {
-              setDay(null);
-              setResult(null);
-            }}
+            className="size-5 absolute top-2 right-2"
+            aria-label="Zurück zur Tagesliste"
+            onClick={closeTask}
           >
-            Zurück
+            <img src={import.meta.env.BASE_URL + "icons/small/Close.png"} alt="" />
           </button>
-          <h2 className="text-3xl font-semibold">{task.title}</h2>
+          <h2 className="pr-6 text-3xl font-semibold">{task.title}</h2>
           {task.task && <p>{task.task}</p>}
           {task.programOnly ? (
             <p>{solved ? "Aufgabe abgeschlossen." : "Die Aufgabe ist noch offen."}</p>
           ) : task.choices ? (
-            <fieldset className="flex flex-wrap gap-2">
+            <fieldset className="flex flex-1 flex-wrap content-center gap-2">
               <legend className="mb-2">{task.question}</legend>
               {task.choices.map((choice) => (
                 <button
                   key={choice}
                   type="button"
-                  className={`material-out active:material-in px-3 py-1 ${solved && choice === task.answer ? "font-bold text-green-800" : ""}`}
+                  className={`border-3 w-38 max-w-full py-2 self-start material-out active:material-in ${solved && choice === task.answer ? "font-bold text-green-800" : ""}`}
                   onClick={() => checkAnswer(choice)}
                 >
                   {choice}
@@ -101,7 +138,7 @@ export default function DetectiveProgram({ game }) {
               ))}
             </fieldset>
           ) : (
-            <form onSubmit={submit} className="flex flex-col gap-3">
+            <form noValidate onSubmit={submit} className="flex flex-1 flex-col gap-4 justify-center">
               {questions.map(({ question, choices, multiple, answer }, index) => (
                 <div key={question} className="flex flex-col gap-2" onChange={() => {
                   if (task.checkQuestionsSeparately) {
@@ -127,60 +164,95 @@ export default function DetectiveProgram({ game }) {
                   ) : (
                     <label className="flex flex-col gap-2">
                       {question}
-                      <input name={`answer-${index}`} defaultValue={solved ? answer : ""} required className="material-in p-2" />
+                      <input
+                        name={`answer-${index}`}
+                        type="text"
+                        defaultValue={solved ? answer : ""}
+                        required
+                        className="flex-1 material-in pl-2 py-2 focus:outline-2 focus:outline-dark min-w-0"
+                        onKeyDown={(event) => {
+                          if (task.checkQuestionsSeparately && event.key === "Enter" && !event.nativeEvent.isComposing) {
+                            event.preventDefault();
+                            checkForm(event.currentTarget.form, index);
+                          }
+                        }}
+                      />
                     </label>
                   )}
                   {task.checkQuestionsSeparately && (
                     <button
                       type="button"
-                      className="material-out active:material-in self-start px-3 py-1"
+                      className="border-3 w-38 max-w-full py-2 self-start material-out active:material-in"
                       onClick={(event) => checkForm(event.currentTarget.form, index)}
                     >
                       Antwort prüfen
                     </button>
                   )}
                   {Array.isArray(result) && result[index] && (
-                    <span role="status" className={result[index].correct ? "text-green-700" : "text-red-700"}>
+                    <span role="status" className={result[index].correct ? "text-green-500" : "text-red-500"}>
                       {result[index].message}
                     </span>
                   )}
                 </div>
               ))}
-              {!task.checkQuestionsSeparately && <button type="submit" className="material-out active:material-in self-start px-3 py-1">
-                {task.questions ? "Antworten prüfen" : "Antwort prüfen"}
-              </button>}
+              {result !== null && !Array.isArray(result) && (
+                <p role="status" className={result.correct ? "text-green-500" : "text-red-500"}>
+                  {result.message}
+                </p>
+              )}
+              <div className="flex flex-wrap gap-2">
+                {solved && (
+                  <button type="button" onClick={closeTask} className="border-3 w-38 max-w-full py-2 self-start material-out active:material-in">
+                    Zurück
+                  </button>
+                )}
+                {!task.checkQuestionsSeparately && (
+                  <button type="submit" className="border-3 w-38 max-w-full py-2 self-start material-out active:material-in">
+                    Abschicken
+                  </button>
+                )}
+              </div>
             </form>
           )}
-          {result !== null && !Array.isArray(result) && (
-            <p role="status" className={result.correct ? "text-green-700" : "text-red-700"}>
+          {task.choices && result !== null && !Array.isArray(result) && (
+            <p role="status" className={result.correct ? "text-green-500" : "text-red-500"}>
               {result.message}
             </p>
+          )}
+          {(task.choices || task.programOnly) && solved && (
+            <button type="button" onClick={closeTask} className="border-3 w-38 max-w-full py-2 self-start material-out active:material-in">
+              Zurück
+            </button>
           )}
           {game.saveFailed && <p role="alert">Der Spielstand konnte nicht gespeichert werden.</p>}
         </>
       ) : (
-        playableDays.map((number) => (
-          <button
-            type="button"
-            key={number}
-            disabled={!game.availableDays.includes(number)}
-            onClick={() => {
-              game.dismissBadge("tasks", number);
-              setDay(number);
-            }}
-            className="material-out active:material-in flex justify-between gap-2 p-2 text-left disabled:text-gray-600"
-          >
-            <span className="relative pr-5">
-              Tag {number}
-              {game.availableDays.includes(number) && game.isUnread("tasks", number) && <NewBadge className="right-0 top-1/2 -translate-y-1/2" />}
-            </span>
-            <span>
-              {game.availableDays.includes(number)
-                ? (game.solvedDays.includes(number) ? "Gelöst" : "Offen")
-                : "Gesperrt"}
-            </span>
-          </button>
-        ))
+        <div className="flex flex-col">
+          {playableDays.map((number) => (
+            <div key={number} className="flex flex-col mb-1">
+              {game.availableDays.includes(number) ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    game.dismissBadge("tasks", number);
+                    setDay(number);
+                  }}
+                  className="material-out active:material-in flex flex-1 py-2 px-2 justify-between text-left"
+                >
+                  <span>{path[number].title}</span>
+                  {game.solvedDays.includes(number) && (
+                    <span className="text-green-600 whitespace-nowrap">solved ✔</span>
+                  )}
+                </button>
+              ) : (
+                <button type="button" disabled aria-label={`Tag ${number}: Locked`} className="material-out flex flex-1 py-2 px-2 gap-2 justify-center">
+                  <img src={import.meta.env.BASE_URL + "icons/Document Locked.png"} alt="" />
+                  <span>Locked</span>
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
       )}
     </div>
   );

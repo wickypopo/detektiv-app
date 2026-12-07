@@ -176,8 +176,26 @@ export const path = {
   9: {
     title: "Northpole Global",
     task: "Untersuche die Website und die Kommentare zur Pressemitteilung.",
-    question: "Wie heißt die Gründerin von Northpole Global?",
-    answer: "Frida Frost",
+    checkQuestionsSeparately: true,
+    questions: [
+      {
+        question: "Wie heißt die Gründerin von Northpole Global?",
+        answer: "Frida Frost",
+      },
+      {
+        question: "Wie heißt der Assistent der Gründerin?",
+        answer: "Walter Winter",
+      },
+      {
+        question: "Wer freut sich im Kommentar auf die Zusammenarbeit bei der Verteilung?",
+        answer: "Niko Klaus",
+        acceptedAnswers: ["Nikolaus"],
+      },
+      {
+        question: "Wer fragt im Kommentar nach der Verantwortung für die Übergabe in Miami?",
+        answer: "Peter Present",
+      },
+    ],
     unlockDate: "2026-12-09",
 
     unlocks: {
@@ -191,9 +209,10 @@ export const path = {
 
   10: {
     title: "Die originale Frachtliste",
-    task: "Prüfe die Änderungen in der originalen Frachtliste im Ordner Passenger Records.",
-    question: "Wie viele Leute haben die Frachtliste vermutlich bearbeitet?",
+    task: "Öffne den Flugbericht im Ordner Ladungslisten und vergleiche die Namen mit denen auf der Website von Northpole Global.",
+    question: "Wie viele Personen waren am Diebstahl von Paketen beteiligt?",
     answer: "2",
+    acceptedAnswers: ["zwei"],
     unlockDate: "2026-12-10",
 
     unlocks: {
@@ -2025,7 +2044,20 @@ Hannah`,
     id: "northpole-website-tip",
     subject: "Die Website von Northpole Global",
     sender: "Hannah Metz",
-    body: "Das Internet-Programm ist jetzt verfügbar. Gib **www.northpole-global.com** in die Adressleiste ein und lies die Pressemitteilung und die Kommentare darunter.",
+    body: `Hallo ihr Lieben,
+
+bei meinen weiteren Nachforschungen bin ich auf die Website von Northpole Global gestoßen. Das Unternehmen ist für die Organisation der internationalen Weihnachtstransporte verantwortlich und damit auch für den Transport unseres verschwundenen Pakets.
+
+Die Website könnt ihr über das Internet-Programm unter folgender Adresse aufrufen:
+
+**www.northpole-global.com**
+
+Schaut euch die Seite einmal in Ruhe an. Lest euch auch die Pressemitteilung und die dazugehörigen Kommentare durch. Vielleicht stoßt ihr dabei auf interessante Personen oder Zusammenhänge, die uns bei unseren Ermittlungen weiterhelfen.
+
+Viel Erfolg!
+
+Liebe Grüße\\
+Hannah`,
     attachments: [],
   },
   {

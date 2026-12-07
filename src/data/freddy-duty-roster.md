@@ -86,6 +86,6 @@
 - Der Nordpol ist das zentrale Drehkreuz für die internationale Geschenkverteilung.
 - Zwischen den Flügen sind Ruhe- und Wartungszeiten gemäß interner Einsatzplanung vorgesehen.
 - Kurzfristige Änderungen und zusätzliche Sonderflüge sind möglich.
-- Die Einsatzplanung sieht nur wenige längere Aufenthalte am Heimatstandort Hamburg vor.
+- Die Einsatzplanung sieht nur wenige längere Aufenthalte am Heimatstandort Frankfurt vor.
 
 *Erstellt durch:* Personalabteilung – Northpole Global

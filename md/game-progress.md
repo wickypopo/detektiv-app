@@ -95,8 +95,12 @@ Für beide Fragen stehen „Ja“ und „Nein“ zur Auswahl. Tag 8 gilt als gel
 - **Websites:** www.northpole-global.com
 - **E-Mails:** Die Website von Northpole Global
 - **Aufgabe:** Untersuche die Website und die Kommentare zur Pressemitteilung.
-- **Frage:** Wie heißt die Gründerin von Northpole Global?
-- **Lösung:** Frida Frost
+1. Wie heißt die Gründerin von Northpole Global? **Lösung:** Frida Frost.
+2. Wie heißt der Assistent der Gründerin? **Lösung:** Walter Winter.
+3. Wer freut sich im Kommentar auf die Zusammenarbeit bei der Verteilung? **Lösung:** Niko Klaus oder Nikolaus.
+4. Wer fragt im Kommentar nach der Verantwortung für die Übergabe in Miami? **Lösung:** Peter Present.
+
+Jede Antwort wird einzeln geprüft. Tag 9 gilt als gelöst, sobald alle vier Antworten richtig geprüft wurden.
 
 ## Tag 10 – Passagierlisten vergleichen
 

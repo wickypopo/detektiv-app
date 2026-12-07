@@ -93,13 +93,15 @@ export const originalCargoManifest = `# Passagier- und Frachtliste
 
 *Interne Unterlage · Ladungs- und Gepäckübersicht · Seite 1*`;
 
-export const passengerRecordsEmail = `Liebe Familie,
+export const passengerRecordsEmail = `Hallo ihr Lieben,
 
-ich habe eine neue Entdeckung gemacht! Bei meinen weiteren Nachforschungen ist es mir gelungen, die originale Frachtliste aufzuspüren.
+mir ist da gestern Abend noch ein Gedanke gekommen. Nachdem ihr euch die Website von Northpole Global angeschaut habt, würde ich euch bitten, noch einmal einen Blick in die ursprüngliche Passagierliste des Fluges NG 241 zu werfen.
 
-Natürlich habe ich sie euch direkt in den Ordner gelegt. Ich würde euch dringend empfehlen, einen ganz genauen Blick darauf zu werfen. Vergleicht die Angaben ruhig mit den Unterlagen, die wir bereits gefunden haben. Irgendetwas an der ganzen Sache kommt mir nämlich weiterhin merkwürdig vor.
+Vielleicht begegnen euch dort inzwischen Namen, mit denen ihr vor ein paar Tagen noch nichts anfangen konntet.
 
-Vielleicht bringt uns dieses Original endlich einen entscheidenden Schritt weiter. Es lohnt sich auf jeden Fall, genauer hinzusehen und auch auf die kleinsten Details zu achten!
+Kommen euch zwei der Passagiere mittlerweile bekannt vor?
 
-Liebe Grüße\x20\x20
+Ich bin gespannt, ob sich hier eine neue Spur ergibt!
+
+Liebe Grüße\\
 Hannah`;
