@@ -94,9 +94,9 @@ export default function FolderProgram({ game, onPlayAudio }) {
         {/* in File view */}
         {file ? (
           <div className="flex min-w-0 flex-col break-words">
-            <span className={`mb-2 text-2xl font-semibold leading-none sm:text-3xl ${file.landscapePage ? "px-3 sm:px-6" : ""}`}>
+            {file.presentation !== "newspaper" && <span className={`mb-2 text-2xl font-semibold leading-none sm:text-3xl ${file.landscapePage ? "px-3 sm:px-6" : ""}`}>
               {file.name}
-            </span>
+            </span>}
             {file.type === "img" ? (
               <div className={file.landscapePage ? "@container relative aspect-[1391/1800] w-full overflow-clip" : undefined}>
                 <img
@@ -107,6 +107,34 @@ export default function FolderProgram({ game, onPlayAudio }) {
                     : "h-auto max-w-full self-start [image-rendering:auto]"}
                 />
               </div>
+            ) : file.presentation === "newspaper" ? (
+              <article lang="de" className="@container mx-auto w-full max-w-4xl border border-stone-400 bg-[#faf5e8] p-3 font-serif text-stone-950 [overflow-wrap:anywhere] [hyphens:auto] sm:p-6">
+                <h1 className="mb-5 border-y-4 border-double border-stone-900 py-3 text-center text-3xl font-black uppercase @[32rem]:text-5xl">
+                  {file.name}
+                </h1>
+                {file.content.trim().split("\n\n---\n\n").map((section) => (
+                  <section key={section.split("\n", 1)[0]} className="border-b border-stone-400 py-8 first:pt-3 last:border-b-0 @[32rem]:py-10">
+                    <ReactMarkdown components={{
+                      h2: ({ children }) => (
+                        <h2 className="mb-3 text-xl leading-tight font-bold @[32rem]:text-2xl">{children}</h2>
+                      ),
+                      p: ({ children }) => (
+                        <p className="mb-3 max-w-[72ch] text-base leading-relaxed last:mb-0 has-[>img]:max-w-none">{children}</p>
+                      ),
+                      img: ({ src, alt }) => (
+                        <img
+                          src={import.meta.env.BASE_URL + src}
+                          alt={alt}
+                          loading="lazy"
+                          className="block h-auto w-full [image-rendering:pixelated]"
+                        />
+                      ),
+                    }}>
+                      {section}
+                    </ReactMarkdown>
+                  </section>
+                ))}
+              </article>
             ) : file.presentation === "tickets" ? (
               <div className="ticket-list">
                 {file.content.split("\n---\n").map((ticket, index) => (

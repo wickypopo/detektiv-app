@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { path } from "../data/data";
 import useFamilyGame from "./useFamilyGame";
 import {
-  answerMatches,
   getAvailableDays,
   getCaseDate,
   getUnlockedKeys,
   loadSolvedDays,
+  questionMatches,
   saveSolvedDays,
 } from "./progress";
 
@@ -74,9 +74,9 @@ export default function useGame() {
     const task = path[day];
     const correct = task.questions
       ? Array.isArray(answer) && answer.length === task.questions.length &&
-        task.questions.every((question, index) => answerMatches(question.answer, answer[index]))
+        task.questions.every((question, index) => questionMatches(question, answer[index]))
       : typeof answer === "string" &&
-        [task.answer, ...(task.acceptedAnswers ?? [])].some((expected) => answerMatches(expected, answer));
+        questionMatches(task, answer);
     if (!correct) {
       return false;
     }

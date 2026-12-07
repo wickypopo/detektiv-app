@@ -40,6 +40,12 @@ export function answerMatches(expected, submitted) {
   return solution === answer.replace(/[.!?]+$/, "") || solution === answer;
 }
 
+export function questionMatches(question, submitted) {
+  return [question.answer, ...(question.acceptedAnswers ?? [])].some(
+    (expected) => answerMatches(expected, submitted),
+  );
+}
+
 export function answerFeedback(expected, submitted) {
   const solution = normalizeAnswer(expected);
   const answer = normalizeAnswer(submitted);

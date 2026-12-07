@@ -69,12 +69,12 @@ Tag 1 ist beim Öffnen der App verfügbar. Ab Tag 2 gilt das jeweilige Kalenderd
 - **Freischaltung:** 7. Dezember 2026
 - **Ordner:** Freddy Backup
 - **E-Mails:** Neue Spuren zu Freddy Fliegerich
-- **Dateien:** Personalakte Freddy.md, Dienstplan Freddy.md, Reportage Freddy.md, Verschwundene Pakete aus Flugzeugen.md, Nikolaus bittet um Unterstützung.md
+- **Dateien:** Personalakte Freddy.md, Dienstplan Freddy.md, Nordpol-Kurier
 - **Aufgabe:** Durchsuche Freddys Unterlagen und alte Berichte.
-- **Frage:** Was hat Freddy bereits früher gestohlen?
-- **Lösung:** Pakete
+1. Was hat Freddy bereits früher gestohlen? **Lösung:** Pakete. Auch „Paket“ und „Weihnachtspakete“ werden akzeptiert.
+2. Wer ist noch verdächtig? **Lösung:** Niko Klaus. Auch „Nikolaus“ wird akzeptiert.
 
-Weitere akzeptierte Antworten: „Paket“, „Weihnachtspakete“.
+Jede Antwort wird einzeln abgeschickt und geprüft. Tag 7 gilt als gelöst, sobald beide Antworten richtig geprüft wurden.
 
 ## Tag 8 – Kontoauszüge
 

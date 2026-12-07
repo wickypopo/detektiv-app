@@ -2,6 +2,9 @@ import { spyPhonePassword } from "./spyPhone";
 import { originalCargoManifest, passengerNames, passengerRecordsEmail } from "./day10";
 import { decodedMessage, encodedMessage, schoolArchive } from "./schoolInvestigation";
 import { recoveryAddress, recoveryAddressVariants, recoveryDepot } from "./finale";
+import newspaper from "./nordpol-kurier.md?raw";
+import freddyDutyRoster from "./freddy-duty-roster.md?raw";
+import freddyPersonnelFile from "./freddy-personnel-file.md?raw";
 
 export const path = {
   1: {
@@ -124,9 +127,19 @@ export const path = {
   7: {
     title: "Backupcheck Freddy",
     task: "Durchsuche Freddys Unterlagen und alte Berichte.",
-    question: "Was hat Freddy bereits früher gestohlen?",
-    answer: "Pakete",
-    acceptedAnswers: ["Paket", "Weihnachtspakete"],
+    checkQuestionsSeparately: true,
+    questions: [
+      {
+        question: "Was hat Freddy bereits früher gestohlen?",
+        answer: "Pakete",
+        acceptedAnswers: ["Paket", "Weihnachtspakete"],
+      },
+      {
+        question: "Wer ist noch verdächtig?",
+        answer: "Niko Klaus",
+        acceptedAnswers: ["Nikolaus"],
+      },
+    ],
     unlockDate: "2026-12-07",
 
     unlocks: {
@@ -135,8 +148,6 @@ export const path = {
       files: [
         "freddy-personnel-file",
         "freddy-duty-roster",
-        "freddy-report",
-        "missing-packages-article",
         "nikolaus-donation-article",
       ],
       websites: [],
@@ -890,9 +901,7 @@ Abgesehen von der ungeplanten Zwischenlandung in Frankfurt verlief der Flug ohne
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `**Eintrag vom 18.11.** Die interne Untersuchung zum Regionalflug NG 118 ist abgeschlossen. Die Auswertung der Ladeprotokolle und Freddys eigene Aussage bestätigen, dass er zwei Weihnachtspakete ohne Freigabe aus der Paketkammer nahm.
-
-Die beiden Pakete wurden später sichergestellt. Dieser Eintrag betrifft ausschließlich NG 118.`,
+        content: freddyPersonnelFile,
       },
       {
         id: 302,
@@ -901,64 +910,17 @@ Die beiden Pakete wurden später sichergestellt. Dieser Eintrag betrifft ausschl
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `*Auszug*
-
-| Datum | Flug | Rolle |
-| --- | --- | --- |
-| 17.11. | NG 118 | Pilot |
-| 28.11. | NG 209 | Bereitschaft am Boden |
-| 29.11. | NG 241 | Pilot |`,
-      },
-      {
-        id: 303,
-        key: "freddy-report",
-        name: "Reportage Freddy",
-        type: "txt",
-        icon: "/icons/Notepad document.png",
-        clickable: true,
-        content: `## Hinter der Cockpittür
-
-Freddy beschreibt, wie die Besatzung bei Frachtflügen arbeitet: „Die Paketkammer ist für die Crew zugänglich. Wenn eine Ladung während eines Zwischenstopps an Bord bleibt, muss niemand jedes Paket noch einmal einzeln scannen.“
-
-Die Reportage entstand vor dem Vorfall auf NG 241.`,
-      },
-      {
-        id: 304,
-        key: "missing-packages-article",
-        name: "Verschwundene Pakete aus Flugzeugen",
-        type: "txt",
-        icon: "/icons/Notepad document.png",
-        clickable: true,
-        content: `Nach mehreren Meldungen über fehlende Weihnachtspakete hat unsere Redaktion bei Niko Klaus nachgefragt. Seine Nikolaus-Firma arbeite bei der Verteilung mit Fluggesellschaften zusammen, teilte er mit. Zu den einzelnen Sendungen wollte er sich nicht äußern.
-
-Die Fluggesellschaften prüfen noch, ob die Vorfälle zusammenhängen.`,
+        content: freddyDutyRoster,
       },
       {
         id: 309,
         key: "nikolaus-donation-article",
-        name: "Nikolaus bittet um Unterstützung",
+        name: "Nordpol-Kurier",
         type: "txt",
-        icon: "/icons/Notepad document.png",
+        presentation: "newspaper",
+        icon: "/icons/WordPad document.png",
         clickable: true,
-        content: `**Nordpol-Kurier · 27. November**
-
----
-
-## Wenn Mandarinen und Nüsse nicht mehr reichen
-
-**Die Kosten für Nikolaus-Geschenke steigen: Immer häufiger wünschen sich Kinder mehr als die traditionellen Kleinigkeiten. Nun wird die Finanzierung für den Nikolaus zunehmend zum Problem.**
-
-Mandarinen, Nüsse und ein paar Süßigkeiten im Stiefel – lange Zeit waren das die klassischen Nikolaus-Geschenke. Doch die Zeiten ändern sich. Viele Kinder freuen sich inzwischen über kleine Spielsachen, Bücher oder andere Überraschungen. Was für die Kinder eine schöne Freude ist, stellt den Nikolaus vor eine immer größere finanzielle Herausforderung.
-
-„Ich mache meine Arbeit wirklich gerne. Es ist jedes Jahr schön, die leuchtenden Kinderaugen zu sehen“, erzählt Nikolaus. „Aber die Preise sind gestiegen und mit Mandarinen und Nüssen allein sind viele Kinder heute leider nicht mehr zufrieden. Ich möchte niemanden enttäuschen, aber ich kann die zusätzlichen Geschenke nicht mehr alle aus eigener Tasche bezahlen.“
-
-Besonders schwierig sei es, alle Kinder gleichermaßen zu berücksichtigen. Schließlich soll kein Kind leer ausgehen. Der Nikolaus steht deshalb vor der Frage, wie er seine Tradition auch in Zukunft fortführen kann, ohne dabei selbst in finanzielle Schwierigkeiten zu geraten.
-
-Nun hat er einen Spendenaufruf gestartet. Mit der Unterstützung von Familien, Unternehmen und allen Menschen, denen die Nikolaus-Tradition am Herzen liegt, möchte er genügend Geld sammeln, um auch in diesem Jahr kleine und größere Wünsche erfüllen zu können.
-
-Dem Zeitungsartikel liegt ein persönlicher Spendenaufruf des Nikolaus bei. Jeder Beitrag, egal wie klein, soll helfen, möglichst vielen Kindern eine Freude zu bereiten.
-
-Denn Weihnachten und Nikolaus sollen für alle Kinder etwas Besonderes bleiben!`,
+        content: newspaper,
       },
       {
         id: 306,

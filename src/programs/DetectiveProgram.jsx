@@ -1,7 +1,7 @@
 import { useState } from "react";
 import NewBadge from "../components/NewBadge";
 import { path } from "../data/data";
-import { answerFeedback, answerMatches, playableDays } from "../game/progress";
+import { answerFeedback, playableDays, questionMatches } from "../game/progress";
 
 export default function DetectiveProgram({ game }) {
   const [day, setDay] = useState(null);
@@ -24,7 +24,7 @@ export default function DetectiveProgram({ game }) {
     );
     if (task.questions) {
       const feedback = questions.map((question, index) => {
-        const correct = answerMatches(question.answer, answers[index]);
+        const correct = questionMatches(question, answers[index]);
         const message = question.multiple
           ? "Vergleiche die beiden Passagierlisten noch einmal und markiere alle passenden Namen."
           : answerFeedback(question.answer, answers[index]);
