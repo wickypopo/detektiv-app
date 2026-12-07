@@ -2062,7 +2062,21 @@ Viel Erfolg beim Ermitteln!`,
     id: "bank-statements",
     subject: "Zwei Kontoauszüge für den Vergleich",
     sender: "Hannah Metz",
-    body: "In **Money Flow** liegen die Kontoauszüge von Freddy Fliegerich und Niko Klaus. Vergleiche ihre finanzielle Lage am 29.11., als das Paket verschwunden ist. Achte auf die Buchungsdaten und Kontostände.",
+    body: `Hallo ihr Lieben,
+
+ich konnte inzwischen die Kontoauszüge von Freddy Fliegerich und Niko Klaus beschaffen. Diese findet ihr im Programm „Money Flow“.
+
+Schaut euch die beiden Kontoauszüge einmal genauer an. Besonders interessant sind die Kontobewegungen rund um den 29. November, also den Tag, an dem unser Paket verschwunden ist.
+
+Sind euch ungewöhnliche Buchungen aufgefallen? Könnte einer der beiden ein finanzielles Motiv gehabt haben, ein Weihnachtspaket zu stehlen?
+
+Vergleicht die beiden Kontoauszüge und haltet eure Erkenntnisse wie gewohnt in Sherlock 95 fest.
+
+Viel Erfolg bei euren Ermittlungen!
+
+Liebe Grüße
+
+Hannah`,
     attachments: [],
   },
   {
