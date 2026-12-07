@@ -239,15 +239,18 @@ export default function DetectiveProgram({ game }) {
                   }}
                   className="material-out active:material-in flex flex-1 py-2 px-2 justify-between text-left"
                 >
-                  <span>{path[number].title}</span>
+                  <span>Tag {number}</span>
                   {game.solvedDays.includes(number) && (
                     <span className="text-green-600 whitespace-nowrap">solved ✔</span>
                   )}
                 </button>
               ) : (
-                <button type="button" disabled aria-label={`Tag ${number}: Locked`} className="material-out flex flex-1 py-2 px-2 gap-2 justify-center">
-                  <img src={import.meta.env.BASE_URL + "icons/Document Locked.png"} alt="" />
-                  <span>Locked</span>
+                <button type="button" disabled className="material-out flex flex-1 items-center justify-between gap-2 px-2 py-2 text-left">
+                  <span>Tag {number}</span>
+                  <span className="flex items-center gap-2">
+                    <img src={import.meta.env.BASE_URL + "icons/Document Locked.png"} alt="" />
+                    <span>Locked</span>
+                  </span>
                 </button>
               )}
             </div>
