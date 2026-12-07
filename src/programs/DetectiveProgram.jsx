@@ -118,12 +118,13 @@ export default function DetectiveProgram({ game }) {
           >
             <img src={import.meta.env.BASE_URL + "icons/small/Close.png"} alt="" />
           </button>
+          <div className="my-auto flex min-w-0 flex-col gap-2">
           <h2 className="pr-6 text-3xl font-semibold">{task.title}</h2>
           {task.task && <p>{task.task}</p>}
           {task.programOnly ? (
             <p>{solved ? "Aufgabe abgeschlossen." : "Die Aufgabe ist noch offen."}</p>
           ) : task.choices ? (
-            <fieldset className="flex flex-1 flex-wrap content-center gap-2">
+            <fieldset className="flex flex-wrap gap-2">
               <legend className="mb-2">{task.question}</legend>
               {task.choices.map((choice) => (
                 <button
@@ -138,7 +139,7 @@ export default function DetectiveProgram({ game }) {
               ))}
             </fieldset>
           ) : (
-            <form noValidate onSubmit={submit} className="flex flex-1 flex-col gap-4 justify-center">
+            <form noValidate onSubmit={submit} className="flex flex-col gap-4">
               {questions.map(({ question, choices, multiple, answer }, index) => (
                 <div key={question} className="flex flex-col gap-2" onChange={() => {
                   if (task.checkQuestionsSeparately) {
@@ -225,6 +226,7 @@ export default function DetectiveProgram({ game }) {
             </button>
           )}
           {game.saveFailed && <p role="alert">Der Spielstand konnte nicht gespeichert werden.</p>}
+          </div>
         </>
       ) : (
         <div className="flex flex-col">
