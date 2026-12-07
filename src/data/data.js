@@ -1,5 +1,7 @@
 import { spyPhonePassword } from "./spyPhone";
 import { originalCargoManifest, passengerNames, passengerRecordsEmail } from "./day10";
+import { nikolausForwardedMessages } from "./day13";
+import securityIncidentLog from "./security-incident-log.md?raw";
 import { decodedMessage, encodedMessage, schoolArchive } from "./schoolInvestigation";
 import { recoveryAddress, recoveryAddressVariants, recoveryDepot } from "./finale";
 import newspaper from "./nordpol-kurier.md?raw";
@@ -284,10 +286,9 @@ export const path = {
 
   13: {
     title: "Überwachungskamera",
-    task: "Öffne Kamera-Archiv und vergleiche die Standbilder mit der Stellungnahme im Ordner Security.",
-    question: "Wer ist neben Walter Winter auf der Aufnahme zu sehen?",
-    answer: "Niko Klaus",
-    acceptedAnswers: ["Nikolaus"],
+    task: "Schau dir die Aufnahme im Kamera-Archiv an und lies den weitergeleiteten E-Mail-Verkehr von Hannah.",
+    question: "Wer könnte neben Walter Winter auf der Aufnahme zu sehen sein?",
+    answer: "Peter Present",
     unlockDate: "2026-12-13",
 
     unlocks: {
@@ -302,9 +303,17 @@ export const path = {
   14: {
     title: "Sicherheitsprotokoll",
     task: "Vergleiche den Ein- und Ausgang im Sicherheitsprotokoll im Ordner Security.",
-    question:
-      "Wer verließ den Sicherheitsbereich mit einem Paket, ohne zuvor mit einem hineinzugehen?",
-    answer: "Peter Present",
+    checkQuestionsSeparately: true,
+    questions: [
+      {
+        question: "Wer verließ den Sicherheitsbereich mit einem Paket, ohne zuvor mit einem hineinzugehen?",
+        answer: "Peter Present",
+      },
+      {
+        question: "Wen sollten wir uns vielleicht nochmal näher anschauen?",
+        answer: "Walter Winter",
+      },
+    ],
     unlockDate: "2026-12-14",
 
     unlocks: {
@@ -318,8 +327,7 @@ export const path = {
 
   15: {
     title: "Parcels First",
-    task: "Öffne Parcels First im Internet-Programm. Die Adresse steht in Hannahs E-Mail.",
-    question: "Wer betreibt den Blog Parcels First?",
+    question: "Öffne Parcels First im Internet-Programm. Wem könnte dieser Blog gehören?",
     answer: "Peter Present",
     unlockDate: "2026-12-15",
 
@@ -335,7 +343,7 @@ export const path = {
   16: {
     title: "Spionhandy",
     task: "Suche im Ordner Walter Winter nach dem Notizzettel für das Spionhandy.",
-    question: "Welches Passwort steht auf Walters Notizzettel?",
+    question: "Wie lautet die PIN zu Walter Winters Spionhandy?",
     answer: spyPhonePassword,
     unlockDate: "2026-12-16",
 
@@ -351,8 +359,11 @@ export const path = {
   17: {
     title: "Walters Chats",
     task: "Entsperre das Spionhandy mit dem Passwort vom Notizzettel und lies den archivierten Chat.",
-    question: "Mit wem plante Walter die Aktion?",
-    answer: "Peter Present",
+    checkQuestionsSeparately: true,
+    questions: [
+      { question: "Mit wem plante Walter die Aktion?", answer: "Peter Present" },
+      { question: "Tat er dies aus freien Stücken?", choices: ["Ja", "Nein"], answer: "Nein" },
+    ],
     unlockDate: "2026-12-17",
 
     unlocks: {
@@ -1188,9 +1199,7 @@ Arbeitnehmer`,
 | Datum | Flug | Strecke | Abflug | Ankunft |
 | --- | --- | --- | --- | --- |
 | 29.11. | NG 241 | Hamburg → Frankfurt → Miami | 08:15 | 16:20 |
-| 03.12. | NG 318 | Miami → Hamburg | 10:30 | 17:45 |
-
-Für die Rückreise ist keine Paketübergabe im Reiseauftrag vermerkt.`,
+| 03.12. | NG 318 | Miami → Hamburg | 10:30 | 17:45 |`,
       },
       {
         id: 605,
@@ -1253,9 +1262,15 @@ Bei der Abfertigung am Flughafen Miami wurde jedoch *kein Aufgabegepäckstück f
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `Ersatzhandy · PIN für das Chatarchiv
+        content: `## Gedankenstütze Passwort
 
-**${spyPhonePassword}**`,
+Wie viele Kerzen brennen am 16. Dezember am Adventskranz?
+
+Wie viele Rentiere ziehen den Schlitten des Weihnachtsmanns im Lied „Rudolph the Red-Nosed Reindeer“, einschließlich Rudolph?
+
+An welchem Tag im Januar feiern wir das Fest der Heiligen Drei Könige?
+
+Wie viele Geister besuchen Ebenezer Scrooge in Charles Dickens’ „Eine Weihnachtsgeschichte“, wenn man Jacob Marley mitzählt?`,
       },
       {
         id: 608,
@@ -1315,24 +1330,11 @@ Laut Übergabebogen hat Niko bei dem Termin lediglich die Abholpapiere quittiert
       {
         id: 702,
         key: "security-log-peter-present",
-        name: "Sicherheitsprotokoll – Peter Present",
+        name: "Sicherheitsprotokoll",
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `*Tor B*
-
-**Datum:** 29.11.
-
-**Ort:** Frachtbereich, Miami International Airport. Alle Zeiten sind Ortszeiten.
-
-| Uhrzeit | Person | Richtung | Mitgeführte Gegenstände |
-| --- | --- | --- | --- |
-| 16:42 | Peter Present | Eingang | Kein Gepäck |
-| 16:46 | Walter Winter | Eingang | Dokumentenmappe |
-| 16:52 | Walter Winter | Ausgang | Dokumentenmappe |
-| 17:02 | Peter Present | Ausgang | Ein verschnürtes Paket ohne lesbares Etikett |
-
-Peter Present wurde zur Kontrolle angehalten. Das Etikett war auf der Aufnahme nicht lesbar. Das Protokoll enthält keine Sendungsnummer.`,
+        content: securityIncidentLog,
       },
     ],
   },
@@ -1836,15 +1838,11 @@ export const websites = [
 
           <div style="
             margin-top: 18px;
-            text-align: right;
+            text-align: left;
             font-size: 19px;
             font-weight: bold;
           ">
-            Peter Present · Amerikanischer Weihnachtsmann
-          </div>
-          <div style="margin-top: 18px; border-top: 1px solid #808080; padding-top: 8px;">
-            <strong>Kommentar von Walter Winter</strong>
-            <p>Peter, wegen Miami: Lass uns das unter vier Augen besprechen.</p>
+            Euer PP
           </div>
         </div>
       </div>
@@ -2009,35 +2007,101 @@ Hannah`,
     id: "parcels-first-tip",
     subject: "Peters privater Blog",
     sender: "Hannah Metz",
-    body: "Ich habe die Adresse von Parcels First gefunden: **www.parcelsfirst.us**. Schau dir an, wer den Blog betreibt und wer sich unter dem Beitrag zu Wort meldet.",
+    body: `Hallo ihr Lieben,
+
+bei meinen weiteren Nachforschungen bin ich auf einen interessanten Blogbeitrag gestoßen, der nur einen Tag nach dem Verschwinden unseres Pakets veröffentlicht wurde.
+
+Der Verfasser scheint mit der Arbeit von Northpole Global alles andere als zufrieden zu sein. Einige seiner Aussagen finde ich durchaus beunruhigend.
+
+Ihr findet den Artikel im Internet-Programm unter **www.parcelsfirst.us**. Lest ihn euch aufmerksam durch und überlegt, ob der Verfasser etwas mit dem Verschwinden unseres Pakets zu tun haben könnte.
+
+Vielleicht findet ihr ja auch heraus, wer hinter diesem Blog steckt und welches Motiv diese Person haben könnte.
+
+Ich bin gespannt auf eure Einschätzung!
+
+Liebe Grüße\\
+Hannah`,
     attachments: [],
   },
   {
     id: "spy-phone-found",
     subject: "Walters Ersatzhandy",
     sender: "Hannah Metz",
-    body: "Wir haben Walters Ersatzhandy gefunden. Die Notiz dazu liegt in seinem Ordner. Heb das Passwort auf. Der Chatverlauf wird noch für die Auswertung vorbereitet.",
+    body: `Hallo ihr Lieben,
+
+ich habe gute Neuigkeiten! Es ist mir gelungen, Zugriff auf Walters Handy zu erlangen. Leider ist es durch eine vierstellige PIN geschützt, sodass ich bisher nicht auf seine Nachrichten zugreifen kann.
+
+Bei meinem Versuch, das Handy zu hacken, bin ich allerdings auf eine interessante Datei gestoßen, die uns bei der Entschlüsselung helfen könnte.
+
+Ich habe euch die Datei im Ordner „Walter Winter“ hinterlegt. Schaut sie euch einmal genauer an. Vielleicht gelingt es euch, die PIN herauszufinden.
+
+Sobald wir das Handy entsperrt haben, können wir hoffentlich herausfinden, mit wem Walter in Kontakt stand und was wirklich am Flughafen passiert ist.
+
+Viel Erfolg beim Knacken des Codes!
+
+Liebe Grüße\\
+Hannah`,
     attachments: [],
   },
   {
     id: "spy-phone-chat-ready",
     subject: "Der Chatverlauf steht bereit",
     sender: "Hannah Metz",
-    body: "Du kannst jetzt das **Spionhandy** öffnen und den Chat mit dem Passwort aus Walters Notiz ansehen.",
+    body: `Hallo ihr Lieben,
+
+habt ihr gestern den vierstelligen Code herausfinden können?
+
+Versucht doch einmal, Walters Handy mit dem ermittelten Code zu entsperren.
+
+Schaut euch insbesondere seine Chatverläufe an. Vielleicht erfahren wir endlich, warum Walter sich nicht an die Abmachung mit Frida gehalten hat und was am Flughafen in Miami wirklich passiert ist.
+
+Ich habe das Gefühl, dass wir der Lösung unseres Falles ein ganzes Stück näherkommen!
+
+Liebe Grüße\\
+Hannah`,
     attachments: [],
   },
   {
     id: "security-followup",
-    subject: "Zwei Standbilder aus Halle B",
+    subject: "Fwd: Dringender Handlungsbedarf vor Weihnachten",
     sender: "Hannah Metz",
-    body: "Im **Kamera-Archiv** findest du den Ausschnitt aus Halle B. Die Nikolaus Co. KG hat uns eine Stellungnahme geschickt. Du findest sie im Ordner **Security**. Das Protokoll vom Kontrolltor kommt morgen.",
+    body: `Hallo ihr Lieben,
+
+ich habe inzwischen Kontakt zu Niko Klaus aufgenommen. Er zeigte sich sehr kooperativ und hat mir sogar einen vertraulichen E-Mail-Verkehr zwischen ihm und dem Aufsichtsrat der Nikolaus Co. KG zur Verfügung gestellt. Ich leite ihn euch unten für eure weiteren Ermittlungen weiter.
+
+Außerdem konnte ich eine Aufnahme der Überwachungskameras am Flughafen in Miami beschaffen. Sie zeigt den Bereich rund um das Gate, an dem unser Flug angekommen ist. Ihr findet sie im **Kamera-Archiv**. Die Stellungnahme zum Termin liegt im Ordner **Security**.
+
+Schaut euch sowohl die internen Unterlagen als auch die Aufnahme einmal genauer an. Vielleicht helfen euch die neuen Informationen dabei, eure bisherigen Vermutungen zu überprüfen.
+
+Das Sicherheitsprotokoll des Flughafens habe ich ebenfalls angefordert. Dieses sollte mir morgen vorliegen. Ich hoffe, dass wir damit noch ein bisschen mehr Licht ins Dunkel bringen können.
+
+Viel Erfolg bei euren Ermittlungen!
+
+Liebe Grüße\\
+Hannah`,
+    forwardedMessages: nikolausForwardedMessages,
     attachments: [],
   },
   {
     id: "nikolaus-company-response",
     subject: "Protokoll vom Kontrolltor",
     sender: "Hannah Metz",
-    body: "Das Protokoll liegt jetzt im Ordner **Security**. Vergleiche für jede Person, was sie beim Betreten und Verlassen des Frachtbereichs bei sich hatte.",
+    body: `Hallo ihr Lieben,
+
+wie versprochen habe ich heute das Sicherheitsprotokoll des Flughafens in Miami erhalten. Darin sind alle besonderen Vorkommnisse rund um die Ankunft unseres Fluges am 29. November dokumentiert.
+
+Ich habe euch das Protokoll im Ordner „Security“ hinterlegt.
+
+Schaut euch die einzelnen Einträge aufmerksam an. Vielleicht fallen euch Unregelmäßigkeiten auf, die mit dem Verschwinden unseres Pakets zusammenhängen könnten.
+
+Vergleicht eure neuen Erkenntnisse gerne auch mit den Bildern vom Flughafen, die ich euch gestern geschickt habe.
+
+Könnt ihr herausfinden, welche Person wir uns als Nächstes genauer anschauen sollten?
+
+Viel Erfolg bei euren Ermittlungen!
+
+Liebe Grüße\\
+Hannah`,
     attachments: [],
   },
   {
@@ -2211,7 +2275,7 @@ export const programs = [
   {
     key: "chat",
     label: "Spionhandy",
-    icon: "/icons/Drive2.png",
+    icon: "/icons/Spionhandy.png",
     program: SpyPhoneProgram,
   },
   {

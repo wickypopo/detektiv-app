@@ -42,6 +42,24 @@ export default function EmailProgram({ game, onOpenProgram, onPlayAudio }) {
             Von: {email.sender} · <MailDate date={email.date} />
           </p>
           <ReactMarkdown>{email.body}</ReactMarkdown>
+          {email.forwardedMessages && (
+            <section aria-label="Weitergeleiteter E-Mail-Verkehr" className="mt-4 flex min-w-0 flex-col gap-3 border-l-2 border-mid-dark pl-3">
+              <h3 className="font-bold">Weitergeleiteter E-Mail-Verkehr</h3>
+              {email.forwardedMessages.map((message) => (
+                <article key={message.date} className="min-w-0 border border-mid-dark bg-white [overflow-wrap:anywhere]">
+                  <dl className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 border-b border-mid-dark bg-mid px-3 py-2">
+                    <dt className="font-bold">Von:</dt><dd>{message.from}</dd>
+                    <dt className="font-bold">An:</dt><dd>{message.to}</dd>
+                    <dt className="font-bold">Datum:</dt><dd>{message.date}</dd>
+                    <dt className="font-bold">Betreff:</dt><dd>{message.subject}</dd>
+                  </dl>
+                  <div className="document-body p-3">
+                    <ReactMarkdown>{message.body}</ReactMarkdown>
+                  </div>
+                </article>
+              ))}
+            </section>
+          )}
           {email.openProgram && game.unlocked("programs").has(email.openProgram) && (
             <button
               type="button"

@@ -142,29 +142,28 @@ Beide Antworten werden einzeln geprüft. Die Namen können in beiden Reihenfolge
 - **Programme:** Kamera-Archiv
 - **Ordner:** Security
 - **Dateien:** Stellungnahme Nikolaus Co. KG.md
-- **E-Mails:** Zwei Standbilder aus Halle B
-- **Aufgabe:** Öffne Kamera-Archiv und vergleiche die Standbilder mit der Stellungnahme im Ordner Security.
-- **Frage:** Wer ist neben Walter Winter auf der Aufnahme zu sehen?
-- **Lösung:** Niko Klaus
-
-Weitere akzeptierte Antworten: „Nikolaus“.
+- **E-Mails:** Fwd: Dringender Handlungsbedarf vor Weihnachten
+- **Aufgabe:** Schau dir die Aufnahme im Kamera-Archiv an und lies Hannahs weitergeleiteten E-Mail-Verkehr.
+- **Frage:** Wer könnte neben Walter Winter auf der Aufnahme zu sehen sein?
+- **Lösung:** Peter Present
 
 ## Tag 14 – Sicherheitsprotokoll
 
 - **Freischaltung:** 14. Dezember 2026
-- **Dateien:** Security Log – Peter Present.md
+- **Dateien:** Sicherheitsprotokoll
 - **E-Mails:** Protokoll vom Kontrolltor
 - **Aufgabe:** Vergleiche den Ein- und Ausgang im Sicherheitsprotokoll im Ordner Security.
-- **Frage:** Wer verließ den Sicherheitsbereich mit einem Paket, ohne zuvor mit einem hineinzugehen?
-- **Lösung:** Peter Present
+1. Wer verließ den Sicherheitsbereich mit einem Paket, ohne zuvor mit einem hineinzugehen? **Lösung:** Peter Present.
+2. Wen sollten wir uns vielleicht nochmal näher anschauen? **Lösung:** Walter Winter.
+
+Beide Antworten werden einzeln geprüft.
 
 ## Tag 15 – Parcels First
 
 - **Freischaltung:** 15. Dezember 2026
 - **Websites:** www.parcelsfirst.us
 - **E-Mails:** Peters privater Blog
-- **Aufgabe:** Öffne Parcels First im Internet-Programm. Die Adresse steht in Hannahs E-Mail.
-- **Frage:** Wer betreibt den Blog Parcels First?
+- **Frage:** Öffne Parcels First im Internet-Programm. Wem könnte dieser Blog gehören?
 - **Lösung:** Peter Present
 
 ## Tag 16 – Spionhandy
@@ -174,8 +173,8 @@ Weitere akzeptierte Antworten: „Nikolaus“.
 - **Dateien:** Notizzettel Passwort.txt
 - **E-Mails:** Walters Ersatzhandy
 - **Aufgabe:** Suche im Ordner Walter Winter nach dem Notizzettel für das Spionhandy.
-- **Frage:** Welches Passwort steht auf Walters Notizzettel?
-- **Lösung:** 7316
+- **Frage:** Wie lautet die PIN zu Walter Winters Spionhandy?
+- **Lösung:** 3964, aus den vier Fragen auf Walters Notizzettel.
 
 ## Tag 17 – Walters Chats
 
@@ -183,8 +182,10 @@ Weitere akzeptierte Antworten: „Nikolaus“.
 - **E-Mails:** Der Chatverlauf steht bereit
 - **Im Spionhandy:** Chatarchiv nach PIN-Eingabe
 - **Aufgabe:** Entsperre das Spionhandy mit dem Passwort vom Notizzettel und lies den archivierten Chat.
-- **Frage:** Mit wem plante Walter die Aktion?
-- **Lösung:** Peter Present
+1. Mit wem plante Walter die Aktion? **Lösung:** Peter Present.
+2. Tat er dies aus freien Stücken? **Lösung:** Nein.
+
+Beide Antworten werden einzeln geprüft.
 
 ## Tag 18 – Verschlüsselte Botschaft
 
