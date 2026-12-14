@@ -183,14 +183,15 @@ Beide Antworten werden einzeln geprüft. Die Namen können in beiden Reihenfolge
 
 Beide Antworten werden einzeln geprüft.
 
-## Tag 18 – Schulnachweis
+## Tag 18 – Verschlüsselte Botschaft
 
 - **Freischaltung:** 18. Dezember 2026
-- **Dateien:** Schulnachweis Walter Winter
-- **E-Mails:** Die Spur aus der Schulzeit
-- **Aufgabe:** Öffne Walters Schulnachweis und finde seine frühere Klasse.
-- **Frage:** In welcher Klasse war Walter Winter?
-- **Lösung:** 8B
+- **Programme:** decryptor.exe
+- **Dateien:** Verschlüsselte Nachricht.txt
+- **E-Mails:** Eine verschlüsselte Nachricht
+- **Aufgabe:** Öffne die Nachricht in Walters Ordner. Stelle die passende Buchstabenverschiebung in decryptor.exe ein.
+- **Frage:** In welchem Schuljahr liegt das Geheimnis, mit dem Walter erpresst wird?
+- **Lösung:** 4. Auch „4. Klasse“, „vierte Klasse“ und „vierten Klasse“ werden akzeptiert.
 
 ## Tag 19 – Schulakte
 

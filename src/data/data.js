@@ -1,7 +1,7 @@
 import { spyPhonePassword } from "./spyPhone";
 import { originalCargoManifest, passengerNames, passengerRecordsEmail } from "./day10";
 import { nikolausForwardedMessages } from "./day13";
-import { schoolArchive } from "./schoolInvestigation";
+import { encodedMessage, schoolArchive } from "./schoolInvestigation";
 import { recoveryAddress, recoveryAddressVariants, recoveryDepot } from "./finale";
 import newspaper from "./nordpol-kurier.md?raw";
 import freddyDutyRoster from "./freddy-duty-roster.md?raw";
@@ -367,18 +367,19 @@ export const path = {
   },
 
   18: {
-    title: "Schulnachweis",
-    task: "Öffne Walters Schulnachweis und finde seine frühere Klasse.",
-    question: "In welcher Klasse war Walter Winter?",
-    answer: schoolArchive.className,
+    title: "Verschlüsselte Botschaft",
+    task: "Öffne die Nachricht in Walters Ordner. Stelle die passende Buchstabenverschiebung in decryptor.exe ein.",
+    question: "In welchem Schuljahr liegt das Geheimnis, mit dem Walter erpresst wird?",
+    answer: "4",
+    acceptedAnswers: ["4. Klasse", "vierte Klasse", "vierten Klasse"],
     unlockDate: "2026-12-18",
 
     unlocks: {
-      programs: [],
+      programs: ["decryptor"],
       folders: [],
-      files: ["walter-school-record"],
+      files: ["encrypted-message"],
       websites: [],
-      emails: ["school-archive-tip"],
+      emails: ["hannah-encrypted-message"],
     },
   },
 
@@ -393,9 +394,9 @@ export const path = {
     unlocks: {
       programs: ["internet"],
       folders: [],
-      files: [],
+      files: ["walter-school-record"],
       websites: ["schulakte"],
-      emails: [],
+      emails: ["school-archive-tip"],
     },
   },
 
@@ -1263,6 +1264,15 @@ An welchem Tag im Januar feiern wir das Fest der Heiligen Drei Könige?
 Wie viele Geister besuchen Ebenezer Scrooge in Charles Dickens’ „Eine Weihnachtsgeschichte“, wenn man Jacob Marley mitzählt?`,
       },
       {
+        id: 608,
+        key: "encrypted-message",
+        name: "Verschlüsselte Nachricht.txt",
+        type: "txt",
+        icon: "/icons/Notepad document.png",
+        clickable: true,
+        content: `**${encodedMessage}**`,
+      },
+      {
         id: 610,
         key: "walter-school-record",
         name: "Schulnachweis Walter Winter",
@@ -1812,6 +1822,7 @@ import EmailProgram from "../programs/EmailProgram";
 import InternetProgram from "../programs/InternetProgram";
 import FolderProgram from "../programs/FolderProgram";
 import DetectiveProgram from "../programs/DetectiveProgram";
+import DecryptorProgram from "../programs/DecryptorProgram";
 import QuizProgram from "../programs/QuizProgram";
 import SchoolArchivePage from "../programs/SchoolArchivePage";
 import AddressSearchProgram from "../programs/AddressSearchProgram";
@@ -1825,6 +1836,24 @@ export const northpolePodcast = {
 };
 
 export const emails = [
+  {
+    id: "hannah-encrypted-message",
+    subject: "Eine verschlüsselte Nachricht",
+    sender: "Hannah Metz",
+    body: `Hallo ihr Lieben,
+
+bei der Durchsicht von Walters geheimem E-Mail-Postfach bin ich auf eine weitere interessante Datei gestoßen. Leider werde ich aus ihrem Inhalt nicht ganz schlau. Es scheint sich um eine verschlüsselte Nachricht zu handeln.
+
+Nachdem wir gestern erfahren haben, dass der amerikanische Weihnachtsmann Walter unter Druck setzt, könnte uns diese Nachricht vielleicht dabei helfen, herauszufinden, womit er ihn erpresst.
+
+Was hat Walter damals wohl getan, das unter keinen Umständen ans Licht kommen soll?
+
+Viel Erfolg!
+
+Liebe Grüße\\
+Hannah`,
+    attachments: [],
+  },
   {
     id: "hannah-walter-documents",
     subject: "Unterlagen zu Walter Winter",
@@ -2175,6 +2204,12 @@ export const programs = [
     label: "Money Flow",
     icon: "/icons/MasterCard.png",
     program: BankingProgram,
+  },
+  {
+    key: "decryptor",
+    label: "Entschlüsselung",
+    icon: "/icons/Drive2.png",
+    program: DecryptorProgram,
   },
   { key: "quiz", label: "Befragung", icon: "/icons/Notepad document.png", program: QuizProgram },
   {
