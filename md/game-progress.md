@@ -140,29 +140,25 @@ Beide Antworten werden einzeln geprüft. Die Namen können in beiden Reihenfolge
 
 - **Freischaltung:** 13. Dezember 2026
 - **Programme:** Kamera-Archiv
-- **Ordner:** Security
+- **Ordner:** keine
 - **Dateien:** Stellungnahme Nikolaus Co. KG.md
 - **E-Mails:** Fwd: Dringender Handlungsbedarf vor Weihnachten
 - **Aufgabe:** Schau dir die Aufnahme im Kamera-Archiv an und lies Hannahs weitergeleiteten E-Mail-Verkehr.
 - **Frage:** Wer könnte neben Walter Winter auf der Aufnahme zu sehen sein?
 - **Lösung:** Peter Present
 
-## Tag 14 – Sicherheitsprotokoll
+## Tag 14 – Interne Nachrichten
 
 - **Freischaltung:** 14. Dezember 2026
-- **Dateien:** Sicherheitsprotokoll
-- **E-Mails:** Protokoll vom Kontrolltor
-- **Aufgabe:** Vergleiche den Ein- und Ausgang im Sicherheitsprotokoll im Ordner Security.
-1. Wer verließ den Sicherheitsbereich mit einem Paket, ohne zuvor mit einem hineinzugehen? **Lösung:** Peter Present.
-2. Wen sollten wir uns vielleicht nochmal näher anschauen? **Lösung:** Walter Winter.
-
-Beide Antworten werden einzeln geprüft.
+- **Aufgabe:** Lies den weitergeleiteten E-Mail-Verkehr der Nikolaus Co. KG.
+- **Frage:** Wer lehnte es ab, fremde Weihnachtspakete zu entwenden?
+- **Lösung:** Niko Klaus
 
 ## Tag 15 – Parcels First
 
 - **Freischaltung:** 15. Dezember 2026
 - **Websites:** www.parcelsfirst.us
-- **E-Mails:** Peters privater Blog
+- **E-Mails:** Privater Blog
 - **Frage:** Öffne Parcels First im Internet-Programm. Wem könnte dieser Blog gehören?
 - **Lösung:** Peter Present
 
@@ -187,15 +183,14 @@ Beide Antworten werden einzeln geprüft.
 
 Beide Antworten werden einzeln geprüft.
 
-## Tag 18 – Verschlüsselte Botschaft
+## Tag 18 – Schulnachweis
 
 - **Freischaltung:** 18. Dezember 2026
-- **Programme:** decryptor.exe
-- **Dateien:** Verschlüsselte Nachricht.txt
-- **E-Mails:** Eine verschlüsselte Nachricht
-- **Aufgabe:** Öffne die Nachricht in Walters Ordner. Stelle die passende Buchstabenverschiebung in decryptor.exe ein.
-- **Frage:** In welchem Schuljahr liegt das Geheimnis, mit dem Walter erpresst wird?
-- **Lösung:** 4. Auch „4. Klasse“, „vierte Klasse“ und „vierten Klasse“ werden akzeptiert.
+- **Dateien:** Schulnachweis Walter Winter
+- **E-Mails:** Die Spur aus der Schulzeit
+- **Aufgabe:** Öffne Walters Schulnachweis und finde seine frühere Klasse.
+- **Frage:** In welcher Klasse war Walter Winter?
+- **Lösung:** 8B
 
 ## Tag 19 – Schulakte
 
@@ -214,7 +209,7 @@ Beide Antworten werden einzeln geprüft.
 - **Aufgabe:** Beantworte die drei Fragen im Programm Befragung. Sind alle Antworten richtig, wird dieser Tag als gelöst gespeichert.
 
 1. Wann wurde die gesuchte Sendung erstmals als fehlend erfasst? **Lösung:** Beim Entladen in Miami
-2. Was belegt das Protokoll vom Kontrolltor für Peter? **Lösung:** Er kam ohne Gepäck hinein und mit einem Paket heraus
+2. Wer gab zu, zwei andere Pakete aus dem Flug genommen zu haben? **Lösung:** Freddy Fliegerich
 3. Wer wollte laut Chat die Papiere zur Übergabe in Halle B mitbringen? **Lösung:** Walter Winter
 
 ## Tag 21 – Walters Geständnis

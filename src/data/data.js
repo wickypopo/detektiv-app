@@ -1,8 +1,7 @@
 import { spyPhonePassword } from "./spyPhone";
 import { originalCargoManifest, passengerNames, passengerRecordsEmail } from "./day10";
 import { nikolausForwardedMessages } from "./day13";
-import securityIncidentLog from "./security-incident-log.md?raw";
-import { encodedMessage, schoolArchive } from "./schoolInvestigation";
+import { schoolArchive } from "./schoolInvestigation";
 import { recoveryAddress, recoveryAddressVariants, recoveryDepot } from "./finale";
 import newspaper from "./nordpol-kurier.md?raw";
 import freddyDutyRoster from "./freddy-duty-roster.md?raw";
@@ -293,35 +292,27 @@ export const path = {
 
     unlocks: {
       programs: ["camera"],
-      folders: ["security"],
-      files: ["nikolaus-statement"],
+      folders: [],
+      files: [],
       websites: [],
       emails: ["security-followup"],
     },
   },
 
   14: {
-    title: "Sicherheitsprotokoll",
-    task: "Vergleiche den Ein- und Ausgang im Sicherheitsprotokoll im Ordner Security.",
-    checkQuestionsSeparately: true,
-    questions: [
-      {
-        question: "Wer verließ den Sicherheitsbereich mit einem Paket, ohne zuvor mit einem hineinzugehen?",
-        answer: "Peter Present",
-      },
-      {
-        question: "Wen sollten wir uns vielleicht nochmal näher anschauen?",
-        answer: "Walter Winter",
-      },
-    ],
+    title: "Interne Nachrichten",
+    task: "Lies den weitergeleiteten E-Mail-Verkehr der Nikolaus Co. KG.",
+    question: "Wer lehnte es ab, fremde Weihnachtspakete zu entwenden?",
+    answer: "Niko Klaus",
+    acceptedAnswers: ["Nikolaus"],
     unlockDate: "2026-12-14",
 
     unlocks: {
       programs: [],
       folders: [],
-      files: ["security-log-peter-present"],
+      files: [],
       websites: [],
-      emails: ["nikolaus-company-response"],
+      emails: [],
     },
   },
 
@@ -376,19 +367,18 @@ export const path = {
   },
 
   18: {
-    title: "Verschlüsselte Botschaft",
-    task: "Öffne die Nachricht in Walters Ordner. Stelle die passende Buchstabenverschiebung in decryptor.exe ein.",
-    question: "In welchem Schuljahr liegt das Geheimnis, mit dem Walter erpresst wird?",
-    answer: "4",
-    acceptedAnswers: ["4. Klasse", "vierte Klasse", "vierten Klasse"],
+    title: "Schulnachweis",
+    task: "Öffne Walters Schulnachweis und finde seine frühere Klasse.",
+    question: "In welcher Klasse war Walter Winter?",
+    answer: schoolArchive.className,
     unlockDate: "2026-12-18",
 
     unlocks: {
-      programs: ["decryptor"],
+      programs: [],
       folders: [],
-      files: ["encrypted-message"],
+      files: ["walter-school-record"],
       websites: [],
-      emails: ["hannah-encrypted-message"],
+      emails: ["school-archive-tip"],
     },
   },
 
@@ -403,9 +393,9 @@ export const path = {
     unlocks: {
       programs: ["internet"],
       folders: [],
-      files: ["walter-school-record"],
+      files: [],
       websites: ["schulakte"],
-      emails: ["school-archive-tip"],
+      emails: [],
     },
   },
 
@@ -1273,17 +1263,6 @@ An welchem Tag im Januar feiern wir das Fest der Heiligen Drei Könige?
 Wie viele Geister besuchen Ebenezer Scrooge in Charles Dickens’ „Eine Weihnachtsgeschichte“, wenn man Jacob Marley mitzählt?`,
       },
       {
-        id: 608,
-        key: "encrypted-message",
-        name: "Verschlüsselte Nachricht.txt",
-        type: "txt",
-        icon: "/icons/Notepad document.png",
-        clickable: true,
-        content: `**${encodedMessage}**
-
-Handschriftlicher Vermerk am Rand: „Drei nach links. Sonderzeichen bleiben stehen.“`,
-      },
-      {
         id: 610,
         key: "walter-school-record",
         name: "Schulnachweis Walter Winter",
@@ -1306,35 +1285,6 @@ Handschriftlicher Vermerk am Rand: „Drei nach links. Sonderzeichen bleiben ste
 Peter wollte die Sendung mit der Endnummer **42** aus dem regulären Versand nehmen. Er sagte, er wolle öffentlich zeigen, dass bei Northpole Global Pakete verschwinden. Während des Stopps in Frankfurt legte ich das Paket in eine neutrale Transportkiste. Deshalb wurde die Sendungsnummer beim Entladen in Miami nicht mehr erfasst.
 
 In Halle B sagte ich Peter, wo die Kiste stand. Ich ging mit meiner Dokumentenmappe wieder hinaus. Was Peter nach der Kontrolle mit der Kiste gemacht hat, weiß ich nicht.`,
-      },
-    ],
-  },
-
-  {
-    id: 7,
-    key: "security",
-    name: "Security",
-    icon: "/icons/Folder.png",
-    files: [
-      {
-        id: 801,
-        key: "nikolaus-statement",
-        name: "Stellungnahme Nikolaus Co. KG",
-        type: "txt",
-        icon: "/icons/Notepad document.png",
-        clickable: true,
-        content: `Unser Vertreter Niko Klaus war am 29.11. zur Abstimmung der Abholung in Halle B. Seine Terminkarte trägt die Kennung **NK-04**. Dort sollte er Walter Winter um 16:48 Uhr treffen.
-
-Laut Übergabebogen hat Niko bei dem Termin lediglich die Abholpapiere quittiert. Eine Übernahme der gesuchten Sendung ist auf diesem Bogen nicht vermerkt.`,
-      },
-      {
-        id: 702,
-        key: "security-log-peter-present",
-        name: "Sicherheitsprotokoll",
-        type: "txt",
-        icon: "/icons/Notepad document.png",
-        clickable: true,
-        content: securityIncidentLog,
       },
     ],
   },
@@ -1693,13 +1643,6 @@ export const websites = [
               PARCELS FIRST
             </div>
 
-            <div style="
-              font-size: 18px;
-              font-weight: bold;
-              line-height: 1.2;
-            ">
-              Peter Present's Private Blog
-            </div>
           </div>
         </div>
       </div>
@@ -1723,7 +1666,7 @@ export const websites = [
           <span>Home</span>
           <span>Blog</span>
           <span>Archive</span>
-          <span>About Peter</span>
+          <span>About</span>
           <span>Contact</span>
         </div>
       </div>
@@ -1751,13 +1694,6 @@ export const websites = [
             MAKE CHRISTMAS GREAT AGAIN!
           </div>
 
-          <div style="
-            font-size: 17px;
-            margin-top: 6px;
-            color: #606060;
-          ">
-            Eintrag auf dem privaten Blog von Peter Present
-          </div>
         </div>
 
         <div style="
@@ -1858,7 +1794,7 @@ export const websites = [
         border-bottom: 2px solid #ffffff;
         text-align: center;
       ">
-        Parcels First © 1997 · Personal homepage of Peter Present
+        Parcels First © 1997
       </div>
     </div>
   `,
@@ -1876,7 +1812,6 @@ import EmailProgram from "../programs/EmailProgram";
 import InternetProgram from "../programs/InternetProgram";
 import FolderProgram from "../programs/FolderProgram";
 import DetectiveProgram from "../programs/DetectiveProgram";
-import DecryptorProgram from "../programs/DecryptorProgram";
 import QuizProgram from "../programs/QuizProgram";
 import SchoolArchivePage from "../programs/SchoolArchivePage";
 import AddressSearchProgram from "../programs/AddressSearchProgram";
@@ -1890,24 +1825,6 @@ export const northpolePodcast = {
 };
 
 export const emails = [
-  {
-    id: "hannah-encrypted-message",
-    subject: "Eine verschlüsselte Nachricht",
-    sender: "Hannah Metz",
-    body: `Hallo ihr Lieben,
-
-bei der Durchsicht von Walters geheimem E-Mail-Postfach bin ich auf eine weitere interessante Datei gestoßen. Leider werde ich aus ihrem Inhalt nicht ganz schlau. Es scheint sich um eine verschlüsselte Nachricht zu handeln.
-
-Nachdem wir gestern erfahren haben, dass der amerikanische Weihnachtsmann Walter unter Druck setzt, könnte uns diese Nachricht vielleicht dabei helfen, herauszufinden, womit er ihn erpresst.
-
-Was hat Walter damals wohl getan, das unter keinen Umständen ans Licht kommen soll?
-
-Viel Erfolg!
-
-Liebe Grüße\\
-Hannah`,
-    attachments: [],
-  },
   {
     id: "hannah-walter-documents",
     subject: "Unterlagen zu Walter Winter",
@@ -2023,7 +1940,7 @@ Hannah`,
   },
   {
     id: "parcels-first-tip",
-    subject: "Peters privater Blog",
+    subject: "Privater Blog",
     sender: "Hannah Metz",
     body: `Hallo ihr Lieben,
 
@@ -2087,39 +2004,15 @@ Hannah`,
 
 ich habe inzwischen Kontakt zu Niko Klaus aufgenommen. Er zeigte sich sehr kooperativ und hat mir sogar einen vertraulichen E-Mail-Verkehr zwischen ihm und dem Aufsichtsrat der Nikolaus Co. KG zur Verfügung gestellt. Ich leite ihn euch unten für eure weiteren Ermittlungen weiter.
 
-Außerdem konnte ich eine Aufnahme der Überwachungskameras am Flughafen in Miami beschaffen. Sie zeigt den Bereich rund um das Gate, an dem unser Flug angekommen ist. Ihr findet sie im **Kamera-Archiv**. Die Stellungnahme zum Termin liegt im Ordner **Security**.
+Außerdem konnte ich eine Aufnahme der Überwachungskameras am Flughafen in Miami beschaffen. Sie zeigt den Bereich rund um das Gate, an dem unser Flug angekommen ist. Ihr findet sie im **Kamera-Archiv**.
 
 Schaut euch sowohl die internen Unterlagen als auch die Aufnahme einmal genauer an. Vielleicht helfen euch die neuen Informationen dabei, eure bisherigen Vermutungen zu überprüfen.
-
-Das Sicherheitsprotokoll des Flughafens habe ich ebenfalls angefordert. Dieses sollte mir morgen vorliegen. Ich hoffe, dass wir damit noch ein bisschen mehr Licht ins Dunkel bringen können.
 
 Viel Erfolg bei euren Ermittlungen!
 
 Liebe Grüße\\
 Hannah`,
     forwardedMessages: nikolausForwardedMessages,
-    attachments: [],
-  },
-  {
-    id: "nikolaus-company-response",
-    subject: "Protokoll vom Kontrolltor",
-    sender: "Hannah Metz",
-    body: `Hallo ihr Lieben,
-
-wie versprochen habe ich heute das Sicherheitsprotokoll des Flughafens in Miami erhalten. Darin sind alle besonderen Vorkommnisse rund um die Ankunft unseres Fluges am 29. November dokumentiert.
-
-Ich habe euch das Protokoll im Ordner „Security“ hinterlegt.
-
-Schaut euch die einzelnen Einträge aufmerksam an. Vielleicht fallen euch Unregelmäßigkeiten auf, die mit dem Verschwinden unseres Pakets zusammenhängen könnten.
-
-Vergleicht eure neuen Erkenntnisse gerne auch mit den Bildern vom Flughafen, die ich euch gestern geschickt habe.
-
-Könnt ihr herausfinden, welche Person wir uns als Nächstes genauer anschauen sollten?
-
-Viel Erfolg bei euren Ermittlungen!
-
-Liebe Grüße\\
-Hannah`,
     attachments: [],
   },
   {
@@ -2282,12 +2175,6 @@ export const programs = [
     label: "Money Flow",
     icon: "/icons/MasterCard.png",
     program: BankingProgram,
-  },
-  {
-    key: "decryptor",
-    label: "Entschlüsselung",
-    icon: "/icons/Drive2.png",
-    program: DecryptorProgram,
   },
   { key: "quiz", label: "Befragung", icon: "/icons/Notepad document.png", program: QuizProgram },
   {

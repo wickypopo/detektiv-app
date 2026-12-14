@@ -30,9 +30,9 @@ Ein Podcast führt die Fluggesellschaft Northpole Global ein. Der Flugbericht ne
 
 Die originale Frachtliste zeigt unterschiedlich aussehende Änderungen. Das Rätsel erwartet die Vermutung, dass **zwei Personen** daran gearbeitet haben. Die Liste allein identifiziert diese Personen nicht. Freddy räumt anschließend ein, auf NG 241 zwei andere Pakete genommen zu haben, mit den Endnummern 44 und 50. In der Paketkammer hört er auf der anderen Seite der Trennwand ein Scharren und den Verschluss einer Kiste. Die Ermittlungen zu Hannahs Paket gehen deshalb in eine andere Richtung.
 
-Walters Unterlagen zeigen einen früheren Vorschlag, den Frida abgelehnt hat. Laut seinen Tickets hat er auf beiden Flügen kein Aufgabegepäck. Aufnahmen aus Halle B zeigen ihn mit Niko. Das Sicherheitsprotokoll zeigt zusätzlich, dass Peter ohne Paket in den Bereich hineinging und mit einer verschnürten Sendung herauskam. Die Aufnahme und das Protokoll allein belegen noch nicht, dass er Hannahs Paket trug. Auf Peters Blog und später in Walters Handy wird die Verbindung zwischen Peter und Walter konkreter.
+Walters Unterlagen zeigen einen früheren Vorschlag, den Frida abgelehnt hat. Laut seinen Tickets hat er auf beiden Flügen kein Aufgabegepäck. Aufnahmen aus Halle B zeigen ihn mit Niko. Weitergeleitete interne Nachrichten entlasten Niko. Auf Peters Blog und später in Walters Handy wird die Verbindung zwischen Peter und Walter konkreter.
 
-Eine verschlüsselte Nachricht lautet **„Du weißt, was du in der Schule getan hast“**. Die Akte der **Klasse 8B an der Fördeschule Kiel** erklärt die Drohung. Walter hatte damals die Ausgabeliste für Geschenkpakete nach einem Schulfest geändert. Peter besaß eine Kopie der ursprünglichen Liste und drohte, beide Fassungen an Frida zu schicken. Walter fürchtete um seine Stelle.
+Der Schulnachweis führt zur **Klasse 8B an der Fördeschule Kiel**. Die Akte erklärt die Drohung: Walter hatte damals die Ausgabeliste für Geschenkpakete nach einem Schulfest geändert. Peter besaß eine Kopie der ursprünglichen Liste und drohte, beide Fassungen an Frida zu schicken. Walter fürchtete um seine Stelle.
 
 Peter wollte einen Fehler bei Northpole Global vorführen und ließ deshalb Hannahs Paket aus dem regulären Transport nehmen. Freddy hatte den Treibstoffmangel unabhängig davon als Vorwand genutzt, um Zeit für seine eigenen Diebstähle zu bekommen. Walter nutzte den Halt in Frankfurt für Peters Plan und legte die gesuchte Sendung in eine neutrale Kiste. In Miami zeigte er Peter, wo sie stand. Das Paket war damit zwar in Miami angekommen, fehlte aber beim regulären Entladescan. Peters Kiste lief als Fracht. Darum taucht sie nicht als Aufgabegepäck auf Walters Tickets auf.
 
@@ -54,12 +54,12 @@ Niko findet das Begleitblatt zu Peters Kiste. Die Kennung **W-24** führt zur fi
 | **10** | Hannahs Mail und drei Bilder der originalen Frachtliste in **Passenger Records** | Wie viele Leute haben die Frachtliste vermutlich bearbeitet? **2**. |
 | **11** | Hannahs Mail und **Freddys Aussage** im MediaPlayer. Schriftliche Fassung in **Freddy Backup**. | Ist Freddy wegen Hannahs Paket noch verdächtig? **Nicht wirklich**. |
 | **12** | Walters Unterlagen und zwei Flugtickets | Wer hat laut beiden Tickets kein Aufgabegepäck? **Walter Winter**. |
-| **13** | Kamera-Archiv und Stellungnahme im Ordner **Security** | Wer ist neben Walter zu sehen? **Niko Klaus**. |
-| **14** | Sicherheitsprotokoll vom Kontrolltor | Wer kam ohne Paket hinein und mit einem heraus? **Peter Present**. |
+| **13** | Kamera-Archiv und weitergeleiteter E-Mail-Verkehr | Wer ist neben Walter zu sehen? **Niko Klaus**. |
+| **14** | Weitergeleiteter E-Mail-Verkehr der Nikolaus Co. KG | Wer lehnte den Diebstahl fremder Weihnachtspakete ab? **Niko Klaus**. |
 | **15** | Peters Blog unter `www.parcelsfirst.us` mit Walters Kommentar | Wer betreibt den Blog? **Peter Present**. |
 | **16** | Notizzettel in Walters Ordner und das Spionhandy | Welche PIN steht auf dem Zettel? **7316**. |
 | **17** | Entsperrtes Chatarchiv auf Walters Handy | Mit wem plante Walter die Aktion? **Peter Present**. |
-| **18** | Verschlüsselte Nachricht und Entschlüsselungsprogramm | Nachricht entschlüsseln. **Du weißt, was du in der Schule getan hast**. |
+| **18** | Schulnachweis in Walters Ordner | Walters frühere Klasse bestimmen. **8B**. |
 | **19** | Schulnachweis und Akte über `www.schulakte.de` | Mit **Fördeschule Kiel** und **8B** die Akte öffnen. Walters früherer Klassenkamerad war **Peter Present**. |
 | **20** | Drei Fragen im Programm **Befragung** | Das Paket fehlte erstmals beim **Entladen in Miami**. **Peter** ging ohne Paket hinein und kam mit einem heraus. **Walter Winter** wollte die Papiere zur Übergabe mitbringen. |
 | **21** | Walters Geständnis | Warum machte Walter mit? **Er wurde erpresst**. |

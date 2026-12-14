@@ -12,9 +12,9 @@ export default function QuizProgram({ game }) {
       answer: "Beim Entladen in Miami",
     },
     {
-      prompt: "Was belegt das Protokoll vom Kontrolltor für Peter?",
-      options: ["Er kam ohne Gepäck hinein und mit einem Paket heraus", "Er nahm nachweislich die gesuchte Sendung mit", "Er gab vor dem Flug einen Koffer auf"],
-      answer: "Er kam ohne Gepäck hinein und mit einem Paket heraus",
+      prompt: "Wer gab zu, zwei andere Pakete aus dem Flug genommen zu haben?",
+      options: ["Freddy Fliegerich", "Niko Klaus", "Walter Winter"],
+      answer: "Freddy Fliegerich",
     },
     {
       prompt: task.question,

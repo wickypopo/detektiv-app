@@ -18,12 +18,12 @@ Story-Entwurf mit Auflösung. Grundlage ist der Ami-Kalender mit den Präzisieru
 | 10 | Ursprüngliche und abweichende Passagierlisten | Die Unterschiede markieren. Die Hinweise sprechen für mehrere Diebstähle. Walter Winter und Niko Klaus geraten in Verdacht. |
 | 11 | Freddys Aussage mit einer Zuordnung der von ihm gestohlenen Pakete | Freddys Diebstähle vom gesuchten Paket unterscheiden. In der Paketkammer hörte er etwas, das auf einen weiteren Vorgang hindeutet. |
 | 12 | Hannahs Mail und Walters Ordner mit Lebenslauf, Chat mit Frida, Arbeitsvertrag, Fluginfos und Tickets | Den Plan aus dem Chat mit dem Rückflugticket vergleichen. Walter hatte Aufgabegepäck gebucht, gab aber keines auf. |
-| 13 | Überwachungsaufnahme von Walter und Nikolaus sowie entlastende Unterlagen der Nikolaus-Firma | Die Begegnung sehen und die Unterlagen prüfen. Die Sicherheitsprotokolle werden für den Folgetag angekündigt. |
-| 14 | Sicherheitsprotokoll mit Peters Ein- und Ausgang | Feststellen, dass Peter Present ohne Paket hineinging und mit einem Paket herauskam. Die Paketidentität bleibt zu belegen. |
+| 13 | Überwachungsaufnahme von Walter und weitergeleitete Nachrichten der Nikolaus-Firma | Die Begegnung sehen und die internen Nachrichten prüfen. |
+| 14 | Interne Nachrichten der Nikolaus-Firma | Feststellen, dass Niko Klaus den Diebstahl fremder Weihnachtspakete ablehnte. |
 | 15 | Peters Blog auf `www.parcelsfirst.us` mit Walters Kommentar zu Miami | Peter als amerikanischen Weihnachtsmann zuordnen und Walters Verbindung zu ihm entdecken. |
 | 16 | Notizzettel mit Walters PIN und ein Spionhandy, dessen Chatarchiv noch vorbereitet wird | Die PIN finden und für den Zugriff am nächsten Tag festhalten. |
 | 17 | Passwortmaske und Walters Chatverlauf mit Peter | Mit dem gefundenen Passwort den Chat öffnen und den gemeinsamen Plan entdecken. |
-| 18 | Verschlüsselte Nachricht und ein im Spiel verfügbarer Lösungsweg | Die Botschaft „Du weißt, was du in der Schule getan hast“ entschlüsseln. |
+| 18 | Walters Schulnachweis | Seine frühere Klasse 8B ermitteln. |
 | 19 | Schulnachweis für Walters Klasse 8B an der Fördeschule Kiel, Formular auf `schulakte.de` und die Schulakte | Am selben Tag Schule und Klasse finden, die Akte anfordern und auswerten. Peter war in Walters Klasse und besaß eine Kopie der ursprünglichen Ausgabeliste für das Schulfest. |
 | 20 | Multiple-Choice-Befragung mit Fragen zu den bisherigen Indizien | Den Ermittlungsstand prüfen und zwischen belegten Funden und Verdächtigungen unterscheiden. |
 | 21 | Walters Geständnis | Erfahren, dass Peter mit der Schulliste drohte und Walter das Paket in Frankfurt in eine neutrale Kiste legte. |
@@ -41,9 +41,9 @@ Freddys Unterlagen machen ihn verdächtig. Er hat bereits Pakete gestohlen, und 
 
 Freddy räumt seine eigenen Diebstähle ein und sagt, welche Pakete er genommen hat. Das gesuchte Paket gehört laut seiner Aussage nicht dazu. Als er in der Paketkammer war, hat er etwas gehört. Du wechselst die Spur und durchsuchst Walters Unterlagen. Frida und Walter hatten abgesprochen, das Paket im Aufgabegepäck von Miami nach Deutschland zurückzubringen. Das Rückflugticket zeigt, dass Walter ein Gepäckstück gebucht und bezahlt hat, aber in Miami keines aufgegeben wurde. Der Plan ging so nicht auf.
 
-Eine Überwachungsaufnahme zeigt Walter mit Nikolaus. Dessen Firma schickt Unterlagen, die ihn entlasten sollen. Im Sicherheitsprotokoll vom nächsten Tag fällt stattdessen Peter Present auf. Er ging ohne Paket in den Sicherheitsbereich und kam mit einem heraus. Auf seinem Blog findest du eine Spur zu Walter. Als du Walters Passwort auf einem Notizzettel entdeckst und damit sein Spionhandy öffnest, zeigen die Nachrichten, dass Walter und Peter gemeinsam etwas geplant haben.
+Eine Überwachungsaufnahme zeigt Walter mit Nikolaus. Weitergeleitete interne Nachrichten zeigen, dass Niko den Diebstahl fremder Weihnachtspakete ablehnte. Auf Peters Blog findest du später eine Spur zu Walter. Als du Walters Passwort auf einem Notizzettel entdeckst und damit sein Spionhandy öffnest, zeigen die Nachrichten, dass Walter und Peter gemeinsam etwas geplant haben.
 
-Eine verschlüsselte Nachricht führt zu Walters Vergangenheit. Du entschlüsselst den Satz „Du weißt, was du in der Schule getan hast“, ermittelst Schule und Klasse und forderst noch am selben Tag die Schulakte an. Walter und Peter waren in derselben Klasse. Walter hatte nach einem Schulfest die Ausgabeliste für die Geschenkpakete geändert. Peter besaß eine Kopie der ursprünglichen Liste. Nach einer Befragung zu den bisherigen Erkenntnissen gesteht Walter, dass er an dem Plan beteiligt war und erpresst wurde.
+Walters Schulnachweis führt zu seiner Vergangenheit. Du ermittelst Schule und Klasse und forderst anschließend die Schulakte an. Walter und Peter waren in derselben Klasse. Walter hatte nach einem Schulfest die Ausgabeliste für die Geschenkpakete geändert. Peter besaß eine Kopie der ursprünglichen Liste. Nach einer Befragung zu den bisherigen Erkenntnissen gesteht Walter, dass er an dem Plan beteiligt war und erpresst wurde.
 
 Peter drohte, beide Fassungen der Ausgabeliste an Frida zu schicken. Walter fürchtete um seine Stelle. Um einen Fehler bei Northpole Global vorführen zu können, wollte Peter die Sendung mit der Endnummer 42 aus dem regulären Versand nehmen. Walter legte sie in Frankfurt in eine neutrale Kiste. In Miami zeigte er Peter, wo sie stand. Deshalb fehlte beim Entladen der Scan für das Paket, obwohl es mit dem Flug angekommen war.
 
