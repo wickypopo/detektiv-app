@@ -192,11 +192,10 @@ Beide Antworten werden einzeln geprüft.
 - **Freischaltung:** 18. Dezember 2026
 - **Programme:** decryptor.exe
 - **Dateien:** Verschlüsselte Nachricht.txt
+- **E-Mails:** Eine verschlüsselte Nachricht
 - **Aufgabe:** Öffne die Nachricht in Walters Ordner. Stelle die passende Buchstabenverschiebung in decryptor.exe ein.
-- **Frage:** Wie lautet die entschlüsselte Nachricht?
-- **Lösung:** Du weißt, was du in der Schule getan hast
-
-Weitere akzeptierte Antworten: „Du weißt was du in der Schule getan hast“, „Du weißt, was du in der Schule getan hast.“, „Du weißt was du in der Schule getan hast.“.
+- **Frage:** In welchem Schuljahr liegt das Geheimnis, mit dem Walter erpresst wird?
+- **Lösung:** 4. Auch „4. Klasse“, „vierte Klasse“ und „vierten Klasse“ werden akzeptiert.
 
 ## Tag 19 – Schulakte
 

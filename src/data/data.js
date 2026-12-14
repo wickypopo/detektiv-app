@@ -2,7 +2,7 @@ import { spyPhonePassword } from "./spyPhone";
 import { originalCargoManifest, passengerNames, passengerRecordsEmail } from "./day10";
 import { nikolausForwardedMessages } from "./day13";
 import securityIncidentLog from "./security-incident-log.md?raw";
-import { decodedMessage, encodedMessage, schoolArchive } from "./schoolInvestigation";
+import { encodedMessage, schoolArchive } from "./schoolInvestigation";
 import { recoveryAddress, recoveryAddressVariants, recoveryDepot } from "./finale";
 import newspaper from "./nordpol-kurier.md?raw";
 import freddyDutyRoster from "./freddy-duty-roster.md?raw";
@@ -378,9 +378,9 @@ export const path = {
   18: {
     title: "Verschlüsselte Botschaft",
     task: "Öffne die Nachricht in Walters Ordner. Stelle die passende Buchstabenverschiebung in decryptor.exe ein.",
-    question: "Wie lautet die entschlüsselte Nachricht?",
-    answer: decodedMessage,
-    acceptedAnswers: [decodedMessage.replace(",", ""), decodedMessage + ".", decodedMessage.replace(",", "") + "."],
+    question: "In welchem Schuljahr liegt das Geheimnis, mit dem Walter erpresst wird?",
+    answer: "4",
+    acceptedAnswers: ["4. Klasse", "vierte Klasse", "vierten Klasse"],
     unlockDate: "2026-12-18",
 
     unlocks: {
@@ -388,7 +388,7 @@ export const path = {
       folders: [],
       files: ["encrypted-message"],
       websites: [],
-      emails: [],
+      emails: ["hannah-encrypted-message"],
     },
   },
 
@@ -1890,6 +1890,24 @@ export const northpolePodcast = {
 };
 
 export const emails = [
+  {
+    id: "hannah-encrypted-message",
+    subject: "Eine verschlüsselte Nachricht",
+    sender: "Hannah Metz",
+    body: `Hallo ihr Lieben,
+
+bei der Durchsicht von Walters geheimem E-Mail-Postfach bin ich auf eine weitere interessante Datei gestoßen. Leider werde ich aus ihrem Inhalt nicht ganz schlau. Es scheint sich um eine verschlüsselte Nachricht zu handeln.
+
+Nachdem wir gestern erfahren haben, dass der amerikanische Weihnachtsmann Walter unter Druck setzt, könnte uns diese Nachricht vielleicht dabei helfen, herauszufinden, womit er ihn erpresst.
+
+Was hat Walter damals wohl getan, das unter keinen Umständen ans Licht kommen soll?
+
+Viel Erfolg!
+
+Liebe Grüße\\
+Hannah`,
+    attachments: [],
+  },
   {
     id: "hannah-walter-documents",
     subject: "Unterlagen zu Walter Winter",
