@@ -1,3 +1,4 @@
+import CaseFinale from "../components/CaseFinale";
 import { useState } from "react";
 import AudioWindow from "../components/AudioWindow";
 import BottomBar from "../components/BottomBar";
@@ -10,6 +11,7 @@ function Desktop() {
   const [app, setApp] = useState(null);
   const [minimized, setMinimized] = useState(false);
   const [audio, setAudio] = useState(null);
+  const [celebrating, setCelebrating] = useState(false);
   const game = useGame();
   const unlockedPrograms = game.unlocked("programs");
   const newProgramContent = {
@@ -60,10 +62,15 @@ function Desktop() {
             }}
             minimized={minimized}
             onMinimize={() => setMinimized(true)}
+            onFinish={() => {
+              setApp(null);
+              setCelebrating(true);
+            }}
             onClose={() => setApp(null)}
           />
         )}
       </section>
+      {celebrating && <CaseFinale saveFailed={game.saveFailed} onDismiss={() => setCelebrating(false)} />}
       <BottomBar app={app} minimized={minimized} onRestore={() => setMinimized(false)} />
       {audio && <AudioWindow audio={audio} onClose={() => setAudio(null)} />}
     </div>

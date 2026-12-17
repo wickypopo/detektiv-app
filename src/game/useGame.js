@@ -72,11 +72,11 @@ export default function useGame() {
       return false;
     }
     const task = path[day];
-    const correct = task.questions
+    const correct = task.finale || (task.questions
       ? Array.isArray(answer) && answer.length === task.questions.length &&
         task.questions.every((question, index) => questionMatches(question, answer[index]))
       : typeof answer === "string" &&
-        questionMatches(task, answer);
+        questionMatches(task, answer));
     if (!correct) {
       return false;
     }

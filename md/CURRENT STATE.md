@@ -44,13 +44,13 @@ Zum lokalen Testen `npm run dev` starten und an die angezeigte URL `?day=1` bis 
 - [x] Tag 15: Parcels First unter `www.parcelsfirst.us` freigeschaltet. Hannah schickt die Adresse und Walter kommentiert den Blogbeitrag.
 - [x] Tag 16: Walters PIN-Notiz eingebunden. Das Spionhandy ist sichtbar und kündigt das Chatarchiv für Tag 17 an.
 - [x] Tag 17: PIN-Abfrage und Chatarchiv umgesetzt. Der Chat setzt Walters abgelehnten Vorschlag aus Tag 12 mit Peters Treffen in Halle B in Verbindung.
-- [x] Tag 18: Verschlüsselte Nachricht und Hinweis in Walters Ordner eingebunden. `decryptor.exe` zeigt die Auswirkung der gewählten Buchstabenverschiebung.
-- [x] Tag 19: Schulnachweis, Hannahs Hinweis und interaktives Formular in der lokalen Fall-Website eingebunden. Die Akte erscheint bei passenden Angaben sofort.
+- [x] An Tag 18 kopiert die Familie Walters Drohbrief und fügt ihn in `Decryption.exe` ein. Eine Verschiebung um fünf Buchstaben nach rechts legt den Hinweis auf die vierte Klasse offen.
+- [x] An Tag 19 führen Hannahs Mail und Walters Lebenslauf zur Schülerakte auf schulakte.de. Die Suche verlangt Schule und Person. Sherlock 95 bietet fünf Antworten zum Weihnachtstheater.
 - [x] Tag 20: Befragung mit drei Multiple-Choice-Fragen umgesetzt. Der Fortschritt wird nach drei richtigen Antworten gespeichert.
 - [x] Tag 21: Walters Geständnis verbindet die Schulakte mit Peters Erpressung und erklärt, wie das Paket in eine neutrale Kiste gelangte.
-- [x] Tag 22: Freddy hat unabhängig gehandelt. Niko hilft bei der Suche und findet das Begleitblatt mit der Depotkennung.
-- [x] Tag 23: Depotverzeichnis und Adresssuche eingebunden. Die richtige fiktive Adresse löst den Tag.
-- [x] Tag 24: Abschlussbericht und Nachricht der Weihnachtsfrau eingebunden. Die Sendungsnummer bestätigt den Fund.
+- [x] Tag 22 führt über Hannahs Mail zum Zahlenrätsel in Peters neuem Blogeintrag.
+- [x] An Tag 23 bittet Frida Frost per E-Mail um Hilfe. Im Telefonbuch stehen fünf Kontakte. Nikos Zusage löst den Tag.
+- [x] Tag 24 enthält Hannahs Weihnachtsmail und das wiederholbare Finale in Sherlock 95.
 - [x] Alle 24 Aufgaben in einem frischen Chrome-Spielstand beantwortet und nach dem Neuladen als gelöst geprüft. Die Freischaltverweise aller Tage auf fehlende und doppelte IDs geprüft.
 - [x] Fenstersteuerung umgesetzt. Minimieren und Wiederöffnen erhalten den Programminhalt. Maximieren, Wiederherstellen und Schließen per Escape funktionieren.
 - [x] Login, Desktop, Taskleiste und Ordneransicht für schmale Bildschirme angepasst. Breite Dokumenttabellen scrollen innerhalb der Ansicht. Alle Programmfenster bei 320 Pixel Breite in Chrome geöffnet.
@@ -65,6 +65,22 @@ Zum lokalen Testen `npm run dev` starten und an die angezeigte URL `?day=1` bis 
 - [ ] Mit einer Person testen, die den Fall noch nicht kennt.
 
 ## Entwicklungsprotokoll
+
+- **17. Dezember 2026** – Tag 22 ersetzt den alten Bericht durch Peters Blogeintrag zum Einbruch. Im Browser die Freischaltung, den Schnellzugriff, beide Beiträge, den Code, falsche und richtige Antworten sowie das erneute Laden geprüft. Lint und Build erfolgreich.
+
+- **17. Dezember 2026** – Tag 24 mit Hannahs Mail, Abschlussbutton, Win95-Fenster und Schneefall umgesetzt. Alten Bericht und Depotverweise entfernt. Fridas angekündigter Anhang steht aus. Im Browser die Sperre, Mail, Speicherung, Wiederholung, mobile Ansicht und Schließen geprüft. Lint und Build erfolgreich.
+
+- **17. Dezember 2026** – Tag 23 verwendet Fridas Mail und die fünf Telefonantworten aus der Vorlage. Adresssuche und Depotverzeichnis entfernt. Die Depotbezüge in Tag 22 und 24 sind noch offen. Im Browser die Freischaltung, Mail, alle Anrufe, vorzeitiges Auflegen und Speicherung nach Neuladen geprüft. Lint und Build erfolgreich.
+
+- **17. Dezember 2026** – Das Internet-Programm zeigt besuchte, freigeschaltete Websites als Schnellzugriff unter der Adressleiste. Die Tabs nutzen lokal gespeicherte Besuche. Im Browser auf ungültige Adressen, doppelte Einträge, Seitenwechsel, Neuladen und Tagessperren geprüft. Lint und Build erfolgreich.
+
+- **17. Dezember 2026** – Tag 19 auf das Schuljahr 1999/2000 umgestellt und den separaten Schulnachweis entfernt. Im Browser die Sperre an Tag 18, Mail, Lebenslauf, falsche und richtige Suche, acht Einträge, schmale Ansicht, Antwortprüfung und Speicherung nach Neuladen geprüft. Lint und Build erfolgreich.
+
+- **17. Dezember 2026** – Peters Drohbrief an Tag 18 sprachlich korrigiert und neu verschlüsselt. Im Browser mit Tastatur und Maus geprüft, dass die Bestätigung nach fünf Schritten nach rechts erscheint und Sherlock 95 offen bleibt. Lint und Build erfolgreich.
+
+- **17. Dezember 2026** – Tag 18 hat eine Win95-Oberfläche mit zwei Alphabetzeilen und Live-Vorschau. Kopieren und Einfügen per Schaltflächen und Tastatur sowie beide Verschieberichtungen im Browser geprüft. Die Bestätigung lässt die Aufgabe in Sherlock 95 offen.
+
+- **17. Dezember 2026** – Tag 18 übernimmt den verschlüsselten Drohbrief einschließlich der Schreibweisen und Leerzeichen aus der Vorlage. Originaltext, Anzeige in `decryptor.exe`, Entschlüsselung und alle vier gültigen Antworten geprüft. Lint und Build erfolgreich.
 
 - **2. Dezember 2026** – Lokale Spielstände behalten ihren bisherigen Speicherschlüssel und erhalten beim Speichern eine zweite Kopie. Beim Laden werden gültige gelöste Tage aus beiden Kopien zusammengeführt.
 

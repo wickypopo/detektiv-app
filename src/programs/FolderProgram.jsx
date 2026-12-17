@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CipherFile } from "./DecryptorProgram";
 import DesktopIcon from "../components/DesktopIcon";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -97,7 +98,9 @@ export default function FolderProgram({ game, onPlayAudio }) {
             {file.presentation !== "newspaper" && <span className={`mb-2 text-2xl font-semibold leading-none sm:text-3xl ${file.landscapePage ? "px-3 sm:px-6" : ""}`}>
               {file.name}
             </span>}
-            {file.type === "img" ? (
+            {file.presentation === "cipher" ? (
+              <CipherFile text={file.content} />
+            ) : file.type === "img" ? (
               <div className={file.landscapePage ? "@container relative aspect-[1391/1800] w-full overflow-clip" : undefined}>
                 <img
                   alt={file.name}

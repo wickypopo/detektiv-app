@@ -378,3 +378,13 @@
   border-right: 2px solid #000000;
   border-bottom: 2px solid #000000;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .case-snow {
+    animation: case-snowfall linear infinite;
+  }
+  @keyframes case-snowfall {
+    from { top: -5%; transform: translateX(-1rem); }
+    to { top: 105%; transform: translateX(1rem); }
+  }
+}

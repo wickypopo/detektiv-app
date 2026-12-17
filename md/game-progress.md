@@ -186,22 +186,23 @@ Beide Antworten werden einzeln geprüft.
 ## Tag 18 – Verschlüsselte Botschaft
 
 - **Freischaltung:** 18. Dezember 2026
-- **Programme:** decryptor.exe
+- **Programme:** Decryption.exe
 - **Dateien:** Verschlüsselte Nachricht.txt
 - **E-Mails:** Eine verschlüsselte Nachricht
-- **Aufgabe:** Öffne die Nachricht in Walters Ordner. Stelle die passende Buchstabenverschiebung in decryptor.exe ein.
+- **Aufgabe:** Kopiere den Text aus Walters Datei „Verschlüsselte Nachricht.txt“ und füge ihn in Decryption.exe ein. Verschiebe die Buchstaben nach links oder rechts, bis du die Nachricht lesen kannst.
 - **Frage:** In welchem Schuljahr liegt das Geheimnis, mit dem Walter erpresst wird?
 - **Lösung:** 4. Auch „4. Klasse“, „vierte Klasse“ und „vierten Klasse“ werden akzeptiert.
 
 ## Tag 19 – Schulakte
 
 - **Freischaltung:** 19. Dezember 2026
-- **Dateien:** Schulnachweis Walter Winter.md
+- **Hinweis:** Walters Lebenslauf enthält den Schulnamen.
 - **Websites:** www.schulakte.de
 - **E-Mails:** Die Spur aus der Schulzeit
-- **Aufgabe:** Finde Schule und Klasse im Schulnachweis in Walters Ordner. Fordere die Akte im Internet-Programm über schulakte.de an und lies sie.
-- **Frage:** Wer war mit Walter in derselben Schulklasse?
-- **Lösung:** Peter Present
+- **Aufgabe:** Finde Walters Schule in seinen Unterlagen. Fordere auf www.schulakte.de mit Schule und Person die Schülerakte an und lies sie.
+- **Abfrage:** Grundschule am Stadtpark / Walter Winter
+- **Frage:** Welches Geheimnis aus Walters Schulzeit nutzt Peter, um ihn unter Druck zu setzen?
+- **Lösung:** Er hat allen seinen Mitschüler*innen verraten, dass es den Weihnachtsmann nicht gibt.
 
 ## Tag 20 – Befragung
 
@@ -224,36 +225,26 @@ Beide Antworten werden einzeln geprüft.
 
 Weitere akzeptierte Antworten: „Erpressung“, „Peter hat ihn erpresst“, „Peter Present erpresste ihn“, „Peter erpresste ihn“.
 
-## Tag 22 – Wer war beteiligt?
+## Tag 22 – Der Einbruch
 
 - **Freischaltung:** 22. Dezember 2026
-- **Ordner:** Nikolaus
-- **Dateien:** Bericht zur Paketsuche.md
-- **E-Mails:** Wer hilft bei der Suche?
-- **Aufgabe:** Lies Hannahs Nachricht und den Bericht im Ordner Nikolaus. Trenne Peters Plan von der späteren Suche.
-- **Frage:** Wer hilft Hannah jetzt, die gesuchte Sendung aufzuspüren?
-- **Lösung:** Niko Klaus
+- **E-Mail:** Ein Einbruch bei Peter Present
+- **Website:** www.parcelsfirst.us zeigt „EIN ANGRIFF AUF WEIHNACHTEN!“ über dem bisherigen Beitrag.
+- **Aufgabe:** Entziffert die Zahlen auf dem Zettel mit A = 1 bis Z = 26.
+- **Frage:** Wer hat das Paket geklaut?
+- **Lösung:** Frida Frost
 
-Weitere akzeptierte Antworten: „Nikolaus“.
-
-## Tag 23 – Adresse
+## Tag 23 – Weihnachtspost
 
 - **Freischaltung:** 23. Dezember 2026
-- **Programme:** Adresssuche
-- **Dateien:** Depotverzeichnis Weston.md
-- **E-Mails:** Das Depotverzeichnis ist da
-- **Aufgabe:** Gleiche die Lagerkennung aus Nikos Bericht mit dem Depotverzeichnis ab. Gib Straße und Hausnummer in der Adresssuche ein.
-- **Frage:** Wie lautet die gesuchte Adresse?
-- **Lösung:** Sternenweg 24
-
-Weitere akzeptierte Antworten: „Sternenweg24“, „Sternenweg 24, Weston“, „Sternenweg 24 Weston“.
+- **Programme:** Telefon
+- **E-Mails:** Wie bekommen wir das Paket rechtzeitig nach Miami? (Frida Frost)
+- **Frage:** Wen wollt ihr fragen, ob er oder sie euch das Paket rechtzeitig zu Weihnachten bringen kann?
+- **Lösung:** Niko Klaus anrufen und seine Antwort abwarten.
 
 ## Tag 24 – Auflösung
 
 - **Freischaltung:** 24. Dezember 2026
-- **Ordner:** Case Resolution
-- **Dateien:** Final Message.md
-- **E-Mails:** Das Weihnachtspaket ist wieder da
-- **Aufgabe:** Lies die Auflösung im Ordner Case Resolution und den Dank der Weihnachtsfrau im Posteingang.
-- **Frage:** Wer setzte Walter unter Druck und veranlasste die Umleitung des Pakets?
-- **Lösung:** Peter Present
+- **E-Mail:** Frohe Weihnachten, ihr lieben Detektive! (Hannah Metz)
+- **Abschluss:** In Sherlock 95 „Fall abschließen“ wählen. Das Weihnachtsfenster lässt sich anschließend erneut öffnen.
+- **Offen:** Fridas angekündigter Anhang wird nachgereicht.

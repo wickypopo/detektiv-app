@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { path } from "../data/data";
 import { answerFeedback, playableDays, questionMatches } from "../game/progress";
 
-export default function DetectiveProgram({ game }) {
+export default function DetectiveProgram({ game, onFinish }) {
   const [introStep, setIntroStep] = useState(() =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ? null : 1,
   );
@@ -121,7 +121,15 @@ export default function DetectiveProgram({ game }) {
           <div className="my-auto flex min-w-0 flex-col gap-2">
           <h2 className="pr-6 text-3xl font-semibold">{task.title}</h2>
           {task.task && <p>{task.task}</p>}
-          {task.programOnly ? (
+          {task.finale ? (
+            <button type="button" className="material-out active:material-in self-start px-5 py-3"
+              onClick={() => {
+                if (solved || game.solve(day)) onFinish();
+              }}
+            >
+              {solved ? "Finale erneut ansehen" : "Fall abschließen"}
+            </button>
+          ) : task.programOnly ? (
             <p>{solved ? "Aufgabe abgeschlossen." : "Die Aufgabe ist noch offen."}</p>
           ) : task.choices ? (
             <fieldset className="flex flex-wrap gap-2">
@@ -130,7 +138,7 @@ export default function DetectiveProgram({ game }) {
                 <button
                   key={choice}
                   type="button"
-                  className={`border-3 w-38 max-w-full py-2 self-start material-out active:material-in ${solved && choice === task.answer ? "font-bold text-green-800" : ""}`}
+                  className={`border-3 ${task.stackChoices ? "w-full px-3 text-left" : "w-38"} max-w-full py-2 self-start material-out active:material-in ${solved && choice === task.answer ? "font-bold text-green-800" : ""}`}
                   onClick={() => checkAnswer(choice)}
                 >
                   {choice}

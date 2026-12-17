@@ -1,8 +1,9 @@
+import parcelsBreakIn from "./parcelsBreakIn.html?raw";
 import { spyPhonePassword } from "./spyPhone";
 import { originalCargoManifest, passengerNames, passengerRecordsEmail } from "./day10";
 import { nikolausForwardedMessages } from "./day13";
-import { encodedMessage, schoolArchive } from "./schoolInvestigation";
-import { recoveryAddress, recoveryAddressVariants, recoveryDepot } from "./finale";
+import { encodedMessage } from "./schoolInvestigation";
+import { deliveryQuestion } from "./delivery";
 import newspaper from "./nordpol-kurier.md?raw";
 import freddyDutyRoster from "./freddy-duty-roster.md?raw";
 import freddyPersonnelFile from "./freddy-personnel-file.md?raw";
@@ -368,7 +369,7 @@ export const path = {
 
   18: {
     title: "Verschlüsselte Botschaft",
-    task: "Öffne die Nachricht in Walters Ordner. Stelle die passende Buchstabenverschiebung in decryptor.exe ein.",
+    task: "Kopiere den Text aus Walters Datei „Verschlüsselte Nachricht.txt“ und füge ihn in Decryption.exe ein. Verschiebe die Buchstaben nach links oder rechts, bis du die Nachricht lesen kannst.",
     question: "In welchem Schuljahr liegt das Geheimnis, mit dem Walter erpresst wird?",
     answer: "4",
     acceptedAnswers: ["4. Klasse", "vierte Klasse", "vierten Klasse"],
@@ -385,16 +386,24 @@ export const path = {
 
   19: {
     title: "Schulakte",
-    task: "Finde Schule und Klasse im Schulnachweis in Walters Ordner. Fordere die Akte im Internet-Programm über schulakte.de an und lies sie.",
-    question:
-      "Wer war mit Walter in derselben Schulklasse?",
-    answer: schoolArchive.formerClassmate,
+    task: "Finde Walters Schule in seinen Unterlagen. Fordere auf www.schulakte.de mit Schule und Person die Schülerakte an und lies sie.",
+    stackChoices: true,
+    question: "Welches Geheimnis aus Walters Schulzeit nutzt Peter, um ihn unter Druck zu setzen?",
+    choices: [
+      "Er hat allen seinen Mitschüler*innen verraten, dass es den Weihnachtsmann nicht gibt.",
+      "Er hat beim Weihnachtstheater dem Weihnachtsmann den Bart abgerissen.",
+      "Er hat die Wunschzettel seiner Mitschüler umgeschrieben.",
+      "Er hat behauptet, der Osterhase sei mächtiger als der Weihnachtsmann.",
+      "Er hat sämtliche Schokoladenweihnachtsmänner seiner Klasse aufgegessen.",
+    ],
+    answer: "Er hat allen seinen Mitschüler*innen verraten, dass es den Weihnachtsmann nicht gibt.",
+    incorrectChoiceFeedback: "Lies den Gesprächsvermerk zum Weihnachtstheater noch einmal.",
     unlockDate: "2026-12-19",
 
     unlocks: {
       programs: ["internet"],
       folders: [],
-      files: ["walter-school-record"],
+      files: [],
       websites: ["schulakte"],
       emails: ["school-archive-tip"],
     },
@@ -435,51 +444,48 @@ export const path = {
   },
 
   22: {
-    title: "Wer war beteiligt?",
-    task: "Lies Hannahs Nachricht und den Bericht im Ordner Nikolaus. Trenne Peters Plan von der späteren Suche.",
-    question: "Wer hilft Hannah jetzt, die gesuchte Sendung aufzuspüren?",
-    answer: "Niko Klaus",
-    acceptedAnswers: ["Nikolaus"],
+    title: "Der Einbruch",
+    task: "Lest Hannahs E-Mail und Peters neuen Blogeintrag auf www.parcelsfirst.us. Entziffert die Nachricht auf dem Zettel.",
+    question: "Wer hat das Paket geklaut?",
+    answer: "Frida Frost",
     unlockDate: "2026-12-22",
 
     unlocks: {
       programs: [],
-      folders: ["nikolaus"],
-      files: ["accomplices-statement"],
+      folders: [],
+      files: [],
       websites: [],
-      emails: ["hannah-accomplices-question"],
+      emails: ["hannah-break-in"],
     },
   },
 
   23: {
-    title: "Adresse",
-    task: "Gleiche die Lagerkennung aus Nikos Bericht mit dem Depotverzeichnis ab. Gib Straße und Hausnummer in der Adresssuche ein.",
-    question: "Wie lautet die gesuchte Adresse?",
-    answer: recoveryAddress,
-    acceptedAnswers: recoveryAddressVariants,
+    title: "Weihnachtspost",
+    task: "Lest Fridas E-Mail und ruft im Programm Telefon jemanden an, der euch das Paket rechtzeitig bringen kann.",
+    question: deliveryQuestion,
+    answer: "niko",
     programOnly: true,
     unlockDate: "2026-12-23",
 
     unlocks: {
-      programs: ["address-search"],
+      programs: ["telephone"],
       folders: [],
-      files: ["depot-directory"],
+      files: [],
       websites: [],
-      emails: ["depot-directory-tip"],
+      emails: ["frida-delivery"],
     },
   },
 
   24: {
     title: "Auflösung",
-    task: "Lies die Auflösung im Ordner Case Resolution und den Dank der Weihnachtsfrau im Posteingang.",
-    question: "Wer setzte Walter unter Druck und veranlasste die Umleitung des Pakets?",
-    answer: "Peter Present",
+    task: "Lest Hannahs Weihnachtsmail im Posteingang. Wenn ihr bereit seid, könnt ihr den Fall hier abschließen.",
+    finale: true,
     unlockDate: "2026-12-24",
 
     unlocks: {
       programs: [],
-      folders: ["case-resolution"],
-      files: ["final-message"],
+      folders: [],
+      files: [],
       websites: [],
       emails: ["final-thank-you"],
     },
@@ -1270,18 +1276,8 @@ Wie viele Geister besuchen Ebenezer Scrooge in Charles Dickens’ „Eine Weihna
         type: "txt",
         icon: "/icons/Notepad document.png",
         clickable: true,
-        content: `**${encodedMessage}**`,
-      },
-      {
-        id: 610,
-        key: "walter-school-record",
-        name: "Schulnachweis Walter Winter",
-        type: "txt",
-        icon: "/icons/Notepad document.png",
-        clickable: true,
-        content: `**Schule:** ${schoolArchive.school}
-
-**Klasse:** ${schoolArchive.className}`,
+        presentation: "cipher",
+        content: encodedMessage,
       },
       {
         id: 609,
@@ -1295,73 +1291,6 @@ Wie viele Geister besuchen Ebenezer Scrooge in Charles Dickens’ „Eine Weihna
 Peter wollte die Sendung mit der Endnummer **42** aus dem regulären Versand nehmen. Er sagte, er wolle öffentlich zeigen, dass bei Northpole Global Pakete verschwinden. Während des Stopps in Frankfurt legte ich das Paket in eine neutrale Transportkiste. Deshalb wurde die Sendungsnummer beim Entladen in Miami nicht mehr erfasst.
 
 In Halle B sagte ich Peter, wo die Kiste stand. Ich ging mit meiner Dokumentenmappe wieder hinaus. Was Peter nach der Kontrolle mit der Kiste gemacht hat, weiß ich nicht.`,
-      },
-    ],
-  },
-
-  {
-    id: 8,
-    key: "nikolaus",
-    name: "Nikolaus",
-    icon: "/icons/Folder.png",
-    files: [
-      {
-        id: 802,
-        key: "accomplices-statement",
-        name: "Bericht zur Paketsuche",
-        type: "txt",
-        icon: "/icons/Notepad document.png",
-        clickable: true,
-        content: `Peter organisierte die Umleitung und Walter verbarg das Paket in der Kiste. Freddy hat zwei andere Pakete aus dem Flug genommen. In den Nachrichten und Übergabepapieren gibt es keinen Hinweis darauf, dass er von Peters Plan wusste. Freddy fliegt heute Weihnachtspakete aus und ist nicht erreichbar.
-
-Niko Klaus quittierte damals nur die regulären Abholpapiere. Jetzt hilft er uns bei der Suche. Er hat das Begleitblatt für Peters kontrollierte Kiste gefunden. Darauf steht als Ziel **Depot ${recoveryDepot}**. Das Depotverzeichnis ist angefordert.`,
-      },
-      {
-        id: 803,
-        key: "depot-directory",
-        name: "Depotverzeichnis Weston",
-        type: "txt",
-        icon: "/icons/Notepad document.png",
-        clickable: true,
-        content: `Die Straßenbezeichnungen sind interne Adressen im fiktiven Depotnetz.
-
-| Depot | Straße und Hausnummer |
-| --- | --- |
-| W-14 | Tannenweg 12 |
-| ${recoveryDepot} | ${recoveryAddress} |
-| W-42 | Sternenweg 42 |`,
-      },
-    ],
-  },
-
-  {
-    id: 9,
-    key: "case-resolution",
-    name: "Case Resolution",
-    icon: "/icons/Folder.png",
-    files: [
-      {
-        id: 901,
-        key: "final-message",
-        name: "Abschlussnachricht",
-        type: "txt",
-        icon: "/icons/Notepad document.png",
-        clickable: true,
-        content: `## Die Sendung ist wieder da
-
-Im Depot **${recoveryDepot}** am **${recoveryAddress}** wurde Peters verschnürte Kiste gefunden. Darin lag das ungeöffnete Paket mit der Sendungsnummer **JD0146 8392 7510 42**. Die Nummer bestätigt, dass es Hannahs gesuchte Sendung ist. Die Weihnachtsfrau bringt sie zur Empfängerfamilie.
-
-## Was auf NG 241 geschah
-
-Freddy räumte in einer späteren Befragung ein, dass er den Treibstoffmangel als Vorwand für die Landung benutzt hatte. Durch den Stopp verschaffte er sich Zeit für seine eigenen Diebstähle. Walter nutzte denselben Halt für Peters Plan. Das Geräusch, das Freddy in der Paketkammer hörte, passt zu Walters Schilderung, wie er die Kiste verschloss.
-
-Peter hatte Walter mit der alten Schulliste unter Druck gesetzt, um einen Fehler bei Northpole Global vorführen zu können. Walter verlegte das Paket in die Kiste. Peter nahm sie aus Halle B mit und ließ sie zum Depot bringen. Die Kiste lief als Fracht und stand deshalb auch nicht auf Walters Gepäckbelegen.
-
-## Was die anderen Spuren zeigen
-
-Frida stimmte Walters ursprünglichem Plan zu, ein Paket aus Miami zurückzubringen. Der Plan wurde nicht wie besprochen ausgeführt. Frida war an Peters späterer Umleitung nicht beteiligt. Die Änderungen der Sitzdaten zeigen, dass die nachgereichte Liste unzuverlässig war. Sie belegen für sich weder einen Diebstahl noch, wer die Daten geändert hat.
-
-Die Begegnung im Kamera-Archiv deckt sich mit Nikos Stellungnahme zur regulären Abholung. Die Spenden auf Nikolaus’ Konto gingen ab dem 1.12. nach seinem öffentlichen Spendenaufruf ein. Die Buchungsdaten allein belegten keine Bezahlung für einen Diebstahl.`,
       },
     ],
   },
@@ -1609,7 +1538,7 @@ export const websites = [
     domain: "www.parcelsfirst.us",
     key: "parcelsfirst",
     title: "Parcels First",
-    html: `
+    renderHtml: (availableDays) => `
     <div style="
       min-height: 100%;
       background: #c0c0c0;
@@ -1680,6 +1609,8 @@ export const websites = [
           <span>Contact</span>
         </div>
       </div>
+
+      ${availableDays.includes(22) ? parcelsBreakIn : ""}
 
       <div style="
         background: #ffffff;
@@ -1825,7 +1756,7 @@ import DetectiveProgram from "../programs/DetectiveProgram";
 import DecryptorProgram from "../programs/DecryptorProgram";
 import QuizProgram from "../programs/QuizProgram";
 import SchoolArchivePage from "../programs/SchoolArchivePage";
-import AddressSearchProgram from "../programs/AddressSearchProgram";
+import TelephoneProgram from "../programs/TelephoneProgram";
 import CameraProgram from "../programs/CameraProgram";
 import SpyPhoneProgram from "../programs/SpyPhoneProgram";
 import PodcastProgram from "../programs/PodcastProgram";
@@ -1940,31 +1871,94 @@ Hannah`,
     attachments: [],
   },
   {
-    id: "hannah-accomplices-question",
-    subject: "Wer hilft bei der Suche?",
+    id: "hannah-break-in",
+    subject: "Ein Einbruch bei Peter Present",
     sender: "Hannah Metz",
-    body: "Ich habe die Rollen und die neue Lagerspur im Ordner **Nikolaus** zusammengefasst. Achte darauf, wer beim Plan beteiligt war und wer uns jetzt bei der Suche hilft.",
+    body: `Hallo ihr Lieben,
+
+wir waren so dicht dran! Gerade als ich dachte, dass wir unser Weihnachtspaket endlich gefunden hätten, bin ich auf einen neuen Blogeintrag von Peter Present gestoßen.
+
+Offenbar wurde bei ihm eingebrochen und ein Paket entwendet. Ich hoffe inständig, dass es sich dabei nicht um unser Weihnachtspaket handelt.
+
+Allerdings scheint derjenige, der bei Peter eingebrochen ist, eine verschlüsselte Nachricht hinterlassen zu haben.
+
+Könnt ihr die Nachricht entziffern? Vielleicht finden wir dadurch heraus, wer hinter dem Einbruch steckt.
+
+Ich hoffe, dass wir unser Paket noch rechtzeitig bis Weihnachten finden. So viel Zeit bleibt uns schließlich nicht mehr!
+
+Liebe Grüße
+
+Hannah`,
     attachments: [],
   },
   {
-    id: "depot-directory-tip",
-    subject: "Das Depotverzeichnis ist da",
-    sender: "Hannah Metz",
-    body: "Im Ordner **Nikolaus** liegt das Verzeichnis. Gleiche die Kennung aus dem Bericht damit ab und melde die Adresse im Programm **Adresssuche**.",
+    id: "frida-delivery",
+    subject: "Wie bekommen wir das Paket rechtzeitig nach Miami?",
+    sender: "Frida Frost",
+    body: `Hallo ihr Lieben,
+
+Hannah hat mir von euren beeindruckenden Ermittlungen erzählt. Ich möchte euch zunächst einmal beruhigen: Euer Weihnachtspaket befindet sich bei mir und ist vollkommen unversehrt.
+
+Als ich erfahren habe, was Peter Present getan und wie er meinen Mitarbeiter unter Druck gesetzt hat, konnte ich nicht länger tatenlos zusehen. Also habe ich die Angelegenheit höchstpersönlich in die Hand genommen.
+
+Allerdings stehen wir nun vor einem kleinen Problem. Das Paket befindet sich wieder in Deutschland und bis Weihnachten sind es nur noch wenige Tage. Unsere regulären Transportmöglichkeiten sind bereits vollständig ausgelastet.
+
+Wie bekommen wir das Paket also noch rechtzeitig nach Miami?
+
+Ihr habt in den vergangenen Wochen so viele verschiedene Personen kennengelernt. Vielleicht fällt euch ja jemand ein, der uns dabei helfen könnte, das Paket rechtzeitig nach Amerika zu bringen.
+
+Ich zähle auf euren Einfallsreichtum!
+
+Weihnachtliche Grüße`,
     attachments: [],
   },
   {
     id: "final-thank-you",
-    subject: "Das Weihnachtspaket ist wieder da",
-    sender: "Die Weihnachtsfrau",
-    body: "Danke, dass du die Spur bis zum Depot verfolgt hast. Die Sendung ist vollständig und wird noch heute zur Familie gebracht. Hannahs Abschlussbericht liegt im Ordner **Case Resolution**. Frohe Weihnachten!",
+    subject: "Frohe Weihnachten, ihr lieben Detektive!",
+    sender: "Hannah Metz",
+    body: `Hallo ihr lieben Detektive,
+
+wir haben es tatsächlich geschafft!
+
+Nach all den Wochen voller mysteriöser Hinweise, verdächtiger Personen, verschlüsselter Nachrichten und überraschender Wendungen ist unser Fall endlich gelöst.
+
+Niko Klaus ist bereits auf dem Weg zu euch und hat mir versichert, dass eure Geschenke pünktlich zu Weihnachten unter dem Weihnachtsbaum liegen werden.
+
+Ohne euren Spürsinn, eure Geduld und euren detektivischen Einsatz hätten wir das niemals geschafft. Ihr habt wirklich großartige Arbeit geleistet und euch auch von falschen Fährten nicht aus der Ruhe bringen lassen.
+
+Ein riesengroßes Dankeschön an das gesamte Detektivteam!
+
+Auch Frida Frost möchte sich noch einmal persönlich bei euch melden. Ihre Nachricht habe ich euch beigefügt.
+
+Jetzt habt ihr euch aber erst einmal eine wohlverdiente Pause von der Detektivarbeit verdient.
+
+Ich wünsche euch wunderschöne Weihnachten, eine besinnliche Zeit und ganz viel Freude beim Auspacken eurer Geschenke!
+
+Frohe Weihnachten!
+
+Eure Hannah`,
     attachments: [],
   },
   {
     id: "school-archive-tip",
     subject: "Die Spur aus der Schulzeit",
     sender: "Hannah Metz",
-    body: "Im Ordner **Walter Winter** liegt ein Schulnachweis. Öffne **schulakte.de** im Internet-Programm und trage Schule und Klasse ein. Die Akte lässt sich sofort einsehen.",
+    body: `Hallo ihr Lieben,
+
+nachdem wir gestern erfahren haben, dass Peters Drohung offenbar etwas mit Walters Schulzeit zu tun hat, habe ich mich auf die Suche nach weiteren Informationen gemacht.
+
+Dabei bin ich auf eine Website gestoßen, über die man alte Schulakten einsehen kann:
+
+www.schulakte.de
+
+Versucht doch einmal, Walters Schulakte ausfindig zu machen. Sollten euch für die Abfrage bestimmte Informationen fehlen, stöbert noch einmal in den Unterlagen, die ich euch in den vergangenen Tagen zu Walter zur Verfügung gestellt habe.
+
+Vielleicht finden wir endlich heraus, welches Geheimnis Walter all die Jahre für sich behalten wollte und warum Peter ihn damit so unter Druck setzen kann.
+
+Viel Erfolg bei eurer Recherche!
+
+Liebe Grüße\\
+Hannah`,
     attachments: [],
   },
   {
@@ -2183,7 +2177,7 @@ Eure Hannah`,
 ];
 
 export const programs = [
-  { key: "address-search", label: "Adresssuche", icon: "/icons/Agent.png", program: AddressSearchProgram },
+  { key: "telephone", label: "Telefon", icon: "/icons/Telefon.svg", program: TelephoneProgram },
   { key: "camera", label: "Kamera-Archiv", icon: "/icons/Painting.png", program: CameraProgram },
   { key: "folders", label: "Ordner", icon: "/icons/Folder.png", program: FolderProgram },
   { key: "internet", label: "Internet", icon: "/icons/Network.png", program: InternetProgram },
@@ -2207,7 +2201,7 @@ export const programs = [
   },
   {
     key: "decryptor",
-    label: "Entschlüsselung",
+    label: "Decryption.exe",
     icon: "/icons/Drive2.png",
     program: DecryptorProgram,
   },

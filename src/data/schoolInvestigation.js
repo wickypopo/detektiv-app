@@ -1,10 +1,13 @@
 export const schoolArchive = {
-  school: "Fördeschule Kiel",
-  className: "8B",
-  formerClassmate: "Peter Present",
+  school: "Grundschule am Stadtpark",
+  person: "Walter Winter",
 };
 
-export const decodedMessage = "Du weißt, was du in der Schule getan hast";
+export const decryptionSteps = 5;
+export const encodedMessage = shiftLetters(
+  "Du weißt, dass du von mir abhängig bist. Du weißt auch, was du in der vierten Klasse getan hast. Das würde dir Frida Frost niemals verzeihen. Du wirst mich und Frida Frost als Arbeitgeberin los. Also, nicht einknicken jetzt!",
+  -decryptionSteps,
+);
 
 export function shiftLetters(message, offset) {
   return message.replace(/[a-z]/gi, (letter) => {
@@ -13,5 +16,3 @@ export function shiftLetters(message, offset) {
     return String.fromCharCode(base + ((position + offset + 26) % 26));
   });
 }
-
-export const encodedMessage = shiftLetters(decodedMessage, 3);
